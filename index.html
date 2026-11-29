@@ -8,37 +8,14 @@
   <meta name="description" content="A lightweight, minimal Minecraft client that keeps instances, mods, Microsoft accounts, and settings together — so you can get in and play without the busywork." />
   <link rel="canonical" href="https://noxilclient.github.io/" />
 
-  <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%230c0c0f' stroke='%23ffffff' stroke-opacity='0.18'/%3E%3Cpolygon points='9,26 9,10 14,10 22,20.5 22,10 27,10 27,26 22,26 14,15.5 14,26' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%23110622'/%3E%3Cpolygon points='7,26 10.2,10 14.5,10 18.8,19.4 20.8,10 25,10 21.8,26 17.5,26 13.2,16.6 11.2,26' fill='%23a855f7'/%3E%3Crect x='7' y='28.2' width='15' height='1.6' fill='%23ffffff' fill-opacity='0.75'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Pacifico&display=swap" rel="stylesheet">
 
   <style>
-    /* Default Theme: Dark White Minimal (Mono) */
+    /* Default Theme: Violet */
     :root,
-    [data-theme="mono"] {
-      --bg-base: #070709;
-      --bg-simple-grad: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(255, 255, 255, 0.08), transparent 65%),
-                        radial-gradient(ellipse 60% 45% at 85% 85%, rgba(255, 255, 255, 0.03), transparent 70%),
-                        linear-gradient(180deg, #09090c 0%, #050507 100%);
-      --grid-line: rgba(255, 255, 255, 0.032);
-      --surface-card: rgba(15, 15, 19, 0.78);
-      --surface-pill: rgba(20, 20, 25, 0.85);
-      --border-soft: rgba(255, 255, 255, 0.08);
-      --border-accent: rgba(255, 255, 255, 0.34);
-      --accent: #ffffff;
-      --accent-hover: #e4e4e9;
-      --accent-soft: rgba(255, 255, 255, 0.09);
-      --text-accent: #ffffff;
-      --btn-primary-text: #070709;
-      --glow-rgb: 255, 255, 255;
-      --text-main: #f5f5f7;
-      --text-muted: #8e8e9a;
-      --safe-green: #22c55e;
-      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    /* Violet Theme */
     [data-theme="violet"] {
       --bg-base: #090612;
       --bg-simple-grad: radial-gradient(ellipse 75% 55% at 72% 22%, rgba(168, 85, 247, 0.16), transparent 65%),
@@ -47,6 +24,7 @@
       --grid-line: rgba(168, 85, 247, 0.045);
       --surface-card: rgba(17, 11, 30, 0.82);
       --surface-pill: rgba(20, 13, 35, 0.82);
+      --border-soft: rgba(255, 255, 255, 0.08);
       --border-accent: rgba(168, 85, 247, 0.45);
       --accent: #a855f7;
       --accent-hover: #b973fa;
@@ -56,6 +34,28 @@
       --glow-rgb: 168, 85, 247;
       --text-main: #faf5ff;
       --text-muted: #aba0c4;
+      --safe-green: #22c55e;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Dark White Minimal Theme */
+    [data-theme="mono"] {
+      --bg-base: #070709;
+      --bg-simple-grad: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(255, 255, 255, 0.08), transparent 65%),
+                        radial-gradient(ellipse 60% 45% at 85% 85%, rgba(255, 255, 255, 0.03), transparent 70%),
+                        linear-gradient(180deg, #09090c 0%, #050507 100%);
+      --grid-line: rgba(255, 255, 255, 0.032);
+      --surface-card: rgba(15, 15, 19, 0.78);
+      --surface-pill: rgba(20, 20, 25, 0.85);
+      --border-accent: rgba(255, 255, 255, 0.34);
+      --accent: #ffffff;
+      --accent-hover: #e4e4e9;
+      --accent-soft: rgba(255, 255, 255, 0.09);
+      --text-accent: #ffffff;
+      --btn-primary-text: #070709;
+      --glow-rgb: 255, 255, 255;
+      --text-main: #f5f5f7;
+      --text-muted: #8e8e9a;
     }
 
     /* Coral Crimson Theme */
@@ -139,7 +139,6 @@
       transition: background-color 0.35s var(--ease-smooth), color 0.35s var(--ease-smooth);
     }
 
-    /* Clean Gradient Background + Subtle Grid */
     .bg-simple {
       position: fixed;
       inset: 0;
@@ -187,8 +186,8 @@
       border-radius: 50%;
       background: radial-gradient(
         circle,
-        rgba(var(--glow-rgb), 0.11) 0%,
-        rgba(var(--glow-rgb), 0.035) 45%,
+        rgba(var(--glow-rgb), 0.14) 0%,
+        rgba(var(--glow-rgb), 0.04) 45%,
         transparent 72%
       );
       transform: translate3d(-9999px, -9999px, 0);
@@ -215,7 +214,7 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(7, 7, 9, 0.76);
+      background: rgba(9, 6, 18, 0.76);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid rgba(255, 255, 255, 0.06);
@@ -224,7 +223,7 @@
     .topbar {
       max-width: 1180px;
       margin: 0 auto;
-      height: 68px;
+      height: 70px;
       padding: 0 28px;
       display: flex;
       align-items: center;
@@ -232,50 +231,63 @@
       gap: 18px;
     }
 
+    /* Angular Wordmark Brand Lockup */
     .brand {
       display: inline-flex;
-      align-items: center;
-      gap: 12px;
+      flex-direction: column;
       text-decoration: none;
       color: var(--text-main);
-      font-weight: 800;
-      font-size: 1.05rem;
-      letter-spacing: -0.025em;
       flex-shrink: 0;
+      user-select: none;
+      transition: transform 0.18s var(--ease-smooth);
     }
 
-    /* Minimal Geometric Twin-Blade N Emblem */
-    .brand-mark {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      background: var(--accent-soft);
-      border: 1px solid var(--border-accent);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 0 20px rgba(var(--glow-rgb), 0.14);
-      transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
-    }
-
-    .brand:hover .brand-mark {
+    .brand:hover {
       transform: translateY(-1px);
-      box-shadow: 0 0 26px rgba(var(--glow-rgb), 0.26);
     }
 
-    .brand-mark svg {
-      width: 19px;
-      height: 19px;
+    .brand-wordmark {
+      display: inline-flex;
+      align-items: baseline;
+      font-weight: 900;
+      font-style: italic;
+      font-size: 1.38rem;
+      line-height: 0.96;
+      letter-spacing: -0.045em;
+      text-transform: uppercase;
+      color: var(--text-main);
     }
 
-    .brand-mark .logo-pillar {
-      fill: var(--text-main);
-      opacity: 0.42;
+    .brand-wordmark .accent-char {
+      color: var(--text-accent);
+      transition: color 0.3s ease;
     }
 
-    .brand-mark .logo-slash {
-      fill: var(--accent);
-      transition: fill 0.3s ease;
+    .brand-subrule {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 3px;
+    }
+
+    .brand-subrule::before,
+    .brand-subrule::after {
+      content: '';
+      flex: 1;
+      height: 1.5px;
+      background: var(--text-accent);
+      opacity: 0.75;
+      transition: background 0.3s ease;
+    }
+
+    .brand-sublabel {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.56rem;
+      font-weight: 800;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      line-height: 1;
     }
 
     .nav-links {
@@ -352,7 +364,7 @@
       text-decoration: none;
       font-size: 0.84rem;
       font-weight: 700;
-      box-shadow: 0 4px 18px rgba(var(--glow-rgb), 0.18);
+      box-shadow: 0 4px 18px rgba(var(--glow-rgb), 0.24);
       transition: background 0.16s ease, transform 0.16s var(--ease-smooth);
     }
 
@@ -392,7 +404,7 @@
       border-radius: 999px;
       background: var(--surface-pill);
       border: 1px solid var(--border-soft);
-      color: #d4d4dc;
+      color: #ded8ec;
       font-size: 0.78rem;
       font-weight: 500;
     }
@@ -483,14 +495,14 @@
       background: var(--accent);
       color: var(--btn-primary-text);
       text-decoration: none;
-      box-shadow: 0 10px 28px rgba(var(--glow-rgb), 0.18);
+      box-shadow: 0 10px 28px rgba(var(--glow-rgb), 0.25);
       transition: transform 0.16s var(--ease-smooth), background 0.16s ease, box-shadow 0.16s ease;
     }
 
     .btn-dl-primary:hover {
       background: var(--accent-hover);
       transform: translateY(-2px);
-      box-shadow: 0 14px 34px rgba(var(--glow-rgb), 0.28);
+      box-shadow: 0 14px 34px rgba(var(--glow-rgb), 0.38);
     }
 
     .btn-dl-secondary {
@@ -508,7 +520,7 @@
 
     .btn-dl-secondary:hover {
       border-color: var(--border-accent);
-      background: rgba(24, 24, 30, 0.9);
+      background: rgba(26, 17, 46, 0.9);
       transform: translateY(-2px);
     }
 
@@ -532,7 +544,7 @@
 
     .dl-sub {
       font-size: 0.72rem;
-      opacity: 0.74;
+      opacity: 0.76;
       margin-top: 2px;
     }
 
@@ -608,7 +620,7 @@
       letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--text-accent);
-      opacity: 0.8;
+      opacity: 0.85;
       margin-bottom: 6px;
     }
 
@@ -655,7 +667,7 @@
       letter-spacing: 0.04em;
       color: var(--text-accent);
       background: var(--accent-soft);
-      border: 1px solid rgba(var(--glow-rgb), 0.14);
+      border: 1px solid rgba(var(--glow-rgb), 0.18);
       padding: 3px 8px;
       border-radius: 6px;
       margin-bottom: 12px;
@@ -757,7 +769,7 @@
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--text-accent);
-      opacity: 0.78;
+      opacity: 0.82;
       margin-bottom: 3px;
     }
 
@@ -1000,7 +1012,7 @@
       position: fixed;
       inset: 0;
       z-index: 90;
-      background: rgba(5, 5, 7, 0.8);
+      background: rgba(5, 4, 8, 0.8);
       backdrop-filter: blur(8px);
       display: none;
       align-items: center;
@@ -1013,7 +1025,7 @@
     }
 
     .modal-card {
-      background: #101014;
+      background: #130c22;
       border: 1px solid var(--border-accent);
       border-radius: 16px;
       max-width: 520px;
@@ -1142,7 +1154,7 @@
     }
   </style>
 </head>
-<body data-theme="mono">
+<body data-theme="violet">
   <div class="bg-simple"></div>
   <div class="bg-grid"></div>
   <div class="scroll-progress" id="scroll-progress"></div>
@@ -1151,15 +1163,13 @@
   <!-- Header -->
   <header class="topbar-wrap">
     <div class="topbar">
-      <a href="#" class="brand">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none">
-            <rect class="logo-pillar" x="4" y="4" width="4.2" height="16" rx="1"/>
-            <rect class="logo-pillar" x="15.8" y="4" width="4.2" height="16" rx="1"/>
-            <polygon class="logo-slash" points="4,4 9.2,4 20,20 14.8,20"/>
-          </svg>
+      <a href="#" class="brand" aria-label="NoxilClient Home">
+        <span class="brand-wordmark">
+          <span>NO</span><span class="accent-char">X</span><span>IL</span>
         </span>
-        <span>NoxilClient</span>
+        <span class="brand-subrule">
+          <span class="brand-sublabel">CLIENT</span>
+        </span>
       </a>
 
       <nav class="nav-links">
@@ -1173,11 +1183,11 @@
 
       <div class="header-right">
         <div class="theme-bar" id="theme-bar" aria-label="Color theme">
-          <button class="theme-chip active" data-theme-val="mono" style="--chip-color:#ffffff;">
-            <span class="dot"></span><span>Mono</span>
-          </button>
-          <button class="theme-chip" data-theme-val="violet" style="--chip-color:#a855f7;">
+          <button class="theme-chip active" data-theme-val="violet" style="--chip-color:#a855f7;">
             <span class="dot"></span><span>Violet</span>
+          </button>
+          <button class="theme-chip" data-theme-val="mono" style="--chip-color:#ffffff;">
+            <span class="dot"></span><span>Mono</span>
           </button>
           <button class="theme-chip" data-theme-val="red" style="--chip-color:#ff5a5f;">
             <span class="dot"></span><span>Red</span>
@@ -1303,8 +1313,8 @@
         </div>
         <div class="card">
           <span class="card-badge">THEMES</span>
-          <h3>Minimal Accent System</h3>
-          <p>Switch between Dark White Mono, Violet, Red, Blue, or Emerald — updating both UI and browser icon live.</p>
+          <h3>Dynamic Accent System</h3>
+          <p>Switch between Violet, Mono, Red, Blue, or Emerald — updating both UI and browser icon live.</p>
         </div>
       </div>
     </section>
@@ -1503,33 +1513,33 @@
       }
     })();
 
-    // 2. Dynamic Theme System (Dark White Mono default)
+    // 2. Dynamic Theme System (Violet default)
     const themes = {
-      mono:    { hex: '#ffffff', bg: '#0c0c0f', dim: '#71717a' },
-      violet:  { hex: '#a855f7', bg: '#110622', dim: '#e9d5ff' },
-      red:     { hex: '#ff5a5f', bg: '#160708', dim: '#fecdd3' },
-      blue:    { hex: '#38bdf8', bg: '#061222', dim: '#bae6fd' },
-      emerald: { hex: '#10b981', bg: '#05150e', dim: '#a7f3d0' }
+      violet:  { hex: '#a855f7', bg: '#110622' },
+      mono:    { hex: '#ffffff', bg: '#0c0c0f' },
+      red:     { hex: '#ff5a5f', bg: '#160708' },
+      blue:    { hex: '#38bdf8', bg: '#061222' },
+      emerald: { hex: '#10b981', bg: '#05150e' }
     };
 
     const faviconEl = document.getElementById('dynamic-favicon');
 
-    function setFavicon(hex, bgHex, dimHex) {
-      const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'><rect width='36' height='36' rx='10' fill='${encodeURIComponent(bgHex)}'/><rect x='8' y='8' width='5.2' height='20' rx='1.2' fill='${encodeURIComponent(dimHex)}' fill-opacity='0.48'/><rect x='22.8' y='8' width='5.2' height='20' rx='1.2' fill='${encodeURIComponent(dimHex)}' fill-opacity='0.48'/><polygon points='8,8 14.5,8 28,28 21.5,28' fill='${encodeURIComponent(hex)}'/></svg>`;
+    function setFavicon(hex, bgHex) {
+      const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'><rect width='36' height='36' rx='9' fill='${encodeURIComponent(bgHex)}'/><polygon points='7,25 10,10 14,10 18.2,19.2 20,10 24,10 21,25 17,25 12.8,15.8 11,25' fill='${encodeURIComponent(hex)}'/><rect x='7' y='27.2' width='14' height='1.6' fill='%23ffffff' fill-opacity='0.78'/></svg>`;
       faviconEl.href = `data:image/svg+xml,${svg}`;
     }
 
     function applyTheme(name) {
-      const cfg = themes[name] || themes.mono;
+      const cfg = themes[name] || themes.violet;
       document.documentElement.setAttribute('data-theme', name);
       document.body.setAttribute('data-theme', name);
-      setFavicon(cfg.hex, cfg.bg, cfg.dim);
+      setFavicon(cfg.hex, cfg.bg);
 
       document.querySelectorAll('.theme-chip').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.themeVal === name);
       });
 
-      try { localStorage.setItem('noxil_theme_v3', name); } catch (_) {}
+      try { localStorage.setItem('noxil_theme_v4', name); } catch (_) {}
     }
 
     document.querySelectorAll('.theme-chip').forEach(btn => {
@@ -1537,11 +1547,11 @@
     });
 
     try {
-      const saved = localStorage.getItem('noxil_theme_v3');
+      const saved = localStorage.getItem('noxil_theme_v4');
       if (saved && themes[saved]) applyTheme(saved);
-      else applyTheme('mono');
+      else applyTheme('violet');
     } catch (_) {
-      applyTheme('mono');
+      applyTheme('violet');
     }
 
     // 3. Scroll Progress & Cursor Glow
