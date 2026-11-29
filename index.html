@@ -8,7 +8,7 @@
   <meta name="description" content="A lightweight, minimal Minecraft client that keeps instances, mods, Microsoft accounts, and settings together — so you can get in and play without the busywork." />
   <link rel="canonical" href="https://noxilclient.github.io/" />
 
-  <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%23110622'/%3E%3Cpath d='M7 25L10.5 10H14.8L18.2 18.4L20.5 10H24.8L21.3 25H17L13.6 16.6L11.3 25H7Z' fill='%23ffffff'/%3E%3Cpath d='M25.5 11L27 14.5L30.5 16L27 17.5L25.5 21L24 17.5L20.5 16L24 14.5L25.5 11Z' fill='%23a855f7'/%3E%3Crect x='7' y='27.2' width='22' height='1.6' fill='%23a855f7'/%3E%3C/svg%3E" />
+  <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%23110622'/%3E%3Ccircle cx='18' cy='17' r='7.5' fill='%23a855f7'/%3E%3Cellipse cx='18' cy='17' rx='13' ry='3.5' transform='rotate(-18 18 17)' fill='none' stroke='%23ffffff' stroke-width='1.8'/%3E%3Crect x='7' y='27.5' width='22' height='1.6' fill='%23a855f7'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Pacifico&display=swap" rel="stylesheet">
@@ -231,7 +231,7 @@
       gap: 18px;
     }
 
-    /* Angular Client Wordmark SVG Logo */
+    /* Angular Client Wordmark SVG Logo with Planet O */
     .brand {
       display: inline-flex;
       align-items: center;
@@ -247,7 +247,7 @@
     }
 
     .brand-logo-svg {
-      height: 40px;
+      height: 42px;
       width: auto;
       display: block;
       overflow: visible;
@@ -258,10 +258,19 @@
       transition: fill 0.3s ease;
     }
 
-    .brand-logo-svg .wm-accent {
+    .brand-logo-svg .wm-planet-core {
       fill: var(--text-accent);
+      transition: fill 0.3s ease;
+    }
+
+    .brand-logo-svg .wm-planet-ring {
+      stroke: var(--text-main);
+      transition: stroke 0.3s ease;
+    }
+
+    .brand-logo-svg .wm-rule {
       stroke: var(--text-accent);
-      transition: fill 0.3s ease, stroke 0.3s ease;
+      transition: stroke 0.3s ease;
     }
 
     .brand-logo-svg .wm-sub {
@@ -1143,26 +1152,28 @@
   <header class="topbar-wrap">
     <div class="topbar">
       <a href="#" class="brand" aria-label="Noxil Client Home">
-        <svg class="brand-logo-svg" viewBox="0 0 190 48" fill="none" aria-hidden="true">
-          <!-- Sharp Angular Stylized NOXIL Wordmark -->
+        <svg class="brand-logo-svg" viewBox="0 0 132 48" fill="none" aria-hidden="true">
           <!-- N -->
-          <polygon class="wm-main" points="4,30 9.2,7 14.5,7 19.6,20.5 22.8,7 27.8,7 22.6,30 17.3,30 12.2,16.5 9,30"/>
-          <!-- O (chamfered) -->
-          <polygon class="wm-main" points="30.5,7 45.5,7 48.2,10.5 44.6,26.5 41.2,30 26.2,30 23.5,26.5 27.1,10.5"/>
-          <polygon fill="#090612" points="33.4,12.2 41.6,12.2 39.8,24.8 31.6,24.8"/>
-          <!-- X (angled blades) -->
-          <polygon class="wm-main" points="50.5,7 56.6,7 60.2,14.2 66.4,7 72.2,7 63.4,18.2 68.8,30 62.6,30 58.6,21.6 51.6,30 45.8,30 55.2,18.2"/>
+          <polygon class="wm-main" points="4,30 9.4,7 14.8,7 19.6,20.2 22.6,7 27.8,7 22.4,30 17,30 12.2,16.8 9.2,30"/>
+
+          <!-- Planet O (ringed planet replacing O) -->
+          <path class="wm-planet-ring" d="M25.5 23.8C23.8 22.5 24.4 18.8 32.2 15.8" stroke-width="2.1" stroke-linecap="round"/>
+          <circle class="wm-planet-core" cx="37.5" cy="18.5" r="8.6"/>
+          <path class="wm-planet-ring" d="M44.5 14.2C48.8 13.6 51.2 15.2 49.4 18.6C47.5 22.1 40.5 25.4 33.2 26.2" stroke-width="2.2" stroke-linecap="round"/>
+
+          <!-- X -->
+          <polygon class="wm-main" points="51.5,7 57.6,7 61.2,14.2 67.4,7 73.2,7 64.4,18.2 69.8,30 63.6,30 59.6,21.6 52.6,30 46.8,30 56.2,18.2"/>
+
           <!-- I -->
-          <polygon class="wm-main" points="74.5,7 80.5,7 75.3,30 69.3,30"/>
-          <!-- L (angled foot + accent spark/streak) -->
-          <polygon class="wm-main" points="84.5,7 90.5,7 86.5,24.6 97.5,24.6 96.2,30 79.3,30"/>
-          <!-- Accent 4-point star / slash accent -->
-          <polygon class="wm-accent" points="103.5,8 105.6,13.4 111,15.5 105.6,17.6 103.5,23 101.4,17.6 96,15.5 101.4,13.4"/>
+          <polygon class="wm-main" points="75.5,7 81.5,7 76.3,30 70.3,30"/>
+
+          <!-- L -->
+          <polygon class="wm-main" points="85.5,7 91.5,7 87.5,24.6 98.5,24.6 97.2,30 80.3,30"/>
 
           <!-- Top & Bottom horizontal rules framing CLIENT -->
-          <line class="wm-accent" x1="4" y1="34.5" x2="108" y2="34.5" stroke-width="1.3" stroke-opacity="0.75"/>
-          <text class="wm-sub" x="56" y="43.5" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.2" font-weight="800" letter-spacing="6.5">CLIENT</text>
-          <line class="wm-accent" x1="4" y1="46.2" x2="108" y2="46.2" stroke-width="1.3" stroke-opacity="0.75"/>
+          <line class="wm-rule" x1="4" y1="34.5" x2="98.5" y2="34.5" stroke-width="1.35" stroke-opacity="0.8"/>
+          <text class="wm-sub" x="51.2" y="43.5" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.2" font-weight="800" letter-spacing="6.5">CLIENT</text>
+          <line class="wm-rule" x1="4" y1="46.2" x2="98.5" y2="46.2" stroke-width="1.35" stroke-opacity="0.8"/>
         </svg>
       </a>
 
@@ -1519,7 +1530,7 @@
     const faviconEl = document.getElementById('dynamic-favicon');
 
     function setFavicon(hex, bgHex) {
-      const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'><rect width='36' height='36' rx='9' fill='${encodeURIComponent(bgHex)}'/><path d='M7 25L10.5 10H14.8L18.2 18.4L20.5 10H24.8L21.3 25H17L13.6 16.6L11.3 25H7Z' fill='%23ffffff'/><path d='M25.5 11L27 14.5L30.5 16L27 17.5L25.5 21L24 17.5L20.5 16L24 14.5L25.5 11Z' fill='${encodeURIComponent(hex)}'/><rect x='7' y='27.2' width='22' height='1.6' fill='${encodeURIComponent(hex)}'/></svg>`;
+      const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'><rect width='36' height='36' rx='9' fill='${encodeURIComponent(bgHex)}'/><circle cx='18' cy='17' r='7.5' fill='${encodeURIComponent(hex)}'/><ellipse cx='18' cy='17' rx='13' ry='3.5' transform='rotate(-18 18 17)' fill='none' stroke='%23ffffff' stroke-width='1.8'/><rect x='7' y='27.5' width='22' height='1.6' fill='${encodeURIComponent(hex)}'/></svg>`;
       faviconEl.href = `data:image/svg+xml,${svg}`;
     }
 
@@ -1533,7 +1544,7 @@
         btn.classList.toggle('active', btn.dataset.themeVal === name);
       });
 
-      try { localStorage.setItem('noxil_theme_v5', name); } catch (_) {}
+      try { localStorage.setItem('noxil_theme_v6', name); } catch (_) {}
     }
 
     document.querySelectorAll('.theme-chip').forEach(btn => {
@@ -1541,7 +1552,7 @@
     });
 
     try {
-      const saved = localStorage.getItem('noxil_theme_v5');
+      const saved = localStorage.getItem('noxil_theme_v6');
       if (saved && themes[saved]) applyTheme(saved);
       else applyTheme('violet');
     } catch (_) {
