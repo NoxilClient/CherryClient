@@ -9,7 +9,7 @@
   <meta property="og:site_name" content="noxilclient.github.io" />
   <link rel="canonical" href="https://noxilclient.github.io/" />
 
-  <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%230c0c0f'/%3E%3Ccircle cx='18' cy='17' r='7.5' fill='%23ffffff'/%3E%3Cellipse cx='18' cy='17' rx='13' ry='3.5' transform='rotate(-18 18 17)' fill='none' stroke='%239e9ea8' stroke-width='1.8'/%3E%3Crect x='7' y='27.5' width='22' height='1.6' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' fill='%230c0c0f'/%3E%3Ccircle cx='18' cy='17' r='7.5' fill='%23ffffff'/%3E%3Cellipse cx='18' cy='17' rx='13' ry='3.5' transform='rotate(-18 18 17)' fill='none' stroke='%239e9ea8' stroke-width='1.8'/%3E%3Crect x='7' y='27.5' width='22' height='1.6' fill='%23ffffff'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Pacifico&display=swap" rel="stylesheet">
@@ -123,6 +123,7 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      border-radius: 0 !important;
     }
 
     html {
@@ -184,7 +185,6 @@
       height: 320px;
       margin-left: -160px;
       margin-top: -160px;
-      border-radius: 50%;
       background: radial-gradient(
         circle,
         rgba(var(--glow-rgb), 0.14) 0%,
@@ -215,10 +215,10 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(7, 7, 9, 0.82);
+      background: rgba(7, 7, 9, 0.85);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .topbar {
@@ -307,9 +307,8 @@
     .theme-bar {
       display: inline-flex;
       align-items: center;
-      gap: 3px;
-      padding: 3px 5px;
-      border-radius: 999px;
+      gap: 2px;
+      padding: 3px 4px;
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid rgba(255, 255, 255, 0.08);
     }
@@ -325,7 +324,6 @@
       font-size: 0.72rem;
       font-weight: 600;
       padding: 4px 8px;
-      border-radius: 999px;
       cursor: pointer;
       transition: all 0.15s ease;
     }
@@ -333,7 +331,6 @@
     .theme-chip .dot {
       width: 7px;
       height: 7px;
-      border-radius: 50%;
       background: var(--chip-color);
     }
 
@@ -347,7 +344,6 @@
       align-items: center;
       justify-content: center;
       padding: 9px 18px;
-      border-radius: 9px;
       background: var(--accent);
       color: var(--btn-primary-text);
       text-decoration: none;
@@ -390,7 +386,6 @@
       align-items: center;
       gap: 7px;
       padding: 6px 13px;
-      border-radius: 999px;
       background: var(--surface-pill);
       border: 1px solid var(--border-soft);
       color: var(--text-main);
@@ -439,7 +434,6 @@
       right: -4px;
       bottom: 2px;
       height: 2.5px;
-      border-radius: 999px;
       background: linear-gradient(90deg, var(--accent), transparent);
       opacity: 0.75;
     }
@@ -480,7 +474,6 @@
       align-items: center;
       gap: 12px;
       padding: 13px 22px;
-      border-radius: 12px;
       background: var(--accent);
       color: var(--btn-primary-text);
       text-decoration: none;
@@ -499,7 +492,6 @@
       align-items: center;
       gap: 12px;
       padding: 13px 22px;
-      border-radius: 12px;
       background: var(--surface-card);
       border: 1px solid var(--border-soft);
       color: var(--text-main);
@@ -549,7 +541,6 @@
     .detected-bar .live-dot {
       width: 6px;
       height: 6px;
-      border-radius: 50%;
       background: var(--text-accent);
     }
 
@@ -572,7 +563,6 @@
     .metric-box {
       background: var(--surface-card);
       border: 1px solid var(--border-soft);
-      border-radius: 14px;
       padding: 20px 22px;
       transition: border-color 0.2s ease, transform 0.16s var(--ease-smooth);
     }
@@ -638,7 +628,6 @@
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--border-soft);
-      border-radius: 14px;
       padding: 22px;
       transition: border-color 0.2s ease, transform 0.16s var(--ease-smooth), background 0.35s ease;
     }
@@ -658,7 +647,6 @@
       background: var(--accent-soft);
       border: 1px solid rgba(var(--glow-rgb), 0.18);
       padding: 3px 8px;
-      border-radius: 6px;
       margin-bottom: 12px;
     }
 
@@ -693,7 +681,6 @@
 
     .tab-btn {
       padding: 7px 14px;
-      border-radius: 999px;
       border: 1px solid var(--border-soft);
       background: rgba(255, 255, 255, 0.02);
       color: var(--text-muted);
@@ -714,7 +701,6 @@
       align-items: center;
       gap: 8px;
       padding: 7px 14px;
-      border-radius: 999px;
       background: rgba(0, 0, 0, 0.35);
       border: 1px solid var(--border-soft);
       min-width: 220px;
@@ -738,7 +724,6 @@
     .mod-item {
       background: rgba(0, 0, 0, 0.3);
       border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 12px;
       padding: 14px 16px;
       display: flex;
       align-items: center;
@@ -777,8 +762,7 @@
     .toggle {
       width: 38px;
       height: 21px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       background: rgba(255, 255, 255, 0.12);
       position: relative;
       cursor: pointer;
@@ -793,7 +777,6 @@
       left: 2px;
       width: 15px;
       height: 15px;
-      border-radius: 50%;
       background: #ffffff;
       transition: transform 0.18s var(--ease-smooth), background 0.18s ease;
     }
@@ -833,7 +816,6 @@
       font-size: 0.74rem;
       font-weight: 600;
       padding: 5px 10px;
-      border-radius: 7px;
       cursor: pointer;
       transition: border-color 0.15s ease, background 0.15s ease;
     }
@@ -852,7 +834,6 @@
     .compare-wrap {
       background: var(--surface-card);
       border: 1px solid var(--border-soft);
-      border-radius: 16px;
       overflow-x: auto;
     }
 
@@ -903,7 +884,6 @@
       gap: 10px;
       background: rgba(0, 0, 0, 0.38);
       border: 1px solid var(--border-soft);
-      border-radius: 10px;
       padding: 10px 14px;
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.75rem;
@@ -924,7 +904,6 @@
       font-size: 0.72rem;
       font-weight: 700;
       padding: 5px 10px;
-      border-radius: 6px;
       cursor: pointer;
       flex-shrink: 0;
     }
@@ -939,7 +918,6 @@
     .faq-item {
       background: var(--surface-card);
       border: 1px solid var(--border-soft);
-      border-radius: 14px;
       overflow: hidden;
       transition: border-color 0.2s ease;
     }
@@ -1016,7 +994,6 @@
     .modal-card {
       background: #0e0e12;
       border: 1px solid var(--border-accent);
-      border-radius: 16px;
       max-width: 520px;
       width: 100%;
       padding: 24px;
@@ -1055,7 +1032,6 @@
       justify-content: space-between;
       gap: 12px;
       padding: 12px 14px;
-      border-radius: 11px;
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid var(--border-soft);
       text-decoration: none;
@@ -1084,7 +1060,6 @@
       color: var(--text-accent);
       background: var(--accent-soft);
       padding: 4px 9px;
-      border-radius: 6px;
     }
 
     footer {
@@ -1158,9 +1133,9 @@
           <polygon class="wm-main" points="4,30 9.4,7 14.8,7 19.6,20.2 22.6,7 27.8,7 22.4,30 17,30 12.2,16.8 9.2,30"/>
 
           <!-- Planet O (ringed planet replacing O) -->
-          <path class="wm-planet-ring" d="M25.5 23.8C23.8 22.5 24.4 18.8 32.2 15.8" stroke-width="2.1" stroke-linecap="round"/>
+          <path class="wm-planet-ring" d="M25.5 23.8C23.8 22.5 24.4 18.8 32.2 15.8" stroke-width="2.1" stroke-linecap="square"/>
           <circle class="wm-planet-core" cx="37.5" cy="18.5" r="8.6"/>
-          <path class="wm-planet-ring" d="M44.5 14.2C48.8 13.6 51.2 15.2 49.4 18.6C47.5 22.1 40.5 25.4 33.2 26.2" stroke-width="2.2" stroke-linecap="round"/>
+          <path class="wm-planet-ring" d="M44.5 14.2C48.8 13.6 51.2 15.2 49.4 18.6C47.5 22.1 40.5 25.4 33.2 26.2" stroke-width="2.2" stroke-linecap="square"/>
 
           <!-- X -->
           <polygon class="wm-main" points="51.5,7 57.6,7 61.2,14.2 67.4,7 73.2,7 64.4,18.2 69.8,30 63.6,30 59.6,21.6 52.6,30 46.8,30 56.2,18.2"/>
@@ -1219,7 +1194,7 @@
         <span class="pill verified">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
             <path d="M12 3l7 3v6c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6l7-3z"/>
-            <path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M9 12l2 2 4-4" stroke-linecap="square" stroke-linejoin="miter"/>
           </svg>
           <span>VirusTotal 0/62</span>
         </span>
@@ -1539,7 +1514,7 @@
 
     function setFavicon(hex, bgHex) {
       const ringColor = hex === '#ffffff' ? '%239e9ea8' : '%23ffffff';
-      const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'><rect width='36' height='36' rx='9' fill='${encodeURIComponent(bgHex)}'/><circle cx='18' cy='17' r='7.5' fill='${encodeURIComponent(hex)}'/><ellipse cx='18' cy='17' rx='13' ry='3.5' transform='rotate(-18 18 17)' fill='none' stroke='${ringColor}' stroke-width='1.8'/><rect x='7' y='27.5' width='22' height='1.6' fill='${encodeURIComponent(hex)}'/></svg>`;
+      const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'><rect width='36' height='36' fill='${encodeURIComponent(bgHex)}'/><circle cx='18' cy='17' r='7.5' fill='${encodeURIComponent(hex)}'/><ellipse cx='18' cy='17' rx='13' ry='3.5' transform='rotate(-18 18 17)' fill='none' stroke='${ringColor}' stroke-width='1.8'/><rect x='7' y='27.5' width='22' height='1.6' fill='${encodeURIComponent(hex)}'/></svg>`;
       faviconEl.href = `data:image/svg+xml,${svg}`;
     }
 
@@ -1553,7 +1528,7 @@
         btn.classList.toggle('active', btn.dataset.themeVal === name);
       });
 
-      try { localStorage.setItem('noxil_theme_v7', name); } catch (_) {}
+      try { localStorage.setItem('noxil_theme_v8', name); } catch (_) {}
     }
 
     document.querySelectorAll('.theme-chip').forEach(btn => {
@@ -1561,7 +1536,7 @@
     });
 
     try {
-      const saved = localStorage.getItem('noxil_theme_v7');
+      const saved = localStorage.getItem('noxil_theme_v8');
       if (saved && themes[saved]) applyTheme(saved);
       else applyTheme('mono');
     } catch (_) {
