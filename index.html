@@ -3,19 +3,43 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NoxilClient — Launch Faster. Play Smoother.</title>
+  <title>NoxilClient (noxilclient.github.io) — Launch Faster. Play Smoother.</title>
   <meta name="google-site-verification" content="C-coubP0ezr3zNbqv3HsPuMl9eZCJyWSmEqAWcMN_xg" />
   <meta name="description" content="A lightweight, minimal Minecraft client that keeps instances, mods, Microsoft accounts, and settings together — so you can get in and play without the busywork." />
+  <meta property="og:site_name" content="noxilclient.github.io" />
   <link rel="canonical" href="https://noxilclient.github.io/" />
 
-  <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%23110622'/%3E%3Ccircle cx='18' cy='17' r='7.5' fill='%23a855f7'/%3E%3Cellipse cx='18' cy='17' rx='13' ry='3.5' transform='rotate(-18 18 17)' fill='none' stroke='%23ffffff' stroke-width='1.8'/%3E%3Crect x='7' y='27.5' width='22' height='1.6' fill='%23a855f7'/%3E%3C/svg%3E" />
+  <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%230c0c0f'/%3E%3Ccircle cx='18' cy='17' r='7.5' fill='%23ffffff'/%3E%3Cellipse cx='18' cy='17' rx='13' ry='3.5' transform='rotate(-18 18 17)' fill='none' stroke='%239e9ea8' stroke-width='1.8'/%3E%3Crect x='7' y='27.5' width='22' height='1.6' fill='%23ffffff'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Pacifico&display=swap" rel="stylesheet">
 
   <style>
-    /* Default Theme: Violet */
+    /* Default Theme: Dark White Minimal (Mono) */
     :root,
+    [data-theme="mono"] {
+      --bg-base: #070709;
+      --bg-simple-grad: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(255, 255, 255, 0.08), transparent 65%),
+                        radial-gradient(ellipse 60% 45% at 85% 85%, rgba(255, 255, 255, 0.03), transparent 70%),
+                        linear-gradient(180deg, #09090c 0%, #050507 100%);
+      --grid-line: rgba(255, 255, 255, 0.032);
+      --surface-card: rgba(15, 15, 19, 0.82);
+      --surface-pill: rgba(20, 20, 25, 0.86);
+      --border-soft: rgba(255, 255, 255, 0.08);
+      --border-accent: rgba(255, 255, 255, 0.34);
+      --accent: #ffffff;
+      --accent-hover: #e4e4e9;
+      --accent-soft: rgba(255, 255, 255, 0.1);
+      --text-accent: #ffffff;
+      --btn-primary-text: #070709;
+      --glow-rgb: 255, 255, 255;
+      --text-main: #f5f5f7;
+      --text-muted: #8e8e9a;
+      --safe-green: #22c55e;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Violet Theme */
     [data-theme="violet"] {
       --bg-base: #090612;
       --bg-simple-grad: radial-gradient(ellipse 75% 55% at 72% 22%, rgba(168, 85, 247, 0.16), transparent 65%),
@@ -24,7 +48,6 @@
       --grid-line: rgba(168, 85, 247, 0.045);
       --surface-card: rgba(17, 11, 30, 0.82);
       --surface-pill: rgba(20, 13, 35, 0.82);
-      --border-soft: rgba(255, 255, 255, 0.08);
       --border-accent: rgba(168, 85, 247, 0.45);
       --accent: #a855f7;
       --accent-hover: #b973fa;
@@ -34,28 +57,6 @@
       --glow-rgb: 168, 85, 247;
       --text-main: #faf5ff;
       --text-muted: #aba0c4;
-      --safe-green: #22c55e;
-      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    /* Dark White Minimal Theme */
-    [data-theme="mono"] {
-      --bg-base: #070709;
-      --bg-simple-grad: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(255, 255, 255, 0.08), transparent 65%),
-                        radial-gradient(ellipse 60% 45% at 85% 85%, rgba(255, 255, 255, 0.03), transparent 70%),
-                        linear-gradient(180deg, #09090c 0%, #050507 100%);
-      --grid-line: rgba(255, 255, 255, 0.032);
-      --surface-card: rgba(15, 15, 19, 0.78);
-      --surface-pill: rgba(20, 20, 25, 0.85);
-      --border-accent: rgba(255, 255, 255, 0.34);
-      --accent: #ffffff;
-      --accent-hover: #e4e4e9;
-      --accent-soft: rgba(255, 255, 255, 0.09);
-      --text-accent: #ffffff;
-      --btn-primary-text: #070709;
-      --glow-rgb: 255, 255, 255;
-      --text-main: #f5f5f7;
-      --text-muted: #8e8e9a;
     }
 
     /* Coral Crimson Theme */
@@ -214,7 +215,7 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(9, 6, 18, 0.78);
+      background: rgba(7, 7, 9, 0.82);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid rgba(255, 255, 255, 0.06);
@@ -264,7 +265,7 @@
     }
 
     .brand-logo-svg .wm-planet-ring {
-      stroke: var(--text-main);
+      stroke: var(--text-muted);
       transition: stroke 0.3s ease;
     }
 
@@ -352,7 +353,7 @@
       text-decoration: none;
       font-size: 0.84rem;
       font-weight: 700;
-      box-shadow: 0 4px 18px rgba(var(--glow-rgb), 0.24);
+      box-shadow: 0 4px 18px rgba(var(--glow-rgb), 0.2);
       transition: background 0.16s ease, transform 0.16s var(--ease-smooth);
     }
 
@@ -392,7 +393,7 @@
       border-radius: 999px;
       background: var(--surface-pill);
       border: 1px solid var(--border-soft);
-      color: #ded8ec;
+      color: var(--text-main);
       font-size: 0.78rem;
       font-weight: 500;
     }
@@ -437,10 +438,10 @@
       left: -4px;
       right: -4px;
       bottom: 2px;
-      height: 3px;
+      height: 2.5px;
       border-radius: 999px;
       background: linear-gradient(90deg, var(--accent), transparent);
-      opacity: 0.85;
+      opacity: 0.75;
     }
 
     .hero-tagline {
@@ -483,14 +484,14 @@
       background: var(--accent);
       color: var(--btn-primary-text);
       text-decoration: none;
-      box-shadow: 0 10px 28px rgba(var(--glow-rgb), 0.25);
+      box-shadow: 0 10px 28px rgba(var(--glow-rgb), 0.18);
       transition: transform 0.16s var(--ease-smooth), background 0.16s ease, box-shadow 0.16s ease;
     }
 
     .btn-dl-primary:hover {
       background: var(--accent-hover);
       transform: translateY(-2px);
-      box-shadow: 0 14px 34px rgba(var(--glow-rgb), 0.38);
+      box-shadow: 0 14px 34px rgba(var(--glow-rgb), 0.28);
     }
 
     .btn-dl-secondary {
@@ -508,7 +509,7 @@
 
     .btn-dl-secondary:hover {
       border-color: var(--border-accent);
-      background: rgba(26, 17, 46, 0.9);
+      background: rgba(24, 24, 30, 0.92);
       transform: translateY(-2px);
     }
 
@@ -1000,7 +1001,7 @@
       position: fixed;
       inset: 0;
       z-index: 90;
-      background: rgba(5, 4, 8, 0.8);
+      background: rgba(5, 5, 7, 0.82);
       backdrop-filter: blur(8px);
       display: none;
       align-items: center;
@@ -1013,13 +1014,13 @@
     }
 
     .modal-card {
-      background: #130c22;
+      background: #0e0e12;
       border: 1px solid var(--border-accent);
       border-radius: 16px;
       max-width: 520px;
       width: 100%;
       padding: 24px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
     }
 
     .modal-head {
@@ -1142,7 +1143,7 @@
     }
   </style>
 </head>
-<body data-theme="violet">
+<body data-theme="mono">
   <div class="bg-simple"></div>
   <div class="bg-grid"></div>
   <div class="scroll-progress" id="scroll-progress"></div>
@@ -1188,11 +1189,11 @@
 
       <div class="header-right">
         <div class="theme-bar" id="theme-bar" aria-label="Color theme">
-          <button class="theme-chip active" data-theme-val="violet" style="--chip-color:#a855f7;">
-            <span class="dot"></span><span>Violet</span>
-          </button>
-          <button class="theme-chip" data-theme-val="mono" style="--chip-color:#ffffff;">
+          <button class="theme-chip active" data-theme-val="mono" style="--chip-color:#ffffff;">
             <span class="dot"></span><span>Mono</span>
+          </button>
+          <button class="theme-chip" data-theme-val="violet" style="--chip-color:#a855f7;">
+            <span class="dot"></span><span>Violet</span>
           </button>
           <button class="theme-chip" data-theme-val="red" style="--chip-color:#ff5a5f;">
             <span class="dot"></span><span>Red</span>
@@ -1319,7 +1320,7 @@
         <div class="card">
           <span class="card-badge">THEMES</span>
           <h3>Dynamic Accent System</h3>
-          <p>Switch between Violet, Mono, Red, Blue, or Emerald — updating both UI and browser icon live.</p>
+          <p>Switch between Mono, Violet, Red, Blue, or Emerald — updating both UI and browser icon live.</p>
         </div>
       </div>
     </section>
@@ -1493,11 +1494,18 @@
   </div>
 
   <footer>
-    <span>© 2026 NoxilClient</span> • <a href="#features">Features</a> • <a href="#mods">Mods</a> • <a href="#compare">Compare</a> • <a href="#security">Security</a> • <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer">Discord</a>
+    <span>© 2026 NoxilClient (noxilclient.github.io)</span> • <a href="#features">Features</a> • <a href="#mods">Mods</a> • <a href="#compare">Compare</a> • <a href="#security">Security</a> • <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer">Discord</a>
   </footer>
 
   <script>
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // 0. Identità del sito su noxilclient.github.io
+    (function setSiteIdentity() {
+      const siteDomain = 'noxilclient.github.io';
+      const siteBrand = 'NoxilClient';
+      document.title = `${siteBrand} (${siteDomain}) — Launch Faster. Play Smoother.`;
+    })();
 
     // 1. OS Detection highlight
     (function highlightDetectedOS() {
@@ -1518,10 +1526,10 @@
       }
     })();
 
-    // 2. Dynamic Theme System (Violet default)
+    // 2. Dynamic Theme System (Mono dark-minimal white default)
     const themes = {
-      violet:  { hex: '#a855f7', bg: '#110622' },
       mono:    { hex: '#ffffff', bg: '#0c0c0f' },
+      violet:  { hex: '#a855f7', bg: '#110622' },
       red:     { hex: '#ff5a5f', bg: '#160708' },
       blue:    { hex: '#38bdf8', bg: '#061222' },
       emerald: { hex: '#10b981', bg: '#05150e' }
@@ -1530,12 +1538,13 @@
     const faviconEl = document.getElementById('dynamic-favicon');
 
     function setFavicon(hex, bgHex) {
-      const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'><rect width='36' height='36' rx='9' fill='${encodeURIComponent(bgHex)}'/><circle cx='18' cy='17' r='7.5' fill='${encodeURIComponent(hex)}'/><ellipse cx='18' cy='17' rx='13' ry='3.5' transform='rotate(-18 18 17)' fill='none' stroke='%23ffffff' stroke-width='1.8'/><rect x='7' y='27.5' width='22' height='1.6' fill='${encodeURIComponent(hex)}'/></svg>`;
+      const ringColor = hex === '#ffffff' ? '%239e9ea8' : '%23ffffff';
+      const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'><rect width='36' height='36' rx='9' fill='${encodeURIComponent(bgHex)}'/><circle cx='18' cy='17' r='7.5' fill='${encodeURIComponent(hex)}'/><ellipse cx='18' cy='17' rx='13' ry='3.5' transform='rotate(-18 18 17)' fill='none' stroke='${ringColor}' stroke-width='1.8'/><rect x='7' y='27.5' width='22' height='1.6' fill='${encodeURIComponent(hex)}'/></svg>`;
       faviconEl.href = `data:image/svg+xml,${svg}`;
     }
 
     function applyTheme(name) {
-      const cfg = themes[name] || themes.violet;
+      const cfg = themes[name] || themes.mono;
       document.documentElement.setAttribute('data-theme', name);
       document.body.setAttribute('data-theme', name);
       setFavicon(cfg.hex, cfg.bg);
@@ -1544,7 +1553,7 @@
         btn.classList.toggle('active', btn.dataset.themeVal === name);
       });
 
-      try { localStorage.setItem('noxil_theme_v6', name); } catch (_) {}
+      try { localStorage.setItem('noxil_theme_v7', name); } catch (_) {}
     }
 
     document.querySelectorAll('.theme-chip').forEach(btn => {
@@ -1552,11 +1561,11 @@
     });
 
     try {
-      const saved = localStorage.getItem('noxil_theme_v6');
+      const saved = localStorage.getItem('noxil_theme_v7');
       if (saved && themes[saved]) applyTheme(saved);
-      else applyTheme('violet');
+      else applyTheme('mono');
     } catch (_) {
-      applyTheme('violet');
+      applyTheme('mono');
     }
 
     // 3. Scroll Progress & Cursor Glow
