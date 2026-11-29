@@ -1,1727 +1,703 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NoxilClient — Launch Faster. Play Smoother.</title>
-  <meta name="google-site-verification" content="C-coubP0ezr3zNbqv3HsPuMl9eZCJyWSmEqAWcMN_xg" />
-  <meta name="description" content="A lightweight, minimal Minecraft client that keeps instances, mods, Microsoft accounts, and settings together — so you can get in and play without the busywork." />
-  <link rel="canonical" href="https://noxilclient.github.io/" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SolarClient — Free High-FPS Minecraft Launcher for Windows</title>
+  <meta name="description" content="SolarClient is a free Minecraft: Java Edition launcher for Windows. It detects your hardware, installs a version-matched stack of open-source performance mods, manages Java, tunes the JVM, and has Modrinth, friends and chat built in.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#07060b">
+  <meta name="google-adsense-account" content="ca-pub-7931973085541540">
+  <link rel="canonical" href="https://figgysmp.shop/">
 
-  <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%23110622'/%3E%3Cpolygon points='7,26 10.2,10 14.5,10 18.8,19.4 20.8,10 25,10 21.8,26 17.5,26 13.2,16.6 11.2,26' fill='%23a855f7'/%3E%3Crect x='7' y='28.2' width='15' height='1.6' fill='%23ffffff' fill-opacity='0.75'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SolarClient">
+  <meta property="og:title" content="SolarClient — Free High-FPS Minecraft Launcher for Windows">
+  <meta property="og:description" content="A free Minecraft: Java Edition launcher that detects your hardware, installs version-matched performance mods, manages Java and tunes the JVM for you.">
+  <meta property="og:url" content="https://figgysmp.shop/">
+  <meta property="og:image" content="https://figgysmp.shop/assets/img/og-launcher.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The SolarClient launcher home screen">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SolarClient — Free High-FPS Minecraft Launcher for Windows">
+  <meta name="twitter:description" content="A free Minecraft: Java Edition launcher that detects your hardware, installs version-matched performance mods, manages Java and tunes the JVM for you.">
+  <meta name="twitter:image" content="https://figgysmp.shop/assets/img/og-launcher.jpg">
+
+  <link rel="icon" href="/assets/img/icon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+  <script>document.documentElement.classList.add('js');</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Pacifico&display=swap" rel="stylesheet">
-
-  <style>
-    /* Default Theme: Violet */
-    :root,
-    [data-theme="violet"] {
-      --bg-base: #090612;
-      --bg-simple-grad: radial-gradient(ellipse 75% 55% at 72% 22%, rgba(168, 85, 247, 0.16), transparent 65%),
-                        radial-gradient(ellipse 65% 50% at 18% 80%, rgba(168, 85, 247, 0.07), transparent 70%),
-                        linear-gradient(180deg, #0d081a 0%, #07050e 100%);
-      --grid-line: rgba(168, 85, 247, 0.045);
-      --surface-card: rgba(17, 11, 30, 0.82);
-      --surface-pill: rgba(20, 13, 35, 0.82);
-      --border-soft: rgba(255, 255, 255, 0.08);
-      --border-accent: rgba(168, 85, 247, 0.45);
-      --accent: #a855f7;
-      --accent-hover: #b973fa;
-      --accent-soft: rgba(168, 85, 247, 0.16);
-      --text-accent: #c084fc;
-      --btn-primary-text: #120422;
-      --glow-rgb: 168, 85, 247;
-      --text-main: #faf5ff;
-      --text-muted: #aba0c4;
-      --safe-green: #22c55e;
-      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    /* Dark White Minimal Theme */
-    [data-theme="mono"] {
-      --bg-base: #070709;
-      --bg-simple-grad: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(255, 255, 255, 0.08), transparent 65%),
-                        radial-gradient(ellipse 60% 45% at 85% 85%, rgba(255, 255, 255, 0.03), transparent 70%),
-                        linear-gradient(180deg, #09090c 0%, #050507 100%);
-      --grid-line: rgba(255, 255, 255, 0.032);
-      --surface-card: rgba(15, 15, 19, 0.78);
-      --surface-pill: rgba(20, 20, 25, 0.85);
-      --border-accent: rgba(255, 255, 255, 0.34);
-      --accent: #ffffff;
-      --accent-hover: #e4e4e9;
-      --accent-soft: rgba(255, 255, 255, 0.09);
-      --text-accent: #ffffff;
-      --btn-primary-text: #070709;
-      --glow-rgb: 255, 255, 255;
-      --text-main: #f5f5f7;
-      --text-muted: #8e8e9a;
-    }
-
-    /* Coral Crimson Theme */
-    [data-theme="red"] {
-      --bg-base: #0b0809;
-      --bg-simple-grad: radial-gradient(ellipse 75% 55% at 72% 22%, rgba(255, 90, 95, 0.14), transparent 65%),
-                        radial-gradient(ellipse 65% 50% at 18% 80%, rgba(255, 90, 95, 0.06), transparent 70%),
-                        linear-gradient(180deg, #0d090a 0%, #090607 100%);
-      --grid-line: rgba(255, 255, 255, 0.035);
-      --surface-card: rgba(18, 12, 14, 0.80);
-      --surface-pill: rgba(22, 15, 17, 0.80);
-      --border-accent: rgba(255, 90, 95, 0.42);
-      --accent: #ff5a5f;
-      --accent-hover: #ff6e73;
-      --accent-soft: rgba(255, 90, 95, 0.14);
-      --text-accent: #ff5a5f;
-      --btn-primary-text: #ffffff;
-      --glow-rgb: 255, 90, 95;
-      --text-main: #f4f4f6;
-      --text-muted: #9e9ea8;
-    }
-
-    /* Blue Theme */
-    [data-theme="blue"] {
-      --bg-base: #060911;
-      --bg-simple-grad: radial-gradient(ellipse 75% 55% at 72% 22%, rgba(56, 189, 248, 0.15), transparent 65%),
-                        radial-gradient(ellipse 65% 50% at 18% 80%, rgba(56, 189, 248, 0.06), transparent 70%),
-                        linear-gradient(180deg, #080d18 0%, #050810 100%);
-      --grid-line: rgba(56, 189, 248, 0.045);
-      --surface-card: rgba(11, 18, 32, 0.82);
-      --surface-pill: rgba(13, 22, 38, 0.82);
-      --border-accent: rgba(56, 189, 248, 0.45);
-      --accent: #38bdf8;
-      --accent-hover: #60c9fa;
-      --accent-soft: rgba(56, 189, 248, 0.15);
-      --text-accent: #56c8fa;
-      --btn-primary-text: #04101c;
-      --glow-rgb: 56, 189, 248;
-      --text-main: #f1f5f9;
-      --text-muted: #98abc0;
-    }
-
-    /* Emerald Theme */
-    [data-theme="emerald"] {
-      --bg-base: #050a07;
-      --bg-simple-grad: radial-gradient(ellipse 75% 55% at 72% 22%, rgba(16, 185, 129, 0.14), transparent 65%),
-                        radial-gradient(ellipse 65% 50% at 18% 80%, rgba(16, 185, 129, 0.06), transparent 70%),
-                        linear-gradient(180deg, #07100b 0%, #040806 100%);
-      --grid-line: rgba(16, 185, 129, 0.045);
-      --surface-card: rgba(10, 20, 14, 0.82);
-      --surface-pill: rgba(12, 24, 17, 0.82);
-      --border-accent: rgba(16, 185, 129, 0.45);
-      --accent: #10b981;
-      --accent-hover: #24cf96;
-      --accent-soft: rgba(16, 185, 129, 0.15);
-      --text-accent: #34d399;
-      --btn-primary-text: #03130d;
-      --glow-rgb: 16, 185, 129;
-      --text-main: #f0fdf4;
-      --text-muted: #96b0a2;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-base);
-      color: var(--text-main);
-      min-height: 100vh;
-      overflow-x: hidden;
-      position: relative;
-      -webkit-font-smoothing: antialiased;
-      transition: background-color 0.35s var(--ease-smooth), color 0.35s var(--ease-smooth);
-    }
-
-    .bg-simple {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      background: var(--bg-simple-grad);
-      transition: background 0.4s var(--ease-smooth);
-    }
-
-    .bg-grid {
-      position: fixed;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      background-image:
-        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-      background-size: 56px 56px;
-      mask-image: radial-gradient(ellipse 90% 80% at 50% 30%, #000 35%, transparent 100%);
-      -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 30%, #000 35%, transparent 100%);
-    }
-
-    .scroll-progress {
-      position: fixed;
-      top: 0;
-      left: 0;
-      height: 2px;
-      width: 100%;
-      transform-origin: left center;
-      transform: scaleX(0);
-      background: var(--accent);
-      z-index: 100;
-      pointer-events: none;
-      will-change: transform;
-    }
-
-    .cursor-glow {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 320px;
-      height: 320px;
-      margin-left: -160px;
-      margin-top: -160px;
-      border-radius: 50%;
-      background: radial-gradient(
-        circle,
-        rgba(var(--glow-rgb), 0.14) 0%,
-        rgba(var(--glow-rgb), 0.04) 45%,
-        transparent 72%
-      );
-      transform: translate3d(-9999px, -9999px, 0);
-      pointer-events: none;
-      z-index: 2;
-      will-change: transform;
-      mix-blend-mode: screen;
-    }
-
-    .reveal {
-      opacity: 0;
-      transform: translate3d(0, 14px, 0);
-      transition: opacity 0.45s var(--ease-smooth), transform 0.45s var(--ease-smooth);
-      will-change: opacity, transform;
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translate3d(0, 0, 0);
-    }
-
-    /* Top Navigation Bar */
-    header.topbar-wrap {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(9, 6, 18, 0.76);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-    }
-
-    .topbar {
-      max-width: 1180px;
-      margin: 0 auto;
-      height: 70px;
-      padding: 0 28px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-    }
-
-    /* Angular Wordmark Brand Lockup */
-    .brand {
-      display: inline-flex;
-      flex-direction: column;
-      text-decoration: none;
-      color: var(--text-main);
-      flex-shrink: 0;
-      user-select: none;
-      transition: transform 0.18s var(--ease-smooth);
-    }
-
-    .brand:hover {
-      transform: translateY(-1px);
-    }
-
-    .brand-wordmark {
-      display: inline-flex;
-      align-items: baseline;
-      font-weight: 900;
-      font-style: italic;
-      font-size: 1.38rem;
-      line-height: 0.96;
-      letter-spacing: -0.045em;
-      text-transform: uppercase;
-      color: var(--text-main);
-    }
-
-    .brand-wordmark .accent-char {
-      color: var(--text-accent);
-      transition: color 0.3s ease;
-    }
-
-    .brand-subrule {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: 3px;
-    }
-
-    .brand-subrule::before,
-    .brand-subrule::after {
-      content: '';
-      flex: 1;
-      height: 1.5px;
-      background: var(--text-accent);
-      opacity: 0.75;
-      transition: background 0.3s ease;
-    }
-
-    .brand-sublabel {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.56rem;
-      font-weight: 800;
-      letter-spacing: 0.28em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      line-height: 1;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-    }
-
-    .nav-links a {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 0.85rem;
-      font-weight: 500;
-      transition: color 0.16s ease;
-    }
-
-    .nav-links a:hover {
-      color: var(--text-main);
-    }
-
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .theme-bar {
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      padding: 3px 5px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .theme-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      font-family: inherit;
-      font-size: 0.72rem;
-      font-weight: 600;
-      padding: 4px 8px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .theme-chip .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--chip-color);
-    }
-
-    .theme-chip.active {
-      background: var(--accent-soft);
-      color: var(--text-accent);
-    }
-
-    .btn-top-download {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 9px 18px;
-      border-radius: 9px;
-      background: var(--accent);
-      color: var(--btn-primary-text);
-      text-decoration: none;
-      font-size: 0.84rem;
-      font-weight: 700;
-      box-shadow: 0 4px 18px rgba(var(--glow-rgb), 0.24);
-      transition: background 0.16s ease, transform 0.16s var(--ease-smooth);
-    }
-
-    .btn-top-download:hover {
-      background: var(--accent-hover);
-      transform: translateY(-1px);
-    }
-
-    /* Main Container */
-    .container {
-      position: relative;
-      z-index: 3;
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 0 28px;
-    }
-
-    /* Hero Section */
-    .hero {
-      padding: 80px 0 56px;
-      max-width: 700px;
-    }
-
-    .status-pills {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 26px;
-    }
-
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 6px 13px;
-      border-radius: 999px;
-      background: var(--surface-pill);
-      border: 1px solid var(--border-soft);
-      color: #ded8ec;
-      font-size: 0.78rem;
-      font-weight: 500;
-    }
-
-    .pill.verified {
-      border-color: rgba(34, 197, 94, 0.35);
-      color: #86efac;
-      background: rgba(12, 30, 18, 0.75);
-    }
-
-    .pill.verified svg {
-      color: var(--safe-green);
-      width: 14px;
-      height: 14px;
-      flex-shrink: 0;
-    }
-
-    h1.hero-heading {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: clamp(3.25rem, 6.4vw, 5.1rem);
-      font-weight: 900;
-      letter-spacing: -0.025em;
-      line-height: 1.03;
-      color: var(--text-main);
-      margin-bottom: 18px;
-    }
-
-    h1.hero-heading .script-word {
-      display: inline-block;
-      font-family: 'Pacifico', cursive;
-      font-weight: 400;
-      font-size: clamp(2.9rem, 5.5vw, 4.4rem);
-      letter-spacing: 0.01em;
-      color: var(--text-accent);
-      position: relative;
-      transition: color 0.3s ease;
-    }
-
-    h1.hero-heading .script-word::after {
-      content: '';
-      position: absolute;
-      left: -4px;
-      right: -4px;
-      bottom: 2px;
-      height: 3px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--accent), transparent);
-      opacity: 0.85;
-    }
-
-    .hero-tagline {
-      font-size: 1.35rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--text-main);
-      margin-bottom: 14px;
-    }
-
-    .hero-tagline .tagline-script {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-style: italic;
-      font-weight: 700;
-      color: var(--text-accent);
-    }
-
-    .hero-sub {
-      font-size: 1.03rem;
-      line-height: 1.68;
-      color: var(--text-muted);
-      max-width: 560px;
-      margin-bottom: 32px;
-    }
-
-    .download-row {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
-    }
-
-    .btn-dl-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      padding: 13px 22px;
-      border-radius: 12px;
-      background: var(--accent);
-      color: var(--btn-primary-text);
-      text-decoration: none;
-      box-shadow: 0 10px 28px rgba(var(--glow-rgb), 0.25);
-      transition: transform 0.16s var(--ease-smooth), background 0.16s ease, box-shadow 0.16s ease;
-    }
-
-    .btn-dl-primary:hover {
-      background: var(--accent-hover);
-      transform: translateY(-2px);
-      box-shadow: 0 14px 34px rgba(var(--glow-rgb), 0.38);
-    }
-
-    .btn-dl-secondary {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      padding: 13px 22px;
-      border-radius: 12px;
-      background: var(--surface-card);
-      border: 1px solid var(--border-soft);
-      color: var(--text-main);
-      text-decoration: none;
-      transition: transform 0.16s var(--ease-smooth), border-color 0.16s ease, background 0.16s ease;
-    }
-
-    .btn-dl-secondary:hover {
-      border-color: var(--border-accent);
-      background: rgba(26, 17, 46, 0.9);
-      transform: translateY(-2px);
-    }
-
-    .dl-icon {
-      width: 20px;
-      height: 20px;
-      flex-shrink: 0;
-    }
-
-    .dl-text-col {
-      display: flex;
-      flex-direction: column;
-      text-align: left;
-      line-height: 1.18;
-    }
-
-    .dl-main {
-      font-size: 0.92rem;
-      font-weight: 700;
-    }
-
-    .dl-sub {
-      font-size: 0.72rem;
-      opacity: 0.76;
-      margin-top: 2px;
-    }
-
-    .detected-bar {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
-
-    .detected-bar .live-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--text-accent);
-    }
-
-    .link-all-builds {
-      color: var(--text-accent);
-      text-decoration: none;
-      font-weight: 600;
-      cursor: pointer;
-      border-bottom: 1px dashed var(--border-accent);
-    }
-
-    /* Quick Metrics Strip */
-    .metrics-strip {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-      margin-bottom: 58px;
-    }
-
-    .metric-box {
-      background: var(--surface-card);
-      border: 1px solid var(--border-soft);
-      border-radius: 14px;
-      padding: 20px 22px;
-      transition: border-color 0.2s ease, transform 0.16s var(--ease-smooth);
-    }
-
-    .metric-box:hover {
-      border-color: var(--border-accent);
-      transform: translateY(-2px);
-    }
-
-    .metric-val {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 1.45rem;
-      font-weight: 700;
-      color: var(--text-accent);
-      margin-bottom: 4px;
-    }
-
-    .metric-lbl {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      font-weight: 500;
-    }
-
-    /* Sections */
-    section.block {
-      padding: 60px 0;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
-    }
-
-    .sec-kicker {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--text-accent);
-      opacity: 0.85;
-      margin-bottom: 6px;
-    }
-
-    .sec-title {
-      font-size: clamp(1.55rem, 2.8vw, 2.1rem);
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      color: var(--text-main);
-      margin-bottom: 24px;
-    }
-
-    .sec-title .title-script {
-      font-family: 'Pacifico', cursive;
-      font-weight: 400;
-      color: var(--text-accent);
-    }
-
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-
-    .card {
-      background: var(--surface-card);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--border-soft);
-      border-radius: 14px;
-      padding: 22px;
-      transition: border-color 0.2s ease, transform 0.16s var(--ease-smooth), background 0.35s ease;
-    }
-
-    .card:hover {
-      border-color: var(--border-accent);
-      transform: translateY(-2px);
-    }
-
-    .card-badge {
-      display: inline-block;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      color: var(--text-accent);
-      background: var(--accent-soft);
-      border: 1px solid rgba(var(--glow-rgb), 0.18);
-      padding: 3px 8px;
-      border-radius: 6px;
-      margin-bottom: 12px;
-    }
-
-    .card h3 {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--text-main);
-      margin-bottom: 8px;
-    }
-
-    .card p {
-      font-size: 0.87rem;
-      color: var(--text-muted);
-      line-height: 1.62;
-    }
-
-    /* Mod Explorer */
-    .mod-controls {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-    }
-
-    .tab-group {
-      display: inline-flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .tab-btn {
-      padding: 7px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border-soft);
-      background: rgba(255, 255, 255, 0.02);
-      color: var(--text-muted);
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .tab-btn.active {
-      background: var(--accent-soft);
-      border-color: var(--border-accent);
-      color: var(--text-accent);
-    }
-
-    .search-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 14px;
-      border-radius: 999px;
-      background: rgba(0, 0, 0, 0.35);
-      border: 1px solid var(--border-soft);
-      min-width: 220px;
-    }
-
-    .search-pill input {
-      background: transparent;
-      border: none;
-      outline: none;
-      color: var(--text-main);
-      font-size: 0.84rem;
-      width: 100%;
-    }
-
-    .mod-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-
-    .mod-item {
-      background: rgba(0, 0, 0, 0.3);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 12px;
-      padding: 14px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      transition: border-color 0.15s ease;
-    }
-
-    .mod-item.active {
-      border-color: var(--border-accent);
-    }
-
-    .mod-tag {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.66rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-accent);
-      opacity: 0.82;
-      margin-bottom: 3px;
-    }
-
-    .mod-name {
-      font-size: 0.89rem;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    .mod-desc {
-      font-size: 0.77rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .toggle {
-      width: 38px;
-      height: 21px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(255, 255, 255, 0.12);
-      position: relative;
-      cursor: pointer;
-      flex-shrink: 0;
-      transition: background 0.16s ease, border-color 0.16s ease;
-    }
-
-    .toggle::after {
-      content: '';
-      position: absolute;
-      top: 2px;
-      left: 2px;
-      width: 15px;
-      height: 15px;
-      border-radius: 50%;
-      background: #ffffff;
-      transition: transform 0.18s var(--ease-smooth), background 0.18s ease;
-    }
-
-    .toggle.active {
-      background: var(--accent);
-      border-color: var(--accent);
-    }
-
-    .toggle.active::after {
-      transform: translateX(17px);
-      background: var(--btn-primary-text);
-    }
-
-    .mod-footer-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 16px;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .mod-actions {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .btn-mini {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border-soft);
-      color: var(--text-main);
-      font-family: inherit;
-      font-size: 0.74rem;
-      font-weight: 600;
-      padding: 5px 10px;
-      border-radius: 7px;
-      cursor: pointer;
-      transition: border-color 0.15s ease, background 0.15s ease;
-    }
-
-    .btn-mini:hover {
-      border-color: var(--border-accent);
-      background: var(--accent-soft);
-    }
-
-    .mod-note {
-      color: var(--text-accent);
-      font-weight: 600;
-    }
-
-    /* Comparison Table */
-    .compare-wrap {
-      background: var(--surface-card);
-      border: 1px solid var(--border-soft);
-      border-radius: 16px;
-      overflow-x: auto;
-    }
-
-    table.compare-table {
-      width: 100%;
-      border-collapse: collapse;
-      text-align: left;
-      font-size: 0.88rem;
-    }
-
-    .compare-table th,
-    .compare-table td {
-      padding: 16px 20px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-    }
-
-    .compare-table th {
-      font-size: 0.76rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-muted);
-      background: rgba(255, 255, 255, 0.02);
-    }
-
-    .compare-table th.hl,
-    .compare-table td.hl {
-      color: var(--text-accent);
-      font-weight: 700;
-      background: var(--accent-soft);
-    }
-
-    .compare-table tr:last-child td {
-      border-bottom: none;
-    }
-
-    /* Security & Checksum Box */
-    .sec-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 16px;
-    }
-
-    .hash-box {
-      margin-top: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: rgba(0, 0, 0, 0.38);
-      border: 1px solid var(--border-soft);
-      border-radius: 10px;
-      padding: 10px 14px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      color: var(--text-muted);
-    }
-
-    .hash-text {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .btn-copy-hash {
-      border: 1px solid var(--border-accent);
-      background: var(--accent-soft);
-      color: var(--text-accent);
-      font-family: inherit;
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 5px 10px;
-      border-radius: 6px;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    /* FAQ Accordion */
-    .faq-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .faq-item {
-      background: var(--surface-card);
-      border: 1px solid var(--border-soft);
-      border-radius: 14px;
-      overflow: hidden;
-      transition: border-color 0.2s ease;
-    }
-
-    .faq-item.open {
-      border-color: var(--border-accent);
-    }
-
-    .faq-q {
-      width: 100%;
-      padding: 18px 20px;
-      background: transparent;
-      border: none;
-      color: var(--text-main);
-      font-family: inherit;
-      font-size: 0.94rem;
-      font-weight: 600;
-      text-align: left;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      cursor: pointer;
-    }
-
-    .faq-icon {
-      color: var(--text-accent);
-      font-family: 'JetBrains Mono', monospace;
-      font-weight: 700;
-      transition: transform 0.2s ease;
-    }
-
-    .faq-item.open .faq-icon {
-      transform: rotate(45deg);
-    }
-
-    .faq-a {
-      display: grid;
-      grid-template-rows: 0fr;
-      transition: grid-template-rows 0.25s var(--ease-smooth);
-    }
-
-    .faq-item.open .faq-a {
-      grid-template-rows: 1fr;
-    }
-
-    .faq-inner {
-      overflow: hidden;
-    }
-
-    .faq-inner p {
-      padding: 0 20px 18px;
-      font-size: 0.86rem;
-      color: var(--text-muted);
-      line-height: 1.65;
-    }
-
-    /* Releases Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 90;
-      background: rgba(5, 4, 8, 0.8);
-      backdrop-filter: blur(8px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-card {
-      background: #130c22;
-      border: 1px solid var(--border-accent);
-      border-radius: 16px;
-      max-width: 520px;
-      width: 100%;
-      padding: 24px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
-    }
-
-    .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-    }
-
-    .modal-head h3 {
-      font-size: 1.05rem;
-      font-weight: 800;
-    }
-
-    .modal-close {
-      background: transparent;
-      border: none;
-      color: var(--text-muted);
-      font-size: 1.2rem;
-      cursor: pointer;
-    }
-
-    .release-rows {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .release-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px 14px;
-      border-radius: 11px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border-soft);
-      text-decoration: none;
-      color: var(--text-main);
-      transition: border-color 0.15s ease;
-    }
-
-    .release-row:hover {
-      border-color: var(--border-accent);
-    }
-
-    .release-row strong {
-      display: block;
-      font-size: 0.88rem;
-    }
-
-    .release-row span {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-    }
-
-    .release-tag {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--text-accent);
-      background: var(--accent-soft);
-      padding: 4px 9px;
-      border-radius: 6px;
-    }
-
-    footer {
-      position: relative;
-      z-index: 3;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
-      padding: 32px 28px;
-      text-align: center;
-      font-size: 0.82rem;
-      color: var(--text-muted);
-    }
-
-    footer a {
-      color: var(--text-accent);
-      text-decoration: none;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-      }
-      .cursor-glow, .scroll-progress {
-        display: none !important;
-      }
-    }
-
-    @media (max-width: 1120px) {
-      .nav-links {
-        display: none;
-      }
-    }
-
-    @media (max-width: 900px) {
-      .cards-grid,
-      .sec-grid {
-        grid-template-columns: 1fr;
-      }
-      .metrics-strip {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .hero {
-        padding-top: 56px;
-      }
-    }
-
-    @media (max-width: 640px) {
-      .mod-grid,
-      .metrics-strip {
-        grid-template-columns: 1fr;
-      }
-      .cursor-glow {
-        display: none;
-      }
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="/assets/img/screens/launchpad.webp" type="image/webp" fetchpriority="high">
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261101b">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://figgysmp.shop/#organization",
+  "name": "SolarClient",
+  "url": "https://figgysmp.shop/",
+  "logo": "https://figgysmp.shop/assets/img/icon-512.png",
+  "description": "Independent developers of SolarClient, a free performance-focused Minecraft: Java Edition launcher.",
+  "sameAs": [
+    "https://github.com/sharktoothgaming56-maker",
+    "https://github.com/sharktoothgaming56-maker/solarclient-launcher",
+    "https://discord.gg/h6XVyf2Pqd"
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://figgysmp.shop/#website",
+  "url": "https://figgysmp.shop/",
+  "name": "SolarClient",
+  "description": "Free performance-focused Minecraft: Java Edition launcher for Windows, plus in-depth Minecraft performance guides.",
+  "publisher": {
+    "@id": "https://figgysmp.shop/#organization"
+  },
+  "inLanguage": "en"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "SolarClient",
+  "applicationCategory": "GameApplication",
+  "applicationSubCategory": "Minecraft launcher",
+  "operatingSystem": "Windows 10, Windows 11",
+  "url": "https://figgysmp.shop/",
+  "downloadUrl": "https://github.com/sharktoothgaming56-maker/solarclient-launcher/releases/latest",
+  "softwareRequirements": "Windows 10 or 11 (64-bit), OpenGL 4.5 compatible graphics, a Microsoft account that owns Minecraft: Java Edition",
+  "description": "SolarClient is a free Minecraft: Java Edition launcher for Windows that bundles a curated stack of open-source performance mods, manages Java runtimes automatically, and tunes JVM garbage collection to your allocated memory.",
+  "image": "https://figgysmp.shop/assets/img/og-launcher.jpg",
+  "screenshot": "https://figgysmp.shop/assets/img/og-launcher.jpg",
+  "author": {
+    "@id": "https://figgysmp.shop/#organization"
+  },
+  "publisher": {
+    "@id": "https://figgysmp.shop/#organization"
+  },
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
 </head>
-<body data-theme="violet">
-  <div class="bg-simple"></div>
-  <div class="bg-grid"></div>
-  <div class="scroll-progress" id="scroll-progress"></div>
-  <div class="cursor-glow" id="cursor-glow"></div>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <canvas id="skyCanvas" aria-hidden="true"></canvas>
+  <div class="ambient-glow-purple" aria-hidden="true"></div>
+  <div class="ambient-glow-bottom" aria-hidden="true"></div>
 
-  <!-- Header -->
-  <header class="topbar-wrap">
-    <div class="topbar">
-      <a href="#" class="brand" aria-label="NoxilClient Home">
-        <span class="brand-wordmark">
-          <span>NO</span><span class="accent-char">X</span><span>IL</span>
-        </span>
-        <span class="brand-subrule">
-          <span class="brand-sublabel">CLIENT</span>
-        </span>
+  <div class="container">
+    <header class="header-nav">
+      <a href="/" class="brand">
+        <img src="/assets/img/solar-client-logo.png" alt="SolarClient" class="brand-wordmark" width="942" height="257">
       </a>
-
-      <nav class="nav-links">
-        <a href="#features">Features</a>
-        <a href="#mods">Mods</a>
-        <a href="#compare">Compare</a>
-        <a href="#security">Security</a>
-        <a href="#faq">FAQ</a>
-        <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer">Discord</a>
+      <nav class="nav-actions" aria-label="Main">
+        <a href="/#download" class="nav-link" aria-current="page">Download</a>
+        <a href="/#features" class="nav-link">Features</a>
+        <a href="/guides/" class="nav-link">Guides</a>
+        <a href="/faq.html" class="nav-link">FAQ</a>
+        <a href="/changelog.html" class="nav-link">Changelog</a>
+        <a href="/about.html" class="nav-link">About</a>
+        <a href="/support.html" class="nav-link">Support</a>
       </nav>
+    </header>
 
-      <div class="header-right">
-        <div class="theme-bar" id="theme-bar" aria-label="Color theme">
-          <button class="theme-chip active" data-theme-val="violet" style="--chip-color:#a855f7;">
-            <span class="dot"></span><span>Violet</span>
-          </button>
-          <button class="theme-chip" data-theme-val="mono" style="--chip-color:#ffffff;">
-            <span class="dot"></span><span>Mono</span>
-          </button>
-          <button class="theme-chip" data-theme-val="red" style="--chip-color:#ff5a5f;">
-            <span class="dot"></span><span>Red</span>
-          </button>
-          <button class="theme-chip" data-theme-val="blue" style="--chip-color:#38bdf8;">
-            <span class="dot"></span><span>Blue</span>
-          </button>
-          <button class="theme-chip" data-theme-val="emerald" style="--chip-color:#10b981;">
-            <span class="dot"></span><span>Emerald</span>
-          </button>
-        </div>
-
-        <a href="#downloads" class="btn-top-download">Download Now</a>
-      </div>
-    </div>
-  </header>
-
-  <main class="container">
-    <!-- Hero -->
-    <section id="downloads" class="hero reveal visible">
-      <div class="status-pills">
-        <span class="pill">Native Minecraft client</span>
-        <span class="pill verified">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <path d="M12 3l7 3v6c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6l7-3z"/>
-            <path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          <span>VirusTotal 0/62</span>
-        </span>
-        <span class="pill">100 MB footprint</span>
-      </div>
-
-      <h1 class="hero-heading">
-        Noxil
-        <span class="script-word">Client.</span>
-      </h1>
-
-      <div class="hero-tagline">Launch Faster. <span class="tagline-script">Play Smoother.</span></div>
-
-      <p class="hero-sub">
-        A lightweight, minimal Minecraft client that keeps instances, mods, Microsoft accounts, and settings together — so you can get in and play without the busywork.
-      </p>
-
-      <div class="download-row">
-        <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer" class="btn-dl-primary" id="btn-linux">
-          <svg class="dl-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M12 2c-2.1 0-3.5 1.8-3.5 4.2 0 1.4.4 2.7.2 4-.5 1.7-2.2 3.1-2.8 5-.5 1.5-.1 3.2.8 4.4.8 1.1 2 1.8 3.3 2 .7.1 1.4-.1 2-.4.6.3 1.3.5 2 .4 1.3-.2 2.5-.9 3.3-2 .9-1.2 1.3-2.9.8-4.4-.6-1.9-2.3-3.3-2.8-5-.2-1.3.2-2.6.2-4C15.5 3.8 14.1 2 12 2zm-1.6 4.4a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6zm3.2 0a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6zM12 9.2c.9 0 1.8.4 2.2 1.1-.6.6-1.4.9-2.2.9s-1.6-.3-2.2-.9c.4-.7 1.3-1.1 2.2-1.1z"/>
-          </svg>
-          <span class="dl-text-col">
-            <span class="dl-main">Download for Linux</span>
-            <span class="dl-sub">v1.3 (x64 .zip)</span>
-          </span>
-        </a>
-
-        <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer" class="btn-dl-secondary" id="btn-windows">
-          <svg class="dl-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M3 5.5L10.5 4.4V11.3H3V5.5zm8.5-1.2L21 2.8V11.3H11.5V4.3zM3 12.3H10.5V19.2L3 18.1V12.3zm8.5 0H21V20.8L11.5 19.3V12.3z"/>
-          </svg>
-          <span class="dl-text-col">
-            <span class="dl-main">Download for Windows (.exe)</span>
-            <span class="dl-sub">v1.3 • Windows 64-bit</span>
-          </span>
-        </a>
-      </div>
-
-      <div class="detected-bar">
-        <span class="live-dot"></span>
-        <span id="detected-os-text">Detecting platform...</span>
-        <span>•</span>
-        <a class="link-all-builds" id="open-releases-btn">All platforms &amp; checksums</a>
-      </div>
-    </section>
-
-    <!-- Metrics Strip -->
-    <div class="metrics-strip reveal">
-      <div class="metric-box">
-        <div class="metric-val">~100 MB</div>
-        <div class="metric-lbl">Client memory footprint</div>
-      </div>
-      <div class="metric-box">
-        <div class="metric-val">&lt; 1.2s</div>
-        <div class="metric-lbl">Cold startup speed</div>
-      </div>
-      <div class="metric-box">
-        <div class="metric-val">0 / 62</div>
-        <div class="metric-lbl">Clean VirusTotal report</div>
-      </div>
-      <div class="metric-box">
-        <div class="metric-val">100% Free</div>
-        <div class="metric-lbl">No locked core features</div>
-      </div>
-    </div>
-
-    <!-- Features -->
-    <section id="features" class="block reveal">
-      <div class="sec-kicker">Features</div>
-      <h2 class="sec-title">Everything in One <span class="title-script">Clean</span> Workspace</h2>
-      <div class="cards-grid">
-        <div class="card">
-          <span class="card-badge">INSTANCES</span>
-          <h3>Isolated Profiles</h3>
-          <p>Keep separate Fabric, Quilt, or Vanilla profiles, resource packs, and configs cleanly isolated without file conflicts.</p>
-        </div>
-        <div class="card">
-          <span class="card-badge">ACCOUNTS</span>
-          <h3>Instant Account Switcher</h3>
-          <p>Switch between your Microsoft accounts in one click with encrypted local token storage.</p>
-        </div>
-        <div class="card">
-          <span class="card-badge">ENGINE</span>
-          <h3>Zero-Bloat Native Core</h3>
-          <p>No Electron overhead or background telemetry daemons — your CPU and RAM stay dedicated to the game.</p>
-        </div>
-        <div class="card">
-          <span class="card-badge">MODS</span>
-          <h3>One-Click Mod Library</h3>
-          <p>Toggle built-in HUD and visual enhancements or drop in your favorite mods with automatic version checks.</p>
-        </div>
-        <div class="card">
-          <span class="card-badge">MEMORY</span>
-          <h3>Smart RAM Allocation</h3>
-          <p>Pre-tuned JVM arguments and memory sliders prevent micro-stutters and frame drops during combat.</p>
-        </div>
-        <div class="card">
-          <span class="card-badge">THEMES</span>
-          <h3>Dynamic Accent System</h3>
-          <p>Switch between Violet, Mono, Red, Blue, or Emerald — updating both UI and browser icon live.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Mods -->
-    <section id="mods" class="block reveal">
-      <div class="sec-kicker">Built-in Mods</div>
-      <h2 class="sec-title">Quick Module Controls</h2>
-      <div class="card">
-        <div class="mod-controls">
-          <div class="tab-group">
-            <button class="tab-btn active" data-tab="ALL">All</button>
-            <button class="tab-btn" data-tab="HUD">HUD</button>
-            <button class="tab-btn" data-tab="Visuals">Visuals</button>
-            <button class="tab-btn" data-tab="Performance">Performance</button>
+    <main id="main">
+      <section class="hero" id="download">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="version-tag" id="versionTag">Free &middot; Windows 10 &amp; 11</p>
+            <h1 class="hero-title">
+              <span class="line">Minecraft, tuned</span>
+              <span class="line">to <span class="highlight">your machine.</span></span>
+            </h1>
+            <p class="hero-desc">
+              SolarClient reads your CPU, GPU and memory, installs a version-matched stack of open-source performance mods, sets up the right Java and sizes the JVM for your hardware. Then you press Launch.
+            </p>
+            <div class="download-zone">
+              <div class="cta-row">
+                <a class="btn-main needs-agree" id="primaryDownloadBtn" data-download-btn data-href="https://github.com/sharktoothgaming56-maker/solarclient-launcher/releases/latest" role="link" tabindex="0" aria-disabled="true" rel="noopener">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                  </svg>
+                  Download for Windows
+                </a>
+                <a class="btn-ghost" href="#features">
+                  Take the tour
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
+                </a>
+              </div>
+              <label class="legal-agree" id="legalAgree" for="legalAgreeBox">
+                <input type="checkbox" id="legalAgreeBox" autocomplete="off">
+                <span>I have read and agree to the <a href="/terms.html" target="_blank" rel="noopener">Terms of Service</a> and the <a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span>
+              </label>
+              <p class="meta-details">
+                <span>Windows 10 / 11 &middot; 64-bit</span>
+                <span aria-hidden="true">/</span>
+                <span>Installer (.exe)</span>
+                <span aria-hidden="true">/</span>
+                <span>Free</span>
+              </p>
+            </div>
           </div>
-          <div class="search-pill">
-            <span>⌕</span>
-            <input type="text" id="mod-search" placeholder="Search modules..." />
+
+          <aside class="release-card" aria-label="Current release">
+            <div class="release-head">
+              <span class="release-label">Current release</span>
+              <span class="release-ver" data-latest-version>latest</span>
+            </div>
+            <dl class="release-rows">
+              <dt>Published</dt><dd><time data-release-date>On GitHub Releases</time></dd>
+              <dt>Size</dt><dd id="dlSize">~93 MB</dd>
+              <dt>Platform</dt><dd>Windows 10 / 11 x64</dd>
+              <dt>Source</dt><dd><a href="https://github.com/sharktoothgaming56-maker/solarclient-launcher" rel="noopener" target="_blank">Public on GitHub</a></dd>
+            </dl>
+            <div class="hash-bar">
+              <code class="hash-code" id="hashCode">Loading the current release hash from GitHub&hellip;</code>
+              <button class="btn-hash-copy" type="button" data-copy-target="hashCode" data-copy-label="Copied SHA-256 to clipboard">Copy</button>
+            </div>
+            <div class="trust-strip">
+              <div class="trust-left">
+                <span class="trust-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    <polyline points="9 12 11 14 15 10"></polyline>
+                  </svg>
+                </span>
+                <span>
+                  <span class="trust-text-title">SHA-256, read live</span>
+                  <span class="trust-text-sub">Pulled from the release itself, so it always matches the file you get.</span>
+                </span>
+              </div>
+              <a class="btn-scan vt-link" href="https://www.virustotal.com/gui/home/search" rel="noopener nofollow" target="_blank">VirusTotal &rarr;</a>
+            </div>
+          </aside>
+        </div>
+
+        <div class="hero-shot" data-tilt>
+          <div class="frame">
+            <img src="/assets/img/screens/launchpad.webp" width="2160" height="1350" alt="The SolarClient launchpad: a 1.21.11 Fabric instance ready to launch, with detected hardware, a memory slider and one-click performance mods." fetchpriority="high" decoding="async">
+          </div>
+          <div class="shot-chip c1" aria-hidden="true">
+            <span class="chip-ic">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line><line x1="20" y1="9" x2="23" y2="9"></line><line x1="20" y1="14" x2="23" y2="14"></line><line x1="1" y1="9" x2="4" y2="9"></line><line x1="1" y1="14" x2="4" y2="14"></line></svg>
+            </span>
+            <span><small>Rig detected</small>CPU, GPU &amp; RAM read on launch</span>
+          </div>
+          <div class="shot-chip c2" aria-hidden="true">
+            <span class="chip-ic ok">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+            </span>
+            <span><small>Performance mods</small>8 installed in one click</span>
+          </div>
+          <div class="shot-chip c3" aria-hidden="true">
+            <span class="chip-ic">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+            </span>
+            <span><small>JVM</small>G1GC sized to your memory</span>
           </div>
         </div>
-        <div class="mod-grid" id="mod-grid"></div>
-        <div class="mod-footer-bar">
-          <span id="mod-count">0 modules enabled</span>
-          <div class="mod-actions">
-            <span class="mod-note" id="mod-note"></span>
-            <button class="btn-mini" id="enable-all-btn">Enable All</button>
-            <button class="btn-mini" id="reset-mods-btn">Reset</button>
-          </div>
-        </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Comparison -->
-    <section id="compare" class="block reveal">
-      <div class="sec-kicker">Comparison</div>
-      <h2 class="sec-title">Why Switch to <span class="title-script">Noxil?</span></h2>
-      <div class="compare-wrap">
-        <table class="compare-table">
-          <thead>
-            <tr>
-              <th>Capability</th>
-              <th class="hl">NoxilClient v1.3</th>
-              <th>Standard Launcher</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Client Footprint</td>
-              <td class="hl">~100 MB Native</td>
-              <td>550+ MB Web Wrapper</td>
-            </tr>
-            <tr>
-              <td>Isolated Instances</td>
-              <td class="hl">Built-in 1-Click Profiles</td>
-              <td>Manual Folder Setup</td>
-            </tr>
-            <tr>
-              <td>Built-in HUD &amp; Visual Tweaks</td>
-              <td class="hl">Included &amp; Free</td>
-              <td>Requires External Setup</td>
-            </tr>
-            <tr>
-              <td>Linux &amp; Windows Support</td>
-              <td class="hl">Native x64 Builds</td>
-              <td>Standard</td>
-            </tr>
-            <tr>
-              <td>Background Ads / Bloat</td>
-              <td class="hl">None (0 Trackers)</td>
-              <td>Store &amp; News Feeds</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- Security -->
-    <section id="security" class="block reveal">
-      <div class="sec-kicker">Security &amp; Verification</div>
-      <h2 class="sec-title">Clean, Transparent &amp; Verified</h2>
-      <div class="sec-grid">
-        <div class="card">
-          <h3>VirusTotal 0/62 Clean Scan</h3>
-          <p>Every release binary is scanned before publishing. No adware, no background miners, and zero hidden network calls. Join the <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer">Discord</a> to verify release hashes.</p>
-          <div class="hash-box">
-            <span class="hash-text" id="sha-value">SHA256: 8f94c2e19b7a4d03e61f52c8a904b7d1e32f8a1c64b90d2e71a5c3f89012d4e7</span>
-            <button class="btn-copy-hash" id="copy-hash-btn">Copy SHA256</button>
-          </div>
-        </div>
-        <div class="card">
-          <h3>Official Microsoft Auth</h3>
-          <p>Official Microsoft OAuth authentication runs directly through Microsoft endpoints — your credentials never touch third-party servers.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- FAQ -->
-    <section id="faq" class="block reveal">
-      <div class="sec-kicker">FAQ</div>
-      <h2 class="sec-title">Frequently Asked Questions</h2>
-      <div class="faq-list">
-        <div class="faq-item open">
-          <button class="faq-q">
-            <span>Which Minecraft versions and mod loaders are supported?</span>
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-a">
-            <div class="faq-inner">
-              <p>NoxilClient supports modern Minecraft releases (including 1.20.x, 1.21.x, and 26.x) with native Fabric and Vanilla isolated instance profiles.</p>
+      <section class="stack-strip" aria-label="Performance mods SolarClient installs">
+        <p class="eyebrow">The open-source stack it installs for you</p>
+        <div class="marquee">
+          <div class="marquee-track">
+            <div class="marquee-group">
+              <span class="mod-pill"><i></i>Sodium</span>
+              <span class="mod-pill"><i></i>Lithium</span>
+              <span class="mod-pill"><i></i>FerriteCore</span>
+              <span class="mod-pill"><i></i>Entity Culling</span>
+              <span class="mod-pill"><i></i>ImmediatelyFast</span>
+              <span class="mod-pill"><i></i>Krypton</span>
+              <span class="mod-pill"><i></i>Dynamic FPS</span>
+              <span class="mod-pill"><i></i>Fabric API</span>
+            </div>
+            <div class="marquee-group" aria-hidden="true">
+              <span class="mod-pill"><i></i>Sodium</span>
+              <span class="mod-pill"><i></i>Lithium</span>
+              <span class="mod-pill"><i></i>FerriteCore</span>
+              <span class="mod-pill"><i></i>Entity Culling</span>
+              <span class="mod-pill"><i></i>ImmediatelyFast</span>
+              <span class="mod-pill"><i></i>Krypton</span>
+              <span class="mod-pill"><i></i>Dynamic FPS</span>
+              <span class="mod-pill"><i></i>Fabric API</span>
             </div>
           </div>
         </div>
-        <div class="faq-item">
-          <button class="faq-q">
-            <span>Does it work on both Linux and Windows?</span>
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-a">
-            <div class="faq-inner">
-              <p>Yes — native x64 builds are available for Linux (.zip / AppImage) and Windows 10/11 (.exe), with automatic OS detection on the download bar.</p>
-            </div>
-          </div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-q">
-            <span>Is NoxilClient completely free?</span>
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-a">
-            <div class="faq-inner">
-              <p>Yes. All instance management, performance presets, and built-in HUD/Visual modules are 100% free with no paywalls.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
+      </section>
 
-  <!-- All Releases Modal -->
-  <div class="modal-backdrop" id="releases-modal" aria-hidden="true">
-    <div class="modal-card">
-      <div class="modal-head">
-        <h3>NoxilClient v1.3 — All Releases</h3>
-        <button class="modal-close" id="close-releases-btn" aria-label="Close">✕</button>
+      <section class="stats" aria-label="SolarClient in numbers">
+        <div class="stat" data-reveal style="--i:0">
+          <span class="stat-num" data-count="24">24</span>
+          <p class="stat-label">parallel connections for assets, sounds and libraries</p>
+        </div>
+        <div class="stat" data-reveal style="--i:1">
+          <span class="stat-num" data-count="8">8</span>
+          <p class="stat-label">open-source performance mods, matched to your version</p>
+        </div>
+        <div class="stat" data-reveal style="--i:2">
+          <span class="stat-num" data-count="0">0</span>
+          <p class="stat-label">Java installs to manage &mdash; the right runtime is fetched for you</p>
+        </div>
+        <div class="stat" data-reveal style="--i:3">
+          <span class="stat-num">$0</span>
+          <p class="stat-label">to download and use. A few ads keep it that way</p>
+        </div>
+      </section>
+
+      <section class="sec tour" id="features">
+        <div class="sec-head" data-reveal>
+          <p class="eyebrow">Product tour</p>
+          <h2 class="sec-title">Mods, friends, versions, themes. <span class="dim">All in one launcher.</span></h2>
+          <p class="sec-sub">Every screenshot on this page is the real launcher. Scroll through what it does.</p>
+        </div>
+
+        <div class="tour-grid">
+          <ol class="tour-steps">
+            <li class="tour-step is-active" data-step="0">
+              <span class="tour-num" aria-hidden="true">01</span>
+              <p class="tour-kicker">Launchpad</p>
+              <h3>Knows your rig before the first launch.</h3>
+              <p>SolarClient reads your CPU, GPU and RAM, rates the machine and suggests how much memory Minecraft should get. One button installs the performance mods for your loader and tunes them to your hardware.</p>
+              <ul class="tour-points">
+                <li>Hardware tier and memory recommendation</li>
+                <li>&ldquo;Install all &amp; auto-tune&rdquo; for Fabric instances</li>
+                <li>Levels that grow with playtime, Coal to Netherite</li>
+              </ul>
+              <div class="frame tour-inline"><img src="/assets/img/screens/launchpad.webp" width="2160" height="1350" alt="" loading="lazy" decoding="async"></div>
+            </li>
+            <li class="tour-step" data-step="1">
+              <span class="tour-num" aria-hidden="true">02</span>
+              <p class="tour-kicker">Content</p>
+              <h3>Find a mod, press Install, play.</h3>
+              <p>Search Modrinth for mods, modpacks and resource packs without opening a browser. Results are filtered to the instance you are installing into, so you only see what runs on that version and loader.</p>
+              <ul class="tour-points">
+                <li>Import and export modpacks</li>
+                <li>Sync mods over from another instance</li>
+                <li>Drop in your own .jar or resource pack</li>
+              </ul>
+              <div class="frame tour-inline"><img src="/assets/img/screens/mods.webp" width="2160" height="1350" alt="" loading="lazy" decoding="async"></div>
+            </li>
+            <li class="tour-step" data-step="2">
+              <span class="tour-num" aria-hidden="true">03</span>
+              <p class="tour-kicker">Versions</p>
+              <h3>Every release, kept apart.</h3>
+              <p>From the newest 26.x releases back through 1.21, 1.20 and older. Each instance has its own mods, memory and Java runtime, so a PvP setup and a 200-mod pack never step on each other.</p>
+              <ul class="tour-points">
+                <li>Vanilla and Fabric instances</li>
+                <li>Separate mods, RAM and Java per instance</li>
+                <li>Game files download over 24 connections</li>
+              </ul>
+              <div class="frame tour-inline"><img src="/assets/img/screens/versions.webp" width="2160" height="1350" alt="" loading="lazy" decoding="async"></div>
+            </li>
+            <li class="tour-step" data-step="3">
+              <span class="tour-num" aria-hidden="true">04</span>
+              <p class="tour-kicker">Friends</p>
+              <h3>Your friends list lives in the launcher.</h3>
+              <p>See who is online and which instance they are playing, message them, start a group chat and invite people to your server &mdash; no second app open.</p>
+              <ul class="tour-points">
+                <li>Live presence: online, in game, which instance</li>
+                <li>DMs and group chats with replies and edits</li>
+                <li>Blocking and reporting built in</li>
+              </ul>
+              <div class="frame tour-inline"><img src="/assets/img/screens/friends.webp" width="2160" height="1350" alt="" loading="lazy" decoding="async"></div>
+            </li>
+            <li class="tour-step" data-step="4">
+              <span class="tour-num" aria-hidden="true">05</span>
+              <p class="tour-kicker">Customize</p>
+              <h3>Make it look like yours.</h3>
+              <p>Pick a scene &mdash; Cherry Grove, Frozen Peaks, The End, Deep Ocean and more &mdash; or use your own photo. The whole launcher re-themes around it.</p>
+              <ul class="tour-points">
+                <li>Built-in Minecraft scenes plus your own photo</li>
+                <li>A separate wallpaper for the Game Monitor</li>
+                <li>Everything saves automatically</li>
+              </ul>
+              <div class="frame tour-inline"><img src="/assets/img/screens/launchpad-cherry.webp" width="2160" height="1350" alt="" loading="lazy" decoding="async"></div>
+            </li>
+          </ol>
+
+          <div class="tour-stage" aria-hidden="true">
+            <div class="frame">
+              <div class="tour-screens">
+                <img class="is-active" src="/assets/img/screens/launchpad.webp" width="2160" height="1350" alt="" decoding="async">
+                <img src="/assets/img/screens/mods.webp" width="2160" height="1350" alt="" loading="lazy" decoding="async">
+                <img src="/assets/img/screens/versions.webp" width="2160" height="1350" alt="" loading="lazy" decoding="async">
+                <img src="/assets/img/screens/friends.webp" width="2160" height="1350" alt="" loading="lazy" decoding="async">
+                <img src="/assets/img/screens/launchpad-cherry.webp" width="2160" height="1350" alt="" loading="lazy" decoding="async">
+              </div>
+            </div>
+            <div class="tour-caption">
+              <span class="tour-label">01 &mdash; Launchpad</span>
+              <span class="tour-dots"><span class="is-active"></span><span></span><span></span><span></span><span></span></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" id="under-the-hood">
+        <div class="sec-head" data-reveal>
+          <p class="eyebrow">Under the hood</p>
+          <h2 class="sec-title">The parts you never have to think about.</h2>
+          <p class="sec-sub">What happens between pressing Launch and loading into the world.</p>
+        </div>
+        <div class="bento">
+          <article class="b-card wide" data-reveal style="--i:0">
+            <div class="b-viz">
+              <svg class="ft-graph" viewBox="0 0 600 150" role="img" aria-label="Illustration: frame times with default JVM flags spike during garbage collection; with tuned flags they stay flat.">
+                <line class="grid" x1="0" y1="30" x2="600" y2="30"></line>
+                <line class="grid" x1="0" y1="75" x2="600" y2="75"></line>
+                <line class="grid" x1="0" y1="120" x2="600" y2="120"></line>
+                <path class="spiky" d="M0 112 L40 110 L60 112 L72 40 L84 111 L130 109 L170 112 L184 62 L196 110 L250 112 L290 108 L302 22 L316 111 L370 110 L410 112 L424 70 L436 109 L490 111 L520 108 L532 48 L546 110 L600 111"></path>
+                <path class="smooth" d="M0 104 C60 102 90 106 150 103 S240 101 300 104 S400 106 450 102 S560 103 600 104"></path>
+              </svg>
+              <div class="ft-legend"><span>Default flags</span><span class="on">SolarClient G1GC</span><span>Illustrative frame times</span></div>
+            </div>
+            <h3>Garbage collection tuned to your memory</h3>
+            <p>Custom G1GC flags, scaled to the memory you allocate, cut the collection pauses that show up as stutter in PvP, chunk loading and big modpacks. No JVM arguments to research or paste &mdash; the <a href="/guides/allocate-ram-minecraft.html">RAM guide</a> explains what they do.</p>
+          </article>
+
+          <article class="b-card" data-reveal style="--i:1">
+            <div class="b-viz">
+              <div class="dl-bars" aria-hidden="true">
+                <span class="dl-bar" style="--i:0"></span><span class="dl-bar" style="--i:5"></span><span class="dl-bar" style="--i:2"></span><span class="dl-bar" style="--i:7"></span><span class="dl-bar" style="--i:1"></span><span class="dl-bar" style="--i:6"></span><span class="dl-bar" style="--i:3"></span><span class="dl-bar" style="--i:8"></span>
+                <span class="dl-bar" style="--i:4"></span><span class="dl-bar" style="--i:9"></span><span class="dl-bar" style="--i:2"></span><span class="dl-bar" style="--i:6"></span><span class="dl-bar" style="--i:0"></span><span class="dl-bar" style="--i:7"></span><span class="dl-bar" style="--i:3"></span><span class="dl-bar" style="--i:5"></span>
+                <span class="dl-bar" style="--i:8"></span><span class="dl-bar" style="--i:1"></span><span class="dl-bar" style="--i:9"></span><span class="dl-bar" style="--i:4"></span><span class="dl-bar" style="--i:6"></span><span class="dl-bar" style="--i:2"></span><span class="dl-bar" style="--i:7"></span><span class="dl-bar" style="--i:3"></span>
+              </div>
+              <div class="dl-meta"><span>assets / libraries / sounds</span><span>24 &times;</span></div>
+            </div>
+            <h3>24 downloads at once</h3>
+            <p>Assets, sounds and libraries come down in parallel, so a fresh install usually finishes in well under a minute on broadband.</p>
+          </article>
+
+          <article class="b-card" data-reveal style="--i:0">
+            <div class="b-viz chip-row" aria-hidden="true">
+              <span class="mono-chip">Temurin 8</span>
+              <span class="mono-chip">Temurin 17</span>
+              <span class="mono-chip on">Temurin 21</span>
+              <span class="mono-chip">auto</span>
+            </div>
+            <h3>Java, handled</h3>
+            <p>It downloads the exact Eclipse Temurin runtime each version needs, keeps them side by side and removes ones nothing uses. See the <a href="/guides/minecraft-java-version-guide.html">Java version chart</a>.</p>
+          </article>
+
+          <article class="b-card" data-reveal style="--i:1">
+            <div class="b-ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            </div>
+            <h3>Official Microsoft sign-in</h3>
+            <p>The same Microsoft and Xbox OAuth flow the vanilla launcher uses. You type your password on Microsoft&rsquo;s page; it never reaches the launcher or our servers.</p>
+          </article>
+
+          <article class="b-card" data-reveal style="--i:2">
+            <div class="b-ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+            </div>
+            <h3>A curated performance stack</h3>
+            <p>Sodium, Lithium, FerriteCore and friends, version-matched to your release. How much faster depends on your hardware &mdash; the <a href="/guides/minecraft-fps-boost.html">FPS guide</a> explains why.</p>
+          </article>
+
+          <article class="b-card half" data-reveal style="--i:0">
+            <div class="b-ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+            </div>
+            <h3>Built-in HUD editor</h3>
+            <p>Drag an FPS counter, coordinates, keystrokes, CPS and armour status anywhere on screen. Save several layouts and switch per game mode or profile.</p>
+          </article>
+
+          <article class="b-card half" data-reveal style="--i:1">
+            <div class="b-ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+            </div>
+            <h3>Waypoints across dimensions</h3>
+            <p>Set, share and navigate to waypoints with in-game distance markers. They persist between sessions, so a forgotten coordinate never costs you a base again.</p>
+          </article>
+        </div>
+      </section>
+
+      <aside class="ad-slot" aria-label="Advertisement">
+        <div class="ad-slot-label">Advertisement</div>
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-7931973085541540"
+             data-ad-slot="5583456558"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+      </aside>
+
+      <section class="sec" id="requirements">
+        <div class="sec-head" data-reveal>
+          <p class="eyebrow">System requirements</p>
+          <h2 class="sec-title">Runs on the PC you already have.</h2>
+          <p class="sec-sub">Because of the bundled optimisation mods, Minecraft frequently runs better through SolarClient than through the vanilla launcher on the same machine.</p>
+        </div>
+        <div class="req-table-wrap" data-reveal>
+          <table class="req-table">
+            <thead>
+              <tr><th scope="col">Component</th><th scope="col">Minimum</th><th scope="col">Recommended</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Operating system</td><td>Windows 10 64-bit</td><td>Windows 11 64-bit</td></tr>
+              <tr><td>Processor</td><td>Dual-core 2.0&nbsp;GHz (Intel/AMD)</td><td>Quad-core 3.0&nbsp;GHz or better</td></tr>
+              <tr><td>Memory</td><td>4&nbsp;GB (2&nbsp;GB allocated to Minecraft)</td><td>8&nbsp;GB+ (4&ndash;6&nbsp;GB allocated)</td></tr>
+              <tr><td>Graphics</td><td>OpenGL 4.5 compatible (Intel HD 4000+)</td><td>Dedicated GPU with 2&nbsp;GB+ VRAM</td></tr>
+              <tr><td>Storage</td><td>500&nbsp;MB free, plus your Minecraft install</td><td>2&nbsp;GB+ on an SSD</td></tr>
+              <tr><td>Internet</td><td>Required for login and mod downloads</td><td>Broadband for fast asset downloads</td></tr>
+              <tr><td>Java</td><td colspan="2">Handled automatically &mdash; nothing to install. <a href="/guides/minecraft-java-version-guide.html">Which version each release needs &rarr;</a></td></tr>
+              <tr><td>Minecraft account</td><td colspan="2">A Microsoft account that owns Minecraft: Java Edition</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="sec" id="how-it-works">
+        <div class="sec-head" data-reveal>
+          <p class="eyebrow">How it works</p>
+          <h2 class="sec-title">From download to in&#8209;game in three steps.</h2>
+          <p class="sec-sub">No terminal commands, no manual file management, no Java headaches.</p>
+        </div>
+        <div class="how-grid">
+          <div class="how-step" data-reveal style="--i:0">
+            <div class="how-step-num" aria-hidden="true">1</div>
+            <h3>Download and install</h3>
+            <p>Run the installer from this page. SolarClient installs into its own directory, fetches the correct Java runtime for the version you choose and pre-configures the optimisation mods. A couple of minutes on a typical connection.</p>
+          </div>
+          <div class="how-step" data-reveal style="--i:1">
+            <div class="how-step-num" aria-hidden="true">2</div>
+            <h3>Sign in with Microsoft</h3>
+            <p>Authenticate through Microsoft&rsquo;s official OAuth flow &mdash; the same one the vanilla launcher uses. Your session token stays on your PC and is refreshed securely when it expires.</p>
+          </div>
+          <div class="how-step" data-reveal style="--i:2">
+            <div class="how-step-num" aria-hidden="true">3</div>
+            <h3>Pick a version and play</h3>
+            <p>Choose a version. SolarClient applies the tuned JVM flags, loads the performance mods and launches. Add mods, shaders or resource packs any time from the built-in browser.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" id="install">
+        <div class="sec-head" data-reveal>
+          <p class="eyebrow">First launch on Windows</p>
+          <h2 class="sec-title">About the blue Windows warning.</h2>
+          <p class="sec-sub">This build is not code-signed, so Windows SmartScreen flags it the first time you run it. That is standard for independent software without a signing certificate and does not indicate a problem with the file &mdash; but you can check the SHA-256 at the top of this page before continuing.</p>
+        </div>
+        <div class="install-box" data-reveal>
+          <figure class="screen-mock" aria-hidden="true">
+            <span class="mock-tag">Example</span>
+            <p class="mock-header">Unrecognised app notice</p>
+            <p class="mock-body">What you may see the first time you open<br>SolarClient-<span id="mockVersion">Setup</span>.exe</p>
+            <div class="mock-actions">
+              <span class="btn-mock-info">More info</span>
+              <span class="btn-mock-run">Run anyway</span>
+            </div>
+          </figure>
+          <div class="step-list">
+            <div class="step-unit">
+              <div class="step-num" aria-hidden="true">1</div>
+              <div>
+                <p class="step-heading">Verify the hash (recommended)</p>
+                <p class="step-info">In PowerShell, run <code>Get-FileHash .\SolarClient-Setup-*.exe</code> and compare it to the SHA-256 above. If they match, the file is exactly what was published on GitHub.</p>
+              </div>
+            </div>
+            <div class="step-unit">
+              <div class="step-num" aria-hidden="true">2</div>
+              <div>
+                <p class="step-heading">Click &ldquo;More info&rdquo;, then &ldquo;Run anyway&rdquo;</p>
+                <p class="step-info">SmartScreen shows this for every unsigned application. Once you click through, Windows remembers your choice for this file.</p>
+              </div>
+            </div>
+            <div class="step-unit">
+              <div class="step-num" aria-hidden="true">3</div>
+              <div>
+                <p class="step-heading">Follow the installer</p>
+                <p class="step-info">Keep the default folder or choose your own, let it finish, and open SolarClient from the desktop shortcut or Start menu.</p>
+              </div>
+            </div>
+            <div class="step-unit">
+              <div class="step-num" aria-hidden="true">4</div>
+              <div>
+                <p class="step-heading">Sign in and play</p>
+                <p class="step-info">Sign in with Microsoft, pick a version and press Launch. Java, mods and JVM flags are handled on first launch.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" id="guides">
+        <div class="sec-head" data-reveal>
+          <p class="eyebrow">Guides</p>
+          <h2 class="sec-title">Why Minecraft runs the way it does.</h2>
+          <p class="sec-sub">Every technique in these guides works without our launcher &mdash; the mods are open source and the JVM flags are public. <a href="/guides/">Browse all guides &rarr;</a></p>
+        </div>
+        <div class="guide-grid">
+          <a class="guide-card" href="/guides/minecraft-fps-boost.html" data-reveal style="--i:0">
+            <span class="guide-card-kicker">Performance</span>
+            <h3>How to Increase Minecraft FPS</h3>
+            <p>The complete checklist, in order of impact &mdash; starting with the one-minute GPU fix that resolves most laptop performance complaints.</p>
+            <span class="guide-card-more">Read the guide <span aria-hidden="true">&rarr;</span></span>
+          </a>
+          <a class="guide-card" href="/guides/allocate-ram-minecraft.html" data-reveal style="--i:1">
+            <span class="guide-card-kicker">Java &amp; memory</span>
+            <h3>How Much RAM Should You Allocate?</h3>
+            <p>Why &ldquo;give it 16&nbsp;GB&rdquo; is the most repeated bad advice in Minecraft, and what the numbers should actually be.</p>
+            <span class="guide-card-more">Read the guide <span aria-hidden="true">&rarr;</span></span>
+          </a>
+          <a class="guide-card" href="/guides/fix-minecraft-lag-spikes.html" data-reveal style="--i:2">
+            <span class="guide-card-kicker">Troubleshooting</span>
+            <h3>Fixing Stutter and Lag Spikes</h3>
+            <p>Each cause of stutter leaves a distinct signature on the frame time graph. Read it first, then fix the right thing.</p>
+            <span class="guide-card-more">Read the guide <span aria-hidden="true">&rarr;</span></span>
+          </a>
+        </div>
+      </section>
+
+      <aside class="ad-slot" aria-label="Advertisement">
+        <div class="ad-slot-label">Advertisement</div>
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-7931973085541540"
+             data-ad-slot="4916563529"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+      </aside>
+
+      <section class="sec" id="about">
+        <div class="sec-head" data-reveal>
+          <p class="eyebrow">About</p>
+          <h2 class="sec-title">What is SolarClient?</h2>
+        </div>
+        <div class="about-text" data-reveal>
+          <p>SolarClient is a custom Minecraft launcher built as an alternative to Lunar Client, Feather and similar performance clients. The goal is straightforward: give players the performance tools and quality-of-life features they want, without the bloat, telemetry or locked-down ecosystems that come with the bigger clients.</p>
+          <p>Rather than wrapping someone else&rsquo;s work in a new interface, SolarClient assembles a <strong>curated stack of open-source performance mods</strong> &mdash; Sodium, Lithium, FerriteCore and others &mdash; and combines them with custom JVM tuning, a parallel asset downloader and a built-in Modrinth browser. The launcher shell, the HUD editor and the waypoint system are built in-house.</p>
+          <p>The <a href="https://github.com/sharktoothgaming56-maker/solarclient-launcher" rel="noopener" target="_blank">launcher source code</a> is public on GitHub and updated with every release. Builds are published through GitHub Releases, and the download button, SHA-256 hash and VirusTotal link on this page read from that release automatically &mdash; so they update themselves and this page never goes stale.</p>
+          <p><strong>Why is it free?</strong> SolarClient is a passion project by a small team of Minecraft players who wanted a better launcher for themselves. This website runs Google AdSense to cover hosting and development; the launcher shows a few ads of its own and sends no usage analytics. <a href="/about.html">More about the project, how it is funded, and what we will not do &rarr;</a></p>
+        </div>
+      </section>
+
+      <section class="sec" id="faq">
+        <div class="sec-head" data-reveal>
+          <p class="eyebrow">FAQ</p>
+          <h2 class="sec-title">Common questions.</h2>
+          <p class="sec-sub">The four we get asked most. The <a href="/faq.html">full FAQ</a> covers accounts, mods, server rules, platforms and the project itself.</p>
+        </div>
+        <div class="faq-wrapper" data-reveal>
+
+          <div class="faq-block">
+            <button class="faq-trigger" type="button" aria-expanded="false">Is SolarClient safe?<span class="faq-arrow" aria-hidden="true">&#9660;</span></button>
+            <div class="faq-body">
+              <p>Every release is published on GitHub with a SHA-256 hash, shown above and read directly from the release, plus a VirusTotal link for the current build. The installer is not code-signed, so Windows will show a one-time warning &mdash; we explain why in the setup section rather than hoping you do not notice it. <a href="/faq.html">Full answer &rarr;</a></p>
+            </div>
+          </div>
+
+          <div class="faq-block">
+            <button class="faq-trigger" type="button" aria-expanded="false">Do I need to install Java?<span class="faq-arrow" aria-hidden="true">&#9660;</span></button>
+            <div class="faq-body">
+              <p>No. The launcher downloads and manages the correct Eclipse Temurin runtime for each Minecraft version automatically, and cleans up ones nothing is using. You can point it at your own Java installation if you prefer. <a href="/guides/minecraft-java-version-guide.html">Which version each release needs &rarr;</a></p>
+            </div>
+          </div>
+
+          <div class="faq-block">
+            <button class="faq-trigger" type="button" aria-expanded="false">Does it contain cheats or hacks?<span class="faq-arrow" aria-hidden="true">&#9660;</span></button>
+            <div class="faq-body">
+              <p>No, and it will not. SolarClient is a performance launcher with a HUD editor, waypoints and a mod browser. There is no combat automation, no X-ray, and no anti-cheat evasion. Server rules still apply to any client-side mod &mdash; check the rules where you play. <a href="/faq.html">Full answer &rarr;</a></p>
+            </div>
+          </div>
+
+          <div class="faq-block">
+            <button class="faq-trigger" type="button" aria-expanded="false">Does it work on Mac or Linux?<span class="faq-arrow" aria-hidden="true">&#9660;</span></button>
+            <div class="faq-body">
+              <p>Not yet &mdash; SolarClient is Windows 10 and 11 only, on 64-bit. Cross-platform support is on the roadmap without a date attached, because we would rather not announce one we are not confident about. <a href="/changelog.html">What is being worked on &rarr;</a></p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <section class="final-cta" id="contact" data-reveal>
+        <p class="eyebrow">Free for Windows 10 &amp; 11</p>
+        <h2 class="sec-title">Your next session, without the setup.</h2>
+        <p class="sec-sub">Download it, sign in with Microsoft, press Launch. Found a bug or want a feature? The people who write the code read the Discord.</p>
+        <div class="cta-row">
+          <a class="btn-main" href="#download" data-goto-download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            Get SolarClient
+          </a>
+          <a class="btn-ghost" href="https://discord.gg/h6XVyf2Pqd" rel="noopener" target="_blank">Join the Discord</a>
+        </div>
+        <div class="contact-links">
+          <a class="contact-link" href="https://discord.gg/h6XVyf2Pqd" rel="noopener" target="_blank">Discord server</a>
+          <a class="contact-link" href="/support.html">Support &amp; troubleshooting</a>
+          <a class="contact-link" href="https://github.com/sharktoothgaming56-maker" rel="noopener" target="_blank">SolarClient on GitHub</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h2>SolarClient</h2>
+          <ul>
+            <li><a href="/#download">Download for Windows</a></li>
+            <li><a href="/#features">Features</a></li>
+            <li><a href="/#requirements">System requirements</a></li>
+            <li><a href="/#install">Install guide</a></li>
+            <li><a href="/changelog.html">Changelog</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Guides</h2>
+          <ul>
+            <li><a href="/guides/">All guides</a></li>
+            <li><a href="/guides/minecraft-fps-boost.html">Increase Minecraft FPS</a></li>
+            <li><a href="/guides/allocate-ram-minecraft.html">How much RAM to allocate</a></li>
+            <li><a href="/guides/minecraft-java-version-guide.html">Java version chart</a></li>
+            <li><a href="/guides/fix-minecraft-lag-spikes.html">Fix lag spikes</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Help</h2>
+          <ul>
+            <li><a href="/faq.html">FAQ</a></li>
+            <li><a href="/support.html">Support &amp; troubleshooting</a></li>
+            <li><a href="https://discord.gg/h6XVyf2Pqd" rel="noopener" target="_blank">Discord server</a></li>
+            <li><a href="https://github.com/sharktoothgaming56-maker" rel="noopener" target="_blank">GitHub</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Legal</h2>
+          <ul>
+            <li><a href="/privacy.html">Privacy policy</a></li>
+            <li><a href="/terms.html">Terms of service</a></li>
+            <li><a href="/cookies.html">Cookie policy</a></li>
+            <li><a href="/about.html">About us</a></li>
+          </ul>
+        </div>
       </div>
-      <div class="release-rows">
-        <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer" class="release-row">
-          <div>
-            <strong>Linux x86_64 Archive</strong>
-            <span>noxilclient-1.3-linux-x64.zip • glibc 2.31+</span>
-          </div>
-          <span class="release-tag">.ZIP</span>
-        </a>
-        <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer" class="release-row">
-          <div>
-            <strong>Windows 10 / 11 Installer</strong>
-            <span>NoxilClient-Setup-1.3-win64.exe • 64-bit</span>
-          </div>
-          <span class="release-tag">.EXE</span>
-        </a>
-        <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer" class="release-row">
-          <div>
-            <strong>macOS Universal Build</strong>
-            <span>NoxilClient-1.3-universal.dmg • Apple Silicon &amp; Intel</span>
-          </div>
-          <span class="release-tag">.DMG</span>
-        </a>
+      <div class="footer-legal">
+        <p class="footer-cookie-note">This website is funded by advertising. Google AdSense and its partners set cookies to measure and personalise the ads you see here. Read our <a href="/cookies.html">cookie policy</a> and <a href="/privacy.html">privacy policy</a>, or manage your choices at <a href="https://myadcenter.google.com/" rel="noopener nofollow" target="_blank">Google My Ad Center</a>.</p>
+        <p>&copy; 2026 SolarClient. SolarClient is an independent project and is <strong>not</strong> affiliated with, endorsed by, or sponsored by Mojang Studios or Microsoft Corporation.</p>
+        <p>Minecraft is a registered trademark of Mojang Studios. Sodium, Lithium, FerriteCore, Iris and other bundled mods are the property of their respective authors and are distributed under their own licences. All other trademarks are the property of their respective owners.</p>
       </div>
-    </div>
+    </footer>
   </div>
 
-  <footer>
-    <span>© 2026 NoxilClient</span> • <a href="#features">Features</a> • <a href="#mods">Mods</a> • <a href="#compare">Compare</a> • <a href="#security">Security</a> • <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer">Discord</a>
-  </footer>
-
-  <script>
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    // 1. OS Detection highlight
-    (function highlightDetectedOS() {
-      const ua = navigator.userAgent || '';
-      const platform = navigator.platform || '';
-      const textEl = document.getElementById('detected-os-text');
-      const winBtn = document.getElementById('btn-windows');
-      const linBtn = document.getElementById('btn-linux');
-
-      if (/Win/i.test(platform) || /Windows/i.test(ua)) {
-        textEl.textContent = 'Windows x64 detected • Recommended: Download for Windows (.exe)';
-        winBtn.classList.replace('btn-dl-secondary', 'btn-dl-primary');
-        linBtn.classList.replace('btn-dl-primary', 'btn-dl-secondary');
-      } else if (/Mac/i.test(platform) || /Macintosh|Mac OS X/i.test(ua)) {
-        textEl.textContent = 'macOS detected • Native .dmg build available';
-      } else {
-        textEl.textContent = 'Linux x86_64 detected • Recommended: Download for Linux';
-      }
-    })();
-
-    // 2. Dynamic Theme System (Violet default)
-    const themes = {
-      violet:  { hex: '#a855f7', bg: '#110622' },
-      mono:    { hex: '#ffffff', bg: '#0c0c0f' },
-      red:     { hex: '#ff5a5f', bg: '#160708' },
-      blue:    { hex: '#38bdf8', bg: '#061222' },
-      emerald: { hex: '#10b981', bg: '#05150e' }
-    };
-
-    const faviconEl = document.getElementById('dynamic-favicon');
-
-    function setFavicon(hex, bgHex) {
-      const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'><rect width='36' height='36' rx='9' fill='${encodeURIComponent(bgHex)}'/><polygon points='7,25 10,10 14,10 18.2,19.2 20,10 24,10 21,25 17,25 12.8,15.8 11,25' fill='${encodeURIComponent(hex)}'/><rect x='7' y='27.2' width='14' height='1.6' fill='%23ffffff' fill-opacity='0.78'/></svg>`;
-      faviconEl.href = `data:image/svg+xml,${svg}`;
-    }
-
-    function applyTheme(name) {
-      const cfg = themes[name] || themes.violet;
-      document.documentElement.setAttribute('data-theme', name);
-      document.body.setAttribute('data-theme', name);
-      setFavicon(cfg.hex, cfg.bg);
-
-      document.querySelectorAll('.theme-chip').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.themeVal === name);
-      });
-
-      try { localStorage.setItem('noxil_theme_v4', name); } catch (_) {}
-    }
-
-    document.querySelectorAll('.theme-chip').forEach(btn => {
-      btn.addEventListener('click', () => applyTheme(btn.dataset.themeVal));
-    });
-
-    try {
-      const saved = localStorage.getItem('noxil_theme_v4');
-      if (saved && themes[saved]) applyTheme(saved);
-      else applyTheme('violet');
-    } catch (_) {
-      applyTheme('violet');
-    }
-
-    // 3. Scroll Progress & Cursor Glow
-    const progressEl = document.getElementById('scroll-progress');
-    const glowEl = document.getElementById('cursor-glow');
-
-    if (!prefersReducedMotion) {
-      let scrollRaf = null;
-      window.addEventListener('scroll', () => {
-        if (!scrollRaf) {
-          scrollRaf = requestAnimationFrame(() => {
-            const docH = document.documentElement.scrollHeight - window.innerHeight;
-            const ratio = docH > 0 ? Math.min(Math.max(window.scrollY / docH, 0), 1) : 0;
-            progressEl.style.transform = `scaleX(${ratio.toFixed(4)})`;
-            scrollRaf = null;
-          });
-        }
-      }, { passive: true });
-
-      let tx = -9999, ty = -9999, cx = -9999, cy = -9999, hasPtr = false, glowRaf = null;
-      function stepGlow() {
-        if (!hasPtr) { glowRaf = null; return; }
-        cx += (tx - cx) * 0.25;
-        cy += (ty - cy) * 0.25;
-        glowEl.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0)`;
-        if (Math.abs(tx - cx) > 0.3 || Math.abs(ty - cy) > 0.3) {
-          glowRaf = requestAnimationFrame(stepGlow);
-        } else {
-          cx = tx; cy = ty;
-          glowEl.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0)`;
-          glowRaf = null;
-        }
-      }
-
-      window.addEventListener('pointermove', (e) => {
-        if (window.innerWidth < 640) return;
-        tx = e.clientX; ty = e.clientY;
-        if (!hasPtr) { cx = tx; cy = ty; hasPtr = true; }
-        if (!glowRaf) glowRaf = requestAnimationFrame(stepGlow);
-      }, { passive: true });
-
-      document.addEventListener('pointerleave', () => {
-        hasPtr = false;
-        if (glowRaf) { cancelAnimationFrame(glowRaf); glowRaf = null; }
-        glowEl.style.transform = 'translate3d(-9999px, -9999px, 0)';
-      });
-    }
-
-    // 4. Reveal Observer
-    const revObs = new IntersectionObserver((entries, obs) => {
-      entries.forEach(en => {
-        if (en.isIntersecting) { en.target.classList.add('visible'); obs.unobserve(en.target); }
-      });
-    }, { threshold: 0.08 });
-    document.querySelectorAll('.reveal').forEach(el => revObs.observe(el));
-
-    // 5. Built-in Mods Explorer
-    const defaultMods = [
-      { id: 'fps', tab: 'HUD', name: 'FPS & Frametime', desc: 'Minimal real-time framerate & pacing counter', active: true },
-      { id: 'keystrokes', tab: 'HUD', name: 'Keystrokes', desc: 'Clean WASD & CPS input overlay', active: false },
-      { id: 'coords', tab: 'HUD', name: 'Coordinates & Biome', desc: 'Compact XYZ & direction indicator', active: true },
-      { id: 'ping', tab: 'HUD', name: 'Ping & Server TPS', desc: 'Live network latency readout', active: true },
-      { id: 'fullbright', tab: 'Visuals', name: 'Fullbright', desc: 'Clear gamma boost in caves and night', active: true },
-      { id: 'zoom', tab: 'Visuals', name: 'Smooth Zoom', desc: 'Cinematic keybind zoom with scroll control', active: true },
-      { id: 'chunkcull', tab: 'Performance', name: 'Smart Chunk Culling', desc: 'Skips hidden faces to boost FPS', active: true },
-      { id: 'entityopt', tab: 'Performance', name: 'Entity Tick Optimizer', desc: 'Reduces off-screen entity rendering load', active: true }
-    ];
-
-    let mods = defaultMods.map(m => ({ ...m }));
-    let curTab = 'ALL';
-    let query = '';
-    const modGrid = document.getElementById('mod-grid');
-    const modNote = document.getElementById('mod-note');
-    const modCount = document.getElementById('mod-count');
-
-    function renderMods() {
-      const activeTotal = mods.filter(m => m.active).length;
-      modCount.textContent = `${activeTotal} of ${mods.length} modules enabled`;
-
-      const list = mods.filter(m => {
-        const matchTab = (query || curTab === 'ALL') ? true : m.tab === curTab;
-        const matchText = m.name.toLowerCase().includes(query) || m.desc.toLowerCase().includes(query);
-        return matchTab && matchText;
-      });
-
-      modGrid.innerHTML = list.map(m => `
-        <div class="mod-item ${m.active ? 'active' : ''}" data-id="${m.id}">
-          <div>
-            <div class="mod-tag">${m.tab}</div>
-            <div class="mod-name">${m.name}</div>
-            <div class="mod-desc">${m.desc}</div>
-          </div>
-          <button class="toggle ${m.active ? 'active' : ''}" aria-label="Toggle ${m.name}"></button>
-        </div>
-      `).join('');
-    }
-
-    modGrid.addEventListener('click', (e) => {
-      const btn = e.target.closest('.toggle');
-      if (!btn) return;
-      const item = mods.find(x => x.id === btn.closest('.mod-item').dataset.id);
-      if (item) {
-        item.active = !item.active;
-        renderMods();
-        modNote.textContent = `${item.name} ${item.active ? 'enabled' : 'disabled'}`;
-      }
-    });
-
-    document.getElementById('enable-all-btn').addEventListener('click', () => {
-      mods.forEach(m => { m.active = true; });
-      renderMods();
-      modNote.textContent = 'All modules enabled';
-    });
-
-    document.getElementById('reset-mods-btn').addEventListener('click', () => {
-      mods = defaultMods.map(m => ({ ...m }));
-      renderMods();
-      modNote.textContent = 'Default preset restored';
-    });
-
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        curTab = btn.dataset.tab;
-        renderMods();
-      });
-    });
-
-    document.getElementById('mod-search').addEventListener('input', (e) => {
-      query = e.target.value.trim().toLowerCase();
-      renderMods();
-    });
-
-    renderMods();
-
-    // 6. FAQ Accordion
-    document.querySelectorAll('.faq-q').forEach(btn => {
-      btn.addEventListener('click', () => {
-        btn.closest('.faq-item').classList.toggle('open');
-      });
-    });
-
-    // 7. Copy SHA256 Checksum
-    const copyBtn = document.getElementById('copy-hash-btn');
-    copyBtn.addEventListener('click', () => {
-      const hash = '8f94c2e19b7a4d03e61f52c8a904b7d1e32f8a1c64b90d2e71a5c3f89012d4e7';
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(hash).catch(() => {});
-      }
-      copyBtn.textContent = 'Copied!';
-      setTimeout(() => { copyBtn.textContent = 'Copy SHA256'; }, 1600);
-    });
-
-    // 8. Releases Modal
-    const modal = document.getElementById('releases-modal');
-    document.getElementById('open-releases-btn').addEventListener('click', () => {
-      modal.classList.add('open');
-      modal.setAttribute('aria-hidden', 'false');
-    });
-    document.getElementById('close-releases-btn').addEventListener('click', () => {
-      modal.classList.remove('open');
-      modal.setAttribute('aria-hidden', 'true');
-    });
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) {
-        modal.classList.remove('open');
-        modal.setAttribute('aria-hidden', 'true');
-      }
-    });
-  </script>
+  <div class="toast-msg" id="toast" role="status" aria-live="polite"></div>
+  <script src="/assets/js/consent-ads.js?v=20261101b" defer></script>
+  <script src="/assets/js/site.js?v=20261101" defer></script>
 </body>
 </html>
