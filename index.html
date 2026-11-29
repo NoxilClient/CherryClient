@@ -5,17 +5,40 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NoxilClient — Launch Faster. Play Smoother.</title>
   <meta name="google-site-verification" content="C-coubP0ezr3zNbqv3HsPuMl9eZCJyWSmEqAWcMN_xg" />
-  <meta name="description" content="A lightweight, easy-to-use Minecraft client that keeps instances, mods, Microsoft accounts, and settings together — so you can get in and play without the busywork." />
+  <meta name="description" content="A lightweight, minimal Minecraft client that keeps instances, mods, Microsoft accounts, and settings together — so you can get in and play without the busywork." />
   <link rel="canonical" href="https://noxilclient.github.io/" />
 
-  <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%23110622'/%3E%3Cpath d='M8 27V9H13.5L22.5 20.5V9H28V27H22.5L13.5 15.5V27H8Z' fill='%23a855f7'/%3E%3Cpath d='M6 21L30 14' stroke='%23110622' stroke-width='2.6'/%3E%3C/svg%3E" />
+  <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%230c0c0f' stroke='%23ffffff' stroke-opacity='0.18'/%3E%3Cpolygon points='9,26 9,10 14,10 22,20.5 22,10 27,10 27,26 22,26 14,15.5 14,26' fill='%23ffffff'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Pacifico&display=swap" rel="stylesheet">
 
   <style>
-    /* Default Theme: Violet */
+    /* Default Theme: Dark White Minimal (Mono) */
     :root,
+    [data-theme="mono"] {
+      --bg-base: #070709;
+      --bg-simple-grad: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(255, 255, 255, 0.08), transparent 65%),
+                        radial-gradient(ellipse 60% 45% at 85% 85%, rgba(255, 255, 255, 0.03), transparent 70%),
+                        linear-gradient(180deg, #09090c 0%, #050507 100%);
+      --grid-line: rgba(255, 255, 255, 0.032);
+      --surface-card: rgba(15, 15, 19, 0.78);
+      --surface-pill: rgba(20, 20, 25, 0.85);
+      --border-soft: rgba(255, 255, 255, 0.08);
+      --border-accent: rgba(255, 255, 255, 0.34);
+      --accent: #ffffff;
+      --accent-hover: #e4e4e9;
+      --accent-soft: rgba(255, 255, 255, 0.09);
+      --text-accent: #ffffff;
+      --btn-primary-text: #070709;
+      --glow-rgb: 255, 255, 255;
+      --text-main: #f5f5f7;
+      --text-muted: #8e8e9a;
+      --safe-green: #22c55e;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Violet Theme */
     [data-theme="violet"] {
       --bg-base: #090612;
       --bg-simple-grad: radial-gradient(ellipse 75% 55% at 72% 22%, rgba(168, 85, 247, 0.16), transparent 65%),
@@ -24,7 +47,6 @@
       --grid-line: rgba(168, 85, 247, 0.045);
       --surface-card: rgba(17, 11, 30, 0.82);
       --surface-pill: rgba(20, 13, 35, 0.82);
-      --border-soft: rgba(255, 255, 255, 0.08);
       --border-accent: rgba(168, 85, 247, 0.45);
       --accent: #a855f7;
       --accent-hover: #b973fa;
@@ -34,8 +56,6 @@
       --glow-rgb: 168, 85, 247;
       --text-main: #faf5ff;
       --text-muted: #aba0c4;
-      --safe-green: #22c55e;
-      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     /* Coral Crimson Theme */
@@ -137,9 +157,9 @@
       background-image:
         linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
         linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-      background-size: 52px 52px;
-      mask-image: radial-gradient(ellipse 92% 85% at 50% 35%, #000 35%, transparent 100%);
-      -webkit-mask-image: radial-gradient(ellipse 92% 85% at 50% 35%, #000 35%, transparent 100%);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse 90% 80% at 50% 30%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 30%, #000 35%, transparent 100%);
     }
 
     .scroll-progress {
@@ -160,15 +180,15 @@
       position: fixed;
       top: 0;
       left: 0;
-      width: 300px;
-      height: 300px;
-      margin-left: -150px;
-      margin-top: -150px;
+      width: 320px;
+      height: 320px;
+      margin-left: -160px;
+      margin-top: -160px;
       border-radius: 50%;
       background: radial-gradient(
         circle,
-        rgba(var(--glow-rgb), 0.16) 0%,
-        rgba(var(--glow-rgb), 0.05) 45%,
+        rgba(var(--glow-rgb), 0.11) 0%,
+        rgba(var(--glow-rgb), 0.035) 45%,
         transparent 72%
       );
       transform: translate3d(-9999px, -9999px, 0);
@@ -180,7 +200,7 @@
 
     .reveal {
       opacity: 0;
-      transform: translate3d(0, 16px, 0);
+      transform: translate3d(0, 14px, 0);
       transition: opacity 0.45s var(--ease-smooth), transform 0.45s var(--ease-smooth);
       will-change: opacity, transform;
     }
@@ -195,14 +215,14 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(9, 6, 18, 0.74);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      background: rgba(7, 7, 9, 0.76);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     }
 
     .topbar {
-      max-width: 1240px;
+      max-width: 1180px;
       margin: 0 auto;
       height: 68px;
       padding: 0 28px;
@@ -220,11 +240,11 @@
       color: var(--text-main);
       font-weight: 800;
       font-size: 1.05rem;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
       flex-shrink: 0;
     }
 
-    /* Sharp Geometric Slashed-N Brand Emblem */
+    /* Minimal Geometric Twin-Blade N Emblem */
     .brand-mark {
       width: 34px;
       height: 34px;
@@ -234,34 +254,34 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 0 18px rgba(var(--glow-rgb), 0.25);
+      box-shadow: 0 0 20px rgba(var(--glow-rgb), 0.14);
       transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
     }
 
     .brand:hover .brand-mark {
-      transform: translateY(-1px) scale(1.03);
-      box-shadow: 0 0 24px rgba(var(--glow-rgb), 0.42);
+      transform: translateY(-1px);
+      box-shadow: 0 0 26px rgba(var(--glow-rgb), 0.26);
     }
 
     .brand-mark svg {
-      width: 20px;
-      height: 20px;
+      width: 19px;
+      height: 19px;
     }
 
-    .brand-mark .logo-primary {
+    .brand-mark .logo-pillar {
+      fill: var(--text-main);
+      opacity: 0.42;
+    }
+
+    .brand-mark .logo-slash {
       fill: var(--accent);
       transition: fill 0.3s ease;
-    }
-
-    .brand-mark .logo-secondary {
-      fill: var(--text-main);
-      opacity: 0.92;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 22px;
+      gap: 24px;
     }
 
     .nav-links a {
@@ -286,10 +306,10 @@
     .theme-bar {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      padding: 3px 6px;
+      gap: 3px;
+      padding: 3px 5px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.04);
+      background: rgba(255, 255, 255, 0.03);
       border: 1px solid rgba(255, 255, 255, 0.08);
     }
 
@@ -332,7 +352,7 @@
       text-decoration: none;
       font-size: 0.84rem;
       font-weight: 700;
-      box-shadow: 0 4px 18px rgba(var(--glow-rgb), 0.28);
+      box-shadow: 0 4px 18px rgba(var(--glow-rgb), 0.18);
       transition: background 0.16s ease, transform 0.16s var(--ease-smooth);
     }
 
@@ -345,15 +365,15 @@
     .container {
       position: relative;
       z-index: 3;
-      max-width: 1240px;
+      max-width: 1180px;
       margin: 0 auto;
       padding: 0 28px;
     }
 
-    /* Hero Section with Occasional Editorial Serif + Script Accent */
+    /* Hero Section */
     .hero {
-      padding: 72px 0 48px;
-      max-width: 680px;
+      padding: 80px 0 56px;
+      max-width: 700px;
     }
 
     .status-pills {
@@ -361,7 +381,7 @@
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
-      margin-bottom: 24px;
+      margin-bottom: 26px;
     }
 
     .pill {
@@ -372,7 +392,7 @@
       border-radius: 999px;
       background: var(--surface-pill);
       border: 1px solid var(--border-soft);
-      color: #d4cfe6;
+      color: #d4d4dc;
       font-size: 0.78rem;
       font-weight: 500;
     }
@@ -380,7 +400,7 @@
     .pill.verified {
       border-color: rgba(34, 197, 94, 0.35);
       color: #86efac;
-      background: rgba(12, 34, 20, 0.75);
+      background: rgba(12, 30, 18, 0.75);
     }
 
     .pill.verified svg {
@@ -392,7 +412,7 @@
 
     h1.hero-heading {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: clamp(3.15rem, 6.2vw, 4.95rem);
+      font-size: clamp(3.25rem, 6.4vw, 5.1rem);
       font-weight: 900;
       letter-spacing: -0.025em;
       line-height: 1.03;
@@ -404,7 +424,7 @@
       display: inline-block;
       font-family: 'Pacifico', cursive;
       font-weight: 400;
-      font-size: clamp(2.85rem, 5.4vw, 4.35rem);
+      font-size: clamp(2.9rem, 5.5vw, 4.4rem);
       letter-spacing: 0.01em;
       color: var(--text-accent);
       position: relative;
@@ -417,14 +437,14 @@
       left: -4px;
       right: -4px;
       bottom: 2px;
-      height: 4px;
+      height: 3px;
       border-radius: 999px;
       background: linear-gradient(90deg, var(--accent), transparent);
-      opacity: 0.75;
+      opacity: 0.85;
     }
 
     .hero-tagline {
-      font-size: 1.32rem;
+      font-size: 1.35rem;
       font-weight: 700;
       letter-spacing: -0.02em;
       color: var(--text-main);
@@ -439,11 +459,11 @@
     }
 
     .hero-sub {
-      font-size: 1.02rem;
-      line-height: 1.65;
+      font-size: 1.03rem;
+      line-height: 1.68;
       color: var(--text-muted);
       max-width: 560px;
-      margin-bottom: 30px;
+      margin-bottom: 32px;
     }
 
     .download-row {
@@ -451,7 +471,7 @@
       align-items: center;
       gap: 14px;
       flex-wrap: wrap;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
 
     .btn-dl-primary {
@@ -463,14 +483,14 @@
       background: var(--accent);
       color: var(--btn-primary-text);
       text-decoration: none;
-      box-shadow: 0 10px 28px rgba(var(--glow-rgb), 0.3);
+      box-shadow: 0 10px 28px rgba(var(--glow-rgb), 0.18);
       transition: transform 0.16s var(--ease-smooth), background 0.16s ease, box-shadow 0.16s ease;
     }
 
     .btn-dl-primary:hover {
       background: var(--accent-hover);
       transform: translateY(-2px);
-      box-shadow: 0 14px 34px rgba(var(--glow-rgb), 0.42);
+      box-shadow: 0 14px 34px rgba(var(--glow-rgb), 0.28);
     }
 
     .btn-dl-secondary {
@@ -488,7 +508,7 @@
 
     .btn-dl-secondary:hover {
       border-color: var(--border-accent);
-      background: rgba(24, 15, 42, 0.9);
+      background: rgba(24, 24, 30, 0.9);
       transform: translateY(-2px);
     }
 
@@ -512,7 +532,7 @@
 
     .dl-sub {
       font-size: 0.72rem;
-      opacity: 0.78;
+      opacity: 0.74;
       margin-top: 2px;
     }
 
@@ -545,14 +565,14 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 14px;
-      margin-bottom: 54px;
+      margin-bottom: 58px;
     }
 
     .metric-box {
       background: var(--surface-card);
       border: 1px solid var(--border-soft);
       border-radius: 14px;
-      padding: 18px 20px;
+      padding: 20px 22px;
       transition: border-color 0.2s ease, transform 0.16s var(--ease-smooth);
     }
 
@@ -577,25 +597,27 @@
 
     /* Sections */
     section.block {
-      padding: 56px 0;
-      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 60px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
     }
 
     .sec-kicker {
-      font-size: 0.74rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--text-accent);
+      opacity: 0.8;
       margin-bottom: 6px;
     }
 
     .sec-title {
-      font-size: clamp(1.5rem, 2.8vw, 2.05rem);
+      font-size: clamp(1.55rem, 2.8vw, 2.1rem);
       font-weight: 800;
       letter-spacing: -0.025em;
       color: var(--text-main);
-      margin-bottom: 22px;
+      margin-bottom: 24px;
     }
 
     .sec-title .title-script {
@@ -616,7 +638,7 @@
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--border-soft);
       border-radius: 14px;
-      padding: 20px;
+      padding: 22px;
       transition: border-color 0.2s ease, transform 0.16s var(--ease-smooth), background 0.35s ease;
     }
 
@@ -628,26 +650,28 @@
     .card-badge {
       display: inline-block;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 700;
+      letter-spacing: 0.04em;
       color: var(--text-accent);
       background: var(--accent-soft);
+      border: 1px solid rgba(var(--glow-rgb), 0.14);
       padding: 3px 8px;
       border-radius: 6px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .card h3 {
-      font-size: 0.98rem;
+      font-size: 1rem;
       font-weight: 700;
       color: var(--text-main);
       margin-bottom: 8px;
     }
 
     .card p {
-      font-size: 0.86rem;
+      font-size: 0.87rem;
       color: var(--text-muted);
-      line-height: 1.6;
+      line-height: 1.62;
     }
 
     /* Mod Explorer */
@@ -670,7 +694,7 @@
       padding: 7px 14px;
       border-radius: 999px;
       border: 1px solid var(--border-soft);
-      background: rgba(255, 255, 255, 0.03);
+      background: rgba(255, 255, 255, 0.02);
       color: var(--text-muted);
       font-size: 0.8rem;
       font-weight: 600;
@@ -711,10 +735,10 @@
     }
 
     .mod-item {
-      background: rgba(0, 0, 0, 0.28);
+      background: rgba(0, 0, 0, 0.3);
       border: 1px solid rgba(255, 255, 255, 0.06);
       border-radius: 12px;
-      padding: 13px 16px;
+      padding: 14px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -727,22 +751,24 @@
     }
 
     .mod-tag {
-      font-size: 0.68rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.66rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       color: var(--text-accent);
+      opacity: 0.78;
       margin-bottom: 3px;
     }
 
     .mod-name {
-      font-size: 0.88rem;
+      font-size: 0.89rem;
       font-weight: 700;
       color: var(--text-main);
     }
 
     .mod-desc {
-      font-size: 0.76rem;
+      font-size: 0.77rem;
       color: var(--text-muted);
       margin-top: 2px;
     }
@@ -751,12 +777,12 @@
       width: 38px;
       height: 21px;
       border-radius: 999px;
-      border: none;
-      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.12);
       position: relative;
       cursor: pointer;
       flex-shrink: 0;
-      transition: background 0.16s ease;
+      transition: background 0.16s ease, border-color 0.16s ease;
     }
 
     .toggle::after {
@@ -764,30 +790,56 @@
       position: absolute;
       top: 2px;
       left: 2px;
-      width: 17px;
-      height: 17px;
+      width: 15px;
+      height: 15px;
       border-radius: 50%;
       background: #ffffff;
-      transition: transform 0.18s var(--ease-smooth);
+      transition: transform 0.18s var(--ease-smooth), background 0.18s ease;
     }
 
     .toggle.active {
       background: var(--accent);
+      border-color: var(--accent);
     }
 
     .toggle.active::after {
       transform: translateX(17px);
+      background: var(--btn-primary-text);
     }
 
     .mod-footer-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-top: 14px;
+      margin-top: 16px;
       font-size: 0.8rem;
       color: var(--text-muted);
       flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .mod-actions {
+      display: inline-flex;
+      align-items: center;
       gap: 8px;
+    }
+
+    .btn-mini {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-soft);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-mini:hover {
+      border-color: var(--border-accent);
+      background: var(--accent-soft);
     }
 
     .mod-note {
@@ -812,12 +864,12 @@
 
     .compare-table th,
     .compare-table td {
-      padding: 15px 20px;
+      padding: 16px 20px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.05);
     }
 
     .compare-table th {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--text-muted);
@@ -843,12 +895,12 @@
     }
 
     .hash-box {
-      margin-top: 12px;
+      margin-top: 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      background: rgba(0, 0, 0, 0.35);
+      background: rgba(0, 0, 0, 0.38);
       border: 1px solid var(--border-soft);
       border-radius: 10px;
       padding: 10px 14px;
@@ -897,7 +949,7 @@
 
     .faq-q {
       width: 100%;
-      padding: 17px 20px;
+      padding: 18px 20px;
       background: transparent;
       border: none;
       color: var(--text-main);
@@ -948,7 +1000,7 @@
       position: fixed;
       inset: 0;
       z-index: 90;
-      background: rgba(5, 4, 8, 0.78);
+      background: rgba(5, 5, 7, 0.8);
       backdrop-filter: blur(8px);
       display: none;
       align-items: center;
@@ -961,13 +1013,13 @@
     }
 
     .modal-card {
-      background: #130c22;
+      background: #101014;
       border: 1px solid var(--border-accent);
       border-radius: 16px;
       max-width: 520px;
       width: 100%;
       padding: 24px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
     }
 
     .modal-head {
@@ -1037,8 +1089,8 @@
     footer {
       position: relative;
       z-index: 3;
-      border-top: 1px solid rgba(255, 255, 255, 0.05);
-      padding: 28px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 32px 28px;
       text-align: center;
       font-size: 0.82rem;
       color: var(--text-muted);
@@ -1075,7 +1127,7 @@
         grid-template-columns: repeat(2, 1fr);
       }
       .hero {
-        padding-top: 52px;
+        padding-top: 56px;
       }
     }
 
@@ -1090,7 +1142,7 @@
     }
   </style>
 </head>
-<body data-theme="violet">
+<body data-theme="mono">
   <div class="bg-simple"></div>
   <div class="bg-grid"></div>
   <div class="scroll-progress" id="scroll-progress"></div>
@@ -1102,10 +1154,9 @@
       <a href="#" class="brand">
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none">
-            <!-- Left & Right vertical pillars -->
-            <path class="logo-secondary" d="M4.5 4.5H8.5V19.5H4.5V4.5ZM15.5 4.5H19.5V19.5H15.5V4.5Z"/>
-            <!-- Sharp diagonal slash bar -->
-            <path class="logo-primary" d="M4.5 4.5H9.2L19.5 19.5H14.8L4.5 4.5Z"/>
+            <rect class="logo-pillar" x="4" y="4" width="4.2" height="16" rx="1"/>
+            <rect class="logo-pillar" x="15.8" y="4" width="4.2" height="16" rx="1"/>
+            <polygon class="logo-slash" points="4,4 9.2,4 20,20 14.8,20"/>
           </svg>
         </span>
         <span>NoxilClient</span>
@@ -1122,7 +1173,10 @@
 
       <div class="header-right">
         <div class="theme-bar" id="theme-bar" aria-label="Color theme">
-          <button class="theme-chip active" data-theme-val="violet" style="--chip-color:#a855f7;">
+          <button class="theme-chip active" data-theme-val="mono" style="--chip-color:#ffffff;">
+            <span class="dot"></span><span>Mono</span>
+          </button>
+          <button class="theme-chip" data-theme-val="violet" style="--chip-color:#a855f7;">
             <span class="dot"></span><span>Violet</span>
           </button>
           <button class="theme-chip" data-theme-val="red" style="--chip-color:#ff5a5f;">
@@ -1164,7 +1218,7 @@
       <div class="hero-tagline">Launch Faster. <span class="tagline-script">Play Smoother.</span></div>
 
       <p class="hero-sub">
-        A lightweight, easy-to-use Minecraft client that keeps instances, mods, Microsoft accounts, and settings together — so you can get in and play without the busywork.
+        A lightweight, minimal Minecraft client that keeps instances, mods, Microsoft accounts, and settings together — so you can get in and play without the busywork.
       </p>
 
       <div class="download-row">
@@ -1249,8 +1303,8 @@
         </div>
         <div class="card">
           <span class="card-badge">THEMES</span>
-          <h3>Dynamic Accent System</h3>
-          <p>Switch between Violet, Red, Blue, or Emerald accents — updating both the interface and browser icon live.</p>
+          <h3>Minimal Accent System</h3>
+          <p>Switch between Dark White Mono, Violet, Red, Blue, or Emerald — updating both UI and browser icon live.</p>
         </div>
       </div>
     </section>
@@ -1275,7 +1329,11 @@
         <div class="mod-grid" id="mod-grid"></div>
         <div class="mod-footer-bar">
           <span id="mod-count">0 modules enabled</span>
-          <span class="mod-note" id="mod-note"></span>
+          <div class="mod-actions">
+            <span class="mod-note" id="mod-note"></span>
+            <button class="btn-mini" id="enable-all-btn">Enable All</button>
+            <button class="btn-mini" id="reset-mods-btn">Reset</button>
+          </div>
         </div>
       </div>
     </section>
@@ -1445,32 +1503,33 @@
       }
     })();
 
-    // 2. Dynamic Theme System (Violet default)
+    // 2. Dynamic Theme System (Dark White Mono default)
     const themes = {
-      violet:  { hex: '#a855f7', bg: '#110622' },
-      red:     { hex: '#ff5a5f', bg: '#160708' },
-      blue:    { hex: '#38bdf8', bg: '#061222' },
-      emerald: { hex: '#10b981', bg: '#05150e' }
+      mono:    { hex: '#ffffff', bg: '#0c0c0f', dim: '#71717a' },
+      violet:  { hex: '#a855f7', bg: '#110622', dim: '#e9d5ff' },
+      red:     { hex: '#ff5a5f', bg: '#160708', dim: '#fecdd3' },
+      blue:    { hex: '#38bdf8', bg: '#061222', dim: '#bae6fd' },
+      emerald: { hex: '#10b981', bg: '#05150e', dim: '#a7f3d0' }
     };
 
     const faviconEl = document.getElementById('dynamic-favicon');
 
-    function setFavicon(hex, bgHex) {
-      const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'><rect width='36' height='36' rx='10' fill='${encodeURIComponent(bgHex)}'/><path d='M8 27V9H13.5L22.5 20.5V9H28V27H22.5L13.5 15.5V27H8Z' fill='%23ffffff' fill-opacity='0.92'/><path d='M8 9H13.8L28 27H22.2L8 9Z' fill='${encodeURIComponent(hex)}'/></svg>`;
+    function setFavicon(hex, bgHex, dimHex) {
+      const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'><rect width='36' height='36' rx='10' fill='${encodeURIComponent(bgHex)}'/><rect x='8' y='8' width='5.2' height='20' rx='1.2' fill='${encodeURIComponent(dimHex)}' fill-opacity='0.48'/><rect x='22.8' y='8' width='5.2' height='20' rx='1.2' fill='${encodeURIComponent(dimHex)}' fill-opacity='0.48'/><polygon points='8,8 14.5,8 28,28 21.5,28' fill='${encodeURIComponent(hex)}'/></svg>`;
       faviconEl.href = `data:image/svg+xml,${svg}`;
     }
 
     function applyTheme(name) {
-      const cfg = themes[name] || themes.violet;
+      const cfg = themes[name] || themes.mono;
       document.documentElement.setAttribute('data-theme', name);
       document.body.setAttribute('data-theme', name);
-      setFavicon(cfg.hex, cfg.bg);
+      setFavicon(cfg.hex, cfg.bg, cfg.dim);
 
       document.querySelectorAll('.theme-chip').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.themeVal === name);
       });
 
-      try { localStorage.setItem('noxil_theme_v2', name); } catch (_) {}
+      try { localStorage.setItem('noxil_theme_v3', name); } catch (_) {}
     }
 
     document.querySelectorAll('.theme-chip').forEach(btn => {
@@ -1478,11 +1537,11 @@
     });
 
     try {
-      const saved = localStorage.getItem('noxil_theme_v2');
+      const saved = localStorage.getItem('noxil_theme_v3');
       if (saved && themes[saved]) applyTheme(saved);
-      else applyTheme('violet');
+      else applyTheme('mono');
     } catch (_) {
-      applyTheme('violet');
+      applyTheme('mono');
     }
 
     // 3. Scroll Progress & Cursor Glow
@@ -1540,7 +1599,7 @@
     document.querySelectorAll('.reveal').forEach(el => revObs.observe(el));
 
     // 5. Built-in Mods Explorer
-    const mods = [
+    const defaultMods = [
       { id: 'fps', tab: 'HUD', name: 'FPS & Frametime', desc: 'Minimal real-time framerate & pacing counter', active: true },
       { id: 'keystrokes', tab: 'HUD', name: 'Keystrokes', desc: 'Clean WASD & CPS input overlay', active: false },
       { id: 'coords', tab: 'HUD', name: 'Coordinates & Biome', desc: 'Compact XYZ & direction indicator', active: true },
@@ -1551,6 +1610,7 @@
       { id: 'entityopt', tab: 'Performance', name: 'Entity Tick Optimizer', desc: 'Reduces off-screen entity rendering load', active: true }
     ];
 
+    let mods = defaultMods.map(m => ({ ...m }));
     let curTab = 'ALL';
     let query = '';
     const modGrid = document.getElementById('mod-grid');
@@ -1588,6 +1648,18 @@
         renderMods();
         modNote.textContent = `${item.name} ${item.active ? 'enabled' : 'disabled'}`;
       }
+    });
+
+    document.getElementById('enable-all-btn').addEventListener('click', () => {
+      mods.forEach(m => { m.active = true; });
+      renderMods();
+      modNote.textContent = 'All modules enabled';
+    });
+
+    document.getElementById('reset-mods-btn').addEventListener('click', () => {
+      mods = defaultMods.map(m => ({ ...m }));
+      renderMods();
+      modNote.textContent = 'Default preset restored';
     });
 
     document.querySelectorAll('.tab-btn').forEach(btn => {
