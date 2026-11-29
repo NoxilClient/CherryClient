@@ -8,14 +8,37 @@
   <meta name="description" content="A lightweight, easy-to-use Minecraft client that keeps instances, mods, Microsoft accounts, and settings together — so you can get in and play without the busywork." />
   <link rel="canonical" href="https://noxilclient.github.io/" />
 
-  <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%23160708'/%3E%3Cpath d='M18 4L30.5 10.2L27.8 23.8L18 32L8.2 23.8L5.5 10.2L18 4Z' fill='%23ff5a5f' fill-opacity='0.16' stroke='%23ff5a5f' stroke-width='2.1' stroke-linejoin='round'/%3E%3Cpath d='M12 24V12L24 24V12' stroke='%23ff5a5f' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%23110622'/%3E%3Cpath d='M8 27V9H13.5L22.5 20.5V9H28V27H22.5L13.5 15.5V27H8Z' fill='%23a855f7'/%3E%3Cpath d='M6 21L30 14' stroke='%23110622' stroke-width='2.6'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Pacifico&display=swap" rel="stylesheet">
 
   <style>
-    /* Default Theme: Coral Crimson */
+    /* Default Theme: Violet */
     :root,
+    [data-theme="violet"] {
+      --bg-base: #090612;
+      --bg-simple-grad: radial-gradient(ellipse 75% 55% at 72% 22%, rgba(168, 85, 247, 0.16), transparent 65%),
+                        radial-gradient(ellipse 65% 50% at 18% 80%, rgba(168, 85, 247, 0.07), transparent 70%),
+                        linear-gradient(180deg, #0d081a 0%, #07050e 100%);
+      --grid-line: rgba(168, 85, 247, 0.045);
+      --surface-card: rgba(17, 11, 30, 0.82);
+      --surface-pill: rgba(20, 13, 35, 0.82);
+      --border-soft: rgba(255, 255, 255, 0.08);
+      --border-accent: rgba(168, 85, 247, 0.45);
+      --accent: #a855f7;
+      --accent-hover: #b973fa;
+      --accent-soft: rgba(168, 85, 247, 0.16);
+      --text-accent: #c084fc;
+      --btn-primary-text: #120422;
+      --glow-rgb: 168, 85, 247;
+      --text-main: #faf5ff;
+      --text-muted: #aba0c4;
+      --safe-green: #22c55e;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Coral Crimson Theme */
     [data-theme="red"] {
       --bg-base: #0b0809;
       --bg-simple-grad: radial-gradient(ellipse 75% 55% at 72% 22%, rgba(255, 90, 95, 0.14), transparent 65%),
@@ -24,7 +47,6 @@
       --grid-line: rgba(255, 255, 255, 0.035);
       --surface-card: rgba(18, 12, 14, 0.80);
       --surface-pill: rgba(22, 15, 17, 0.80);
-      --border-soft: rgba(255, 255, 255, 0.08);
       --border-accent: rgba(255, 90, 95, 0.42);
       --accent: #ff5a5f;
       --accent-hover: #ff6e73;
@@ -34,8 +56,6 @@
       --glow-rgb: 255, 90, 95;
       --text-main: #f4f4f6;
       --text-muted: #9e9ea8;
-      --safe-green: #22c55e;
-      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     /* Blue Theme */
@@ -76,26 +96,6 @@
       --glow-rgb: 16, 185, 129;
       --text-main: #f0fdf4;
       --text-muted: #96b0a2;
-    }
-
-    /* Violet Theme */
-    [data-theme="violet"] {
-      --bg-base: #090612;
-      --bg-simple-grad: radial-gradient(ellipse 75% 55% at 72% 22%, rgba(168, 85, 247, 0.15), transparent 65%),
-                        radial-gradient(ellipse 65% 50% at 18% 80%, rgba(168, 85, 247, 0.06), transparent 70%),
-                        linear-gradient(180deg, #0d081a 0%, #07050e 100%);
-      --grid-line: rgba(168, 85, 247, 0.045);
-      --surface-card: rgba(17, 11, 30, 0.82);
-      --surface-pill: rgba(20, 13, 35, 0.82);
-      --border-accent: rgba(168, 85, 247, 0.45);
-      --accent: #a855f7;
-      --accent-hover: #b973fa;
-      --accent-soft: rgba(168, 85, 247, 0.15);
-      --text-accent: #c084fc;
-      --btn-primary-text: #120422;
-      --glow-rgb: 168, 85, 247;
-      --text-main: #faf5ff;
-      --text-muted: #aba0c4;
     }
 
     * {
@@ -195,7 +195,7 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(11, 8, 9, 0.72);
+      background: rgba(9, 6, 18, 0.74);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid rgba(255, 255, 255, 0.05);
@@ -215,30 +215,47 @@
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 11px;
+      gap: 12px;
       text-decoration: none;
       color: var(--text-main);
       font-weight: 800;
-      font-size: 1rem;
-      letter-spacing: -0.01em;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
       flex-shrink: 0;
     }
 
+    /* Sharp Geometric Slashed-N Brand Emblem */
     .brand-mark {
-      width: 30px;
-      height: 30px;
-      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 18px rgba(var(--glow-rgb), 0.25);
+      transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
     }
 
-    .brand-mark .mark-shell {
-      stroke: var(--accent);
-      fill: var(--accent-soft);
-      transition: stroke 0.3s ease, fill 0.3s ease;
+    .brand:hover .brand-mark {
+      transform: translateY(-1px) scale(1.03);
+      box-shadow: 0 0 24px rgba(var(--glow-rgb), 0.42);
     }
 
-    .brand-mark .mark-core {
-      stroke: var(--accent);
-      transition: stroke 0.3s ease;
+    .brand-mark svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .brand-mark .logo-primary {
+      fill: var(--accent);
+      transition: fill 0.3s ease;
+    }
+
+    .brand-mark .logo-secondary {
+      fill: var(--text-main);
+      opacity: 0.92;
     }
 
     .nav-links {
@@ -355,7 +372,7 @@
       border-radius: 999px;
       background: var(--surface-pill);
       border: 1px solid var(--border-soft);
-      color: #c8c8d2;
+      color: #d4cfe6;
       font-size: 0.78rem;
       font-weight: 500;
     }
@@ -471,7 +488,7 @@
 
     .btn-dl-secondary:hover {
       border-color: var(--border-accent);
-      background: rgba(26, 17, 20, 0.9);
+      background: rgba(24, 15, 42, 0.9);
       transform: translateY(-2px);
     }
 
@@ -931,7 +948,7 @@
       position: fixed;
       inset: 0;
       z-index: 90;
-      background: rgba(5, 4, 5, 0.78);
+      background: rgba(5, 4, 8, 0.78);
       backdrop-filter: blur(8px);
       display: none;
       align-items: center;
@@ -944,7 +961,7 @@
     }
 
     .modal-card {
-      background: #140e10;
+      background: #130c22;
       border: 1px solid var(--border-accent);
       border-radius: 16px;
       max-width: 520px;
@@ -1073,7 +1090,7 @@
     }
   </style>
 </head>
-<body data-theme="red">
+<body data-theme="violet">
   <div class="bg-simple"></div>
   <div class="bg-grid"></div>
   <div class="scroll-progress" id="scroll-progress"></div>
@@ -1083,10 +1100,14 @@
   <header class="topbar-wrap">
     <div class="topbar">
       <a href="#" class="brand">
-        <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-          <path class="mark-shell" d="M18 4L30.5 10.2L27.8 23.8L18 32L8.2 23.8L5.5 10.2L18 4Z" stroke-width="2.1" stroke-linejoin="round"/>
-          <path class="mark-core" d="M12.5 23.5V12.5L23.5 23.5V12.5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <!-- Left & Right vertical pillars -->
+            <path class="logo-secondary" d="M4.5 4.5H8.5V19.5H4.5V4.5ZM15.5 4.5H19.5V19.5H15.5V4.5Z"/>
+            <!-- Sharp diagonal slash bar -->
+            <path class="logo-primary" d="M4.5 4.5H9.2L19.5 19.5H14.8L4.5 4.5Z"/>
+          </svg>
+        </span>
         <span>NoxilClient</span>
       </a>
 
@@ -1101,7 +1122,10 @@
 
       <div class="header-right">
         <div class="theme-bar" id="theme-bar" aria-label="Color theme">
-          <button class="theme-chip active" data-theme-val="red" style="--chip-color:#ff5a5f;">
+          <button class="theme-chip active" data-theme-val="violet" style="--chip-color:#a855f7;">
+            <span class="dot"></span><span>Violet</span>
+          </button>
+          <button class="theme-chip" data-theme-val="red" style="--chip-color:#ff5a5f;">
             <span class="dot"></span><span>Red</span>
           </button>
           <button class="theme-chip" data-theme-val="blue" style="--chip-color:#38bdf8;">
@@ -1109,9 +1133,6 @@
           </button>
           <button class="theme-chip" data-theme-val="emerald" style="--chip-color:#10b981;">
             <span class="dot"></span><span>Emerald</span>
-          </button>
-          <button class="theme-chip" data-theme-val="violet" style="--chip-color:#a855f7;">
-            <span class="dot"></span><span>Violet</span>
           </button>
         </div>
 
@@ -1229,7 +1250,7 @@
         <div class="card">
           <span class="card-badge">THEMES</span>
           <h3>Dynamic Accent System</h3>
-          <p>Switch between Red, Blue, Emerald, or Violet accents — updating both the interface and browser icon live.</p>
+          <p>Switch between Violet, Red, Blue, or Emerald accents — updating both the interface and browser icon live.</p>
         </div>
       </div>
     </section>
@@ -1424,23 +1445,23 @@
       }
     })();
 
-    // 2. Dynamic Theme System
+    // 2. Dynamic Theme System (Violet default)
     const themes = {
+      violet:  { hex: '#a855f7', bg: '#110622' },
       red:     { hex: '#ff5a5f', bg: '#160708' },
       blue:    { hex: '#38bdf8', bg: '#061222' },
-      emerald: { hex: '#10b981', bg: '#05150e' },
-      violet:  { hex: '#a855f7', bg: '#110622' }
+      emerald: { hex: '#10b981', bg: '#05150e' }
     };
 
     const faviconEl = document.getElementById('dynamic-favicon');
 
     function setFavicon(hex, bgHex) {
-      const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'><rect width='36' height='36' rx='9' fill='${encodeURIComponent(bgHex)}'/><path d='M18 4L30.5 10.2L27.8 23.8L18 32L8.2 23.8L5.5 10.2L18 4Z' fill='${encodeURIComponent(hex)}' fill-opacity='0.16' stroke='${encodeURIComponent(hex)}' stroke-width='2.1' stroke-linejoin='round'/><path d='M12.5 23.5V12.5L23.5 23.5V12.5' stroke='${encodeURIComponent(hex)}' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/></svg>`;
+      const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'><rect width='36' height='36' rx='10' fill='${encodeURIComponent(bgHex)}'/><path d='M8 27V9H13.5L22.5 20.5V9H28V27H22.5L13.5 15.5V27H8Z' fill='%23ffffff' fill-opacity='0.92'/><path d='M8 9H13.8L28 27H22.2L8 9Z' fill='${encodeURIComponent(hex)}'/></svg>`;
       faviconEl.href = `data:image/svg+xml,${svg}`;
     }
 
     function applyTheme(name) {
-      const cfg = themes[name] || themes.red;
+      const cfg = themes[name] || themes.violet;
       document.documentElement.setAttribute('data-theme', name);
       document.body.setAttribute('data-theme', name);
       setFavicon(cfg.hex, cfg.bg);
@@ -1449,7 +1470,7 @@
         btn.classList.toggle('active', btn.dataset.themeVal === name);
       });
 
-      try { localStorage.setItem('noxil_theme', name); } catch (_) {}
+      try { localStorage.setItem('noxil_theme_v2', name); } catch (_) {}
     }
 
     document.querySelectorAll('.theme-chip').forEach(btn => {
@@ -1457,11 +1478,11 @@
     });
 
     try {
-      const saved = localStorage.getItem('noxil_theme');
+      const saved = localStorage.getItem('noxil_theme_v2');
       if (saved && themes[saved]) applyTheme(saved);
-      else setFavicon(themes.red.hex, themes.red.bg);
+      else applyTheme('violet');
     } catch (_) {
-      setFavicon(themes.red.hex, themes.red.bg);
+      applyTheme('violet');
     }
 
     // 3. Scroll Progress & Cursor Glow
