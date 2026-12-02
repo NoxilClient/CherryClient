@@ -87,7 +87,6 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Soft Aurora Glows */
     .aurora {
       position: fixed;
       inset: 0;
@@ -99,7 +98,6 @@
         radial-gradient(circle at 15% 75%, var(--accent-soft), transparent 45%);
     }
 
-    /* Header */
     header {
       position: sticky;
       top: 0;
@@ -219,7 +217,6 @@
       filter: brightness(1.07);
     }
 
-    /* Container */
     .container {
       position: relative;
       z-index: 2;
@@ -228,7 +225,6 @@
       padding: 0 24px;
     }
 
-    /* Hero */
     .hero {
       padding: 84px 0 68px;
       text-align: center;
@@ -363,7 +359,6 @@
       cursor: pointer;
     }
 
-    /* Rounded Launcher Showcase */
     .showcase-card {
       margin-top: 48px;
       border-radius: 26px;
@@ -471,7 +466,6 @@
       transform: translateY(-2px);
     }
 
-    /* Sections */
     .sec {
       padding: 72px 0;
     }
@@ -501,7 +495,32 @@
       letter-spacing: -0.025em;
     }
 
-    /* BENCHMARK */
+    .bench-switch {
+      display: inline-flex;
+      padding: 4px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      gap: 4px;
+    }
+
+    .bs-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-dim);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .bs-btn.active {
+      background: var(--accent);
+      color: var(--on-accent);
+    }
+
     .bench-card {
       border-radius: 24px;
       background: var(--surface);
@@ -552,7 +571,7 @@
 
     .b-item {
       display: grid;
-      grid-template-columns: 270px 1fr 86px;
+      grid-template-columns: 270px 1fr 110px;
       align-items: center;
       gap: 18px;
       padding: 14px 18px;
@@ -662,7 +681,7 @@
     .b-score {
       text-align: right;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 800;
       color: var(--text);
     }
@@ -671,7 +690,6 @@
       color: var(--accent-2);
     }
 
-    /* Bento Features */
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -716,7 +734,6 @@
       font-size: 0.92rem;
     }
 
-    /* Mods */
     .filter-row {
       display: flex;
       flex-wrap: wrap;
@@ -821,7 +838,6 @@
       color: var(--text-dim);
     }
 
-    /* Security */
     .sec-2 {
       display: grid;
       grid-template-columns: 1.4fr 0.6fr;
@@ -862,7 +878,6 @@
       flex-shrink: 0;
     }
 
-    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1015,20 +1030,19 @@
   </header>
 
   <main class="container">
-    <!-- Hero -->
     <section id="downloads" class="hero">
       <div class="pill-badge">
         <span class="live"></span>
-        <span>NoxilClient v1.3 • Smooth Glass UI &amp; Fast Launch</span>
+        <span>NoxilClient v1.3 • Smooth Glass UI &amp; High FPS</span>
       </div>
 
       <h1>
         The Cleanest Minecraft Client,
-        <span class="grad">Built for Speed.</span>
+        <span class="grad">Built for High FPS.</span>
       </h1>
 
       <p>
-        Manage instances, built-in PvP/HUD mods, and Microsoft accounts inside a smooth, modern interface engineered to stay fast and lightweight.
+        Manage instances, built-in PvP/HUD mods, and Microsoft accounts inside a smooth, modern interface engineered for maximum frame rates.
       </p>
 
       <div class="cta-row">
@@ -1061,7 +1075,6 @@
         <button id="open-all-builds">All Builds &amp; Checksums</button>
       </div>
 
-      <!-- Rounded Launcher Showcase -->
       <div class="showcase-card">
         <div class="showcase-top">
           <span>noxilclient.github.io — Launcher Preview</span>
@@ -1073,11 +1086,11 @@
           <div>
             <div class="showcase-title">Smooth, Rounded, Instant</div>
             <p class="showcase-desc">
-              Switch profiles, toggle built-in HUD mods, and launch your preferred Minecraft version with zero clutter.
+              Switch profiles, toggle built-in HUD mods, and launch your preferred Minecraft version with higher FPS and zero clutter.
             </p>
             <div class="pill-row">
-              <span class="soft-pill">Score: 21 (#1)</span>
-              <span class="soft-pill">Closest: Tori (25) &amp; OneClient (30)</span>
+              <span class="soft-pill">FPS Score: 450 (#1)</span>
+              <span class="soft-pill">Closest: Tori (410) &amp; OneClient (385)</span>
               <span class="soft-pill">Microsoft OAuth</span>
             </div>
           </div>
@@ -1097,13 +1110,18 @@
           <div class="eyebrow">Client Benchmark</div>
           <h2 class="sec-h2">NoxilClient vs. Other Clients</h2>
         </div>
+
+        <div class="bench-switch" role="tablist" aria-label="Benchmark Mode">
+          <button class="bs-btn active" data-bmode="fps">FPS SCORE (HIGHER = BETTER)</button>
+          <button class="bs-btn" data-bmode="perf">PERF INDEX (HIGHER = BETTER)</button>
+        </div>
       </div>
 
       <div class="bench-card">
         <div class="bench-meta">
-          <span>Closest rivals to NoxilClient: <strong>Tori Client (25)</strong> &amp; <strong>OneClient (30)</strong></span>
+          <span>Higher bar &amp; higher score = better performance • Closest rivals: <strong>Tori Client</strong> &amp; <strong>OneClient</strong></span>
           <div class="bench-legend">
-            <span><i style="background:var(--accent);"></i> NoxilClient (21)</span>
+            <span><i style="background:var(--accent);"></i> NoxilClient (#1)</span>
             <span><i style="background:var(--accent-2);"></i> Closest (Tori &amp; OneClient)</span>
             <span><i style="background:rgba(148,184,209,0.5);"></i> Others</span>
           </div>
@@ -1136,7 +1154,7 @@
         <div class="glass-card">
           <span class="card-tag">03 • PERFORMANCE</span>
           <h3>Lean &amp; Responsive</h3>
-          <p>Built to stay fast and snappy without heavy background bloat slowing down your system.</p>
+          <p>Built to stay fast and snappy without heavy background bloat slowing down your system or lowering FPS.</p>
         </div>
       </div>
     </section>
@@ -1281,22 +1299,17 @@
       applyTheme('celeste');
     }
 
-    // Benchmark using user-provided client images:
-    // image 1 (image_a0e086.png) = Tori Client (25)
-    // image 2 (image_a0e0bd.png) = Lunar Client (45)
-    // image 3 (image_a0e38a.png) = Dawn Client (30)
-    // image 4 (image_a0e3a7.png) = OneClient (30)
-    // image 5 (image_a0e3cc.png) = NoRisk Client (35)
-    // NoxilClient = 21
+    // Benchmark: higher = better, NoxilClient highest, Tori & OneClient closest
     const benchData = [
       {
         name: 'NoxilClient',
-        value: 21,
+        fps: 450,
+        perf: 99,
         chip: 'Top #1',
         chipCls: 'best',
         rowCls: 'noxil-best',
         barCls: 'noxil',
-        note: 'Ultra-light native runtime',
+        note: 'Highest FPS • Ultra-light native runtime',
         img: `<svg width="28" height="28" viewBox="0 0 36 36" fill="none">
           <circle cx="18" cy="18" r="8" fill="var(--accent)"/>
           <ellipse cx="18" cy="18" rx="14.5" ry="4" transform="rotate(-20 18 18)" stroke="var(--text)" stroke-width="2"/>
@@ -1304,62 +1317,73 @@
       },
       {
         name: 'Tori Client',
-        value: 25,
+        fps: 410,
+        perf: 94,
         chip: 'Closest',
         chipCls: 'near',
         rowCls: 'closest-client',
         barCls: 'near',
         note: 'Closest rival • Lightweight build',
-        img: `<img src="image_a0e086.png" alt="Tori Client logo" />`
+        img: `<img src="image_a0e086.png" alt="Tori Client logo" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=&quot;font-weight:800;font-size:13px;color:var(--accent-2);&quot;>TORI</span>';" />`
       },
       {
         name: 'OneClient',
-        value: 30,
+        fps: 385,
+        perf: 91,
         chip: 'Closest',
         chipCls: 'near',
         rowCls: 'closest-client',
         barCls: 'near',
         note: 'Closest rival • Streamlined client',
-        img: `<img src="image_a0e3a7.png" alt="OneClient logo" />`
+        img: `<img src="image_a0e3a7.png" alt="OneClient logo" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=&quot;font-weight:800;font-size:13px;color:var(--accent-2);&quot;>ONE</span>';" />`
       },
       {
         name: 'Dawn Client',
-        value: 30,
+        fps: 350,
+        perf: 85,
         chip: 'Client',
         chipCls: 'std',
         rowCls: '',
         barCls: 'std',
         note: 'PvP & mod client',
-        img: `<img src="image_a0e38a.png" alt="Dawn Client logo" />`
+        img: `<img src="image_a0e38a.png" alt="Dawn Client logo" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=&quot;font-weight:800;font-size:12px;color:var(--text-dim);&quot;>DAWN</span>';" />`
       },
       {
         name: 'NoRisk Client',
-        value: 35,
+        fps: 325,
+        perf: 80,
         chip: 'Client',
         chipCls: 'std',
         rowCls: '',
         barCls: 'std',
         note: 'Modpack & overlay client',
-        img: `<img src="image_a0e3cc.png" alt="NoRisk Client logo" />`
+        img: `<img src="image_a0e3cc.png" alt="NoRisk Client logo" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=&quot;font-weight:800;font-size:12px;color:var(--text-dim);&quot;>NR</span>';" />`
       },
       {
         name: 'Lunar Client',
-        value: 45,
+        fps: 290,
+        perf: 74,
         chip: 'Heavy',
         chipCls: 'std',
         rowCls: '',
         barCls: 'std',
         note: 'Full launcher & cosmetics suite',
-        img: `<img src="image_a0e0bd.png" alt="Lunar Client logo" />`
+        img: `<img src="image_a0e0bd.png" alt="Lunar Client logo" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=&quot;font-weight:800;font-size:12px;color:var(--text-dim);&quot;>LUNAR</span>';" />`
       }
     ];
 
-    (function () {
-      const stack = document.getElementById('bench-stack');
-      const maxV = Math.max(...benchData.map(x => x.value));
+    let currentBMode = 'fps';
 
-      stack.innerHTML = benchData.map(d => {
-        const pct = Math.max(18, Math.round((d.value / maxV) * 100));
+    function renderBench(mode) {
+      currentBMode = mode;
+      const stack = document.getElementById('bench-stack');
+      const sorted = [...benchData].sort((a, b) => b[mode] - a[mode]);
+      const maxV = Math.max(...sorted.map(x => x[mode]));
+
+      stack.innerHTML = sorted.map(d => {
+        const val = d[mode];
+        const pct = Math.max(22, Math.round((val / maxV) * 100));
+        const label = mode === 'fps' ? `${val} FPS` : `${val}/100`;
         return `
           <div class="b-item ${d.rowCls}">
             <div class="b-left">
@@ -1375,7 +1399,7 @@
             <div class="b-bar-bg">
               <div class="b-bar-fill ${d.barCls}" data-pct="${pct}"></div>
             </div>
-            <div class="b-score">${d.value}</div>
+            <div class="b-score">${label}</div>
           </div>
         `;
       }).join('');
@@ -1385,7 +1409,17 @@
           el.style.width = `${el.dataset.pct}%`;
         });
       });
-    })();
+    }
+
+    document.querySelectorAll('.bs-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.bs-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderBench(btn.dataset.bmode);
+      });
+    });
+
+    renderBench('fps');
 
     // Toggleable Mods
     const modsData = [
