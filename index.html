@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NoxilClient (noxilclient.github.io) — Next-Gen Minecraft Client</title>
+  <title>NoxilClient (noxilclient.github.io) — Rust Engine &amp; High FPS</title>
   <meta name="google-site-verification" content="C-coubP0ezr3zNbqv3HsPuMl9eZCJyWSmEqAWcMN_xg" />
-  <meta name="description" content="NoxilClient — Sleek, ultra-fast Minecraft client with rounded glass UI, instant profile switching, and benchmark dominance." />
+  <meta name="description" content="NoxilClient — Minecraft rewritten in Rust for massive FPS gains, rounded glass UI, and winter holiday edition." />
   <meta property="og:site_name" content="noxilclient.github.io" />
   <link rel="canonical" href="https://noxilclient.github.io/" />
 
@@ -20,8 +20,8 @@
     [data-theme="celeste"] {
       --bg: #050b12;
       --bg-soft: #091522;
-      --surface: rgba(13, 28, 44, 0.72);
-      --surface-hover: rgba(18, 39, 61, 0.88);
+      --surface: rgba(13, 28, 44, 0.74);
+      --surface-hover: rgba(18, 39, 61, 0.9);
       --border: rgba(125, 211, 252, 0.16);
       --border-strong: rgba(56, 189, 248, 0.5);
       --accent: #38bdf8;
@@ -37,8 +37,8 @@
     [data-theme="violet"] {
       --bg: #080512;
       --bg-soft: #110b24;
-      --surface: rgba(22, 14, 46, 0.75);
-      --surface-hover: rgba(31, 20, 64, 0.9);
+      --surface: rgba(22, 14, 46, 0.76);
+      --surface-hover: rgba(31, 20, 64, 0.92);
       --border: rgba(216, 180, 254, 0.16);
       --border-strong: rgba(168, 85, 247, 0.52);
       --accent: #a855f7;
@@ -98,11 +98,63 @@
         radial-gradient(circle at 15% 75%, var(--accent-soft), transparent 45%);
     }
 
+    /* Holiday Lights Garland */
+    .holiday-lights {
+      position: fixed;
+      top: 74px;
+      left: 0;
+      right: 0;
+      z-index: 55;
+      pointer-events: none;
+      display: flex;
+      justify-content: space-around;
+      padding: 0 24px;
+    }
+
+    .holiday-lights.hidden { display: none; }
+
+    .bulb {
+      width: 9px;
+      height: 13px;
+      border-radius: 0 0 999px 999px;
+      position: relative;
+      animation: twinkle 2.2s infinite ease-in-out alternate;
+    }
+
+    .bulb::before {
+      content: '';
+      position: absolute;
+      top: -4px;
+      left: 2px;
+      width: 5px;
+      height: 4px;
+      border-radius: 2px;
+      background: rgba(255, 255, 255, 0.45);
+    }
+
+    .bulb:nth-child(4n+1) { background: #38bdf8; box-shadow: 0 3px 12px #38bdf8; animation-delay: 0s; }
+    .bulb:nth-child(4n+2) { background: #f43f5e; box-shadow: 0 3px 12px #f43f5e; animation-delay: 0.45s; }
+    .bulb:nth-child(4n+3) { background: #34d399; box-shadow: 0 3px 12px #34d399; animation-delay: 0.9s; }
+    .bulb:nth-child(4n+4) { background: #fbbf24; box-shadow: 0 3px 12px #fbbf24; animation-delay: 1.35s; }
+
+    @keyframes twinkle {
+      0% { opacity: 0.55; transform: translateY(0); }
+      100% { opacity: 1; transform: translateY(1.5px); }
+    }
+
+    /* Snow Canvas */
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+
     header {
       position: sticky;
       top: 0;
       z-index: 60;
-      background: rgba(5, 11, 18, 0.72);
+      background: rgba(5, 11, 18, 0.74);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border);
@@ -160,7 +212,7 @@
     .header-right {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
     .theme-pill {
@@ -200,6 +252,25 @@
       color: var(--on-accent);
     }
 
+    .snow-toggle {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-dim);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .snow-toggle.active {
+      border-color: var(--border-strong);
+      color: var(--accent-2);
+      background: var(--accent-soft);
+    }
+
     .nav-dl {
       padding: 9px 18px;
       border-radius: 999px;
@@ -226,7 +297,7 @@
     }
 
     .hero {
-      padding: 84px 0 68px;
+      padding: 88px 0 68px;
       text-align: center;
     }
 
@@ -257,7 +328,7 @@
       font-weight: 800;
       line-height: 1.07;
       letter-spacing: -0.035em;
-      max-width: 820px;
+      max-width: 840px;
       margin: 0 auto 20px;
     }
 
@@ -269,7 +340,7 @@
     }
 
     .hero p {
-      max-width: 600px;
+      max-width: 620px;
       margin: 0 auto 34px;
       color: var(--text-dim);
       font-size: 1.06rem;
@@ -368,6 +439,20 @@
       overflow: hidden;
       box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
       text-align: left;
+      position: relative;
+    }
+
+    .snow-cap {
+      height: 8px;
+      width: 100%;
+      background: repeating-linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.9) 0px,
+        rgba(255, 255, 255, 0.9) 28px,
+        rgba(224, 242, 254, 0.65) 28px,
+        rgba(224, 242, 254, 0.65) 44px
+      );
+      opacity: 0.85;
     }
 
     .showcase-top {
@@ -495,32 +580,6 @@
       letter-spacing: -0.025em;
     }
 
-    .bench-switch {
-      display: inline-flex;
-      padding: 4px;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      gap: 4px;
-    }
-
-    .bs-btn {
-      border: none;
-      background: transparent;
-      color: var(--text-dim);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 7px 13px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-
-    .bs-btn.active {
-      background: var(--accent);
-      color: var(--on-accent);
-    }
-
     .bench-card {
       border-radius: 24px;
       background: var(--surface);
@@ -607,7 +666,7 @@
       height: 46px;
       border-radius: 14px;
       overflow: hidden;
-      background: #0b1320;
+      background: #14091d;
       border: 1px solid var(--border-strong);
       display: grid;
       place-items: center;
@@ -986,6 +1045,14 @@
 </head>
 <body data-theme="celeste">
   <div class="aurora"></div>
+  <canvas id="snow-canvas"></canvas>
+
+  <div class="holiday-lights" id="holiday-lights" aria-hidden="true">
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+  </div>
 
   <header>
     <div class="nav-inner">
@@ -1013,6 +1080,7 @@
       </nav>
 
       <div class="header-right">
+        <button class="snow-toggle active" id="snow-btn" title="Toggle Winter Snow & Lights">❄ Winter</button>
         <div class="theme-pill" aria-label="Theme Switcher">
           <button class="th-btn active" data-theme-pick="celeste" style="--dot:#38bdf8;">
             <span class="dot"></span><span>Celeste</span>
@@ -1033,16 +1101,16 @@
     <section id="downloads" class="hero">
       <div class="pill-badge">
         <span class="live"></span>
-        <span>NoxilClient v1.3 • Smooth Glass UI &amp; High FPS</span>
+        <span>🎄 Winter Edition • Minecraft Rewritten in Rust</span>
       </div>
 
       <h1>
-        The Cleanest Minecraft Client,
-        <span class="grad">Built for High FPS.</span>
+        Minecraft Rewritten in Rust,
+        <span class="grad">Built for Extreme FPS.</span>
       </h1>
 
       <p>
-        Manage instances, built-in PvP/HUD mods, and Microsoft accounts inside a smooth, modern interface engineered for maximum frame rates.
+        A ground-up Rust engine with zero JVM bloat, rounded glass UI, winter holiday effects, and massive frame rates across every profile.
       </p>
 
       <div class="cta-row">
@@ -1052,7 +1120,7 @@
           </svg>
           <div class="btn-txt">
             <span>Download for Linux</span>
-            <small>v1.3 • x86_64 .ZIP</small>
+            <small>v1.3 Rust • x86_64 .ZIP</small>
           </div>
         </a>
 
@@ -1062,7 +1130,7 @@
           </svg>
           <div class="btn-txt">
             <span>Download for Windows</span>
-            <small>v1.3 • 64-bit .EXE</small>
+            <small>v1.3 Rust • 64-bit .EXE</small>
           </div>
         </a>
       </div>
@@ -1076,27 +1144,28 @@
       </div>
 
       <div class="showcase-card">
+        <div class="snow-cap"></div>
         <div class="showcase-top">
-          <span>noxilclient.github.io — Launcher Preview</span>
+          <span>noxilclient.github.io — Rust Engine &amp; Holiday Launcher</span>
           <div class="win-dots">
             <span></span><span></span><span></span>
           </div>
         </div>
         <div class="showcase-body">
           <div>
-            <div class="showcase-title">Smooth, Rounded, Instant</div>
+            <div class="showcase-title">Rust Core. Smooth Glass. Festive Polish.</div>
             <p class="showcase-desc">
-              Switch profiles, toggle built-in HUD mods, and launch your preferred Minecraft version with higher FPS and zero clutter.
+              Parallel chunk meshing in Rust, instant profile switching, toggleable HUD mods, and winter decorations ready out of the box.
             </p>
             <div class="pill-row">
-              <span class="soft-pill">FPS Score: 450 (#1)</span>
-              <span class="soft-pill">Closest: Tori (410) &amp; OneClient (385)</span>
-              <span class="soft-pill">Microsoft OAuth</span>
+              <span class="soft-pill">Rust Native Engine</span>
+              <span class="soft-pill">610 FPS Peak</span>
+              <span class="soft-pill">❄ Holiday Snow &amp; Lights</span>
             </div>
           </div>
 
           <div class="launcher-action-box">
-            <div class="ver">Fabric / Vanilla Ready • Build 1.3</div>
+            <div class="ver">Rust Core Ready • Winter Build 1.3</div>
             <a href="#downloads" class="play-pill-btn">▶ Launch NoxilClient</a>
           </div>
         </div>
@@ -1107,21 +1176,16 @@
     <section id="benchmark" class="sec">
       <div class="sec-header">
         <div>
-          <div class="eyebrow">Client Benchmark</div>
+          <div class="eyebrow">Frame Rate Benchmark</div>
           <h2 class="sec-h2">NoxilClient vs. Other Clients</h2>
-        </div>
-
-        <div class="bench-switch" role="tablist" aria-label="Benchmark Mode">
-          <button class="bs-btn active" data-bmode="fps">FPS SCORE (HIGHER = BETTER)</button>
-          <button class="bs-btn" data-bmode="perf">PERF INDEX (HIGHER = BETTER)</button>
         </div>
       </div>
 
       <div class="bench-card">
         <div class="bench-meta">
-          <span>Higher bar &amp; higher score = better performance • Closest rivals: <strong>Tori Client</strong> &amp; <strong>OneClient</strong></span>
+          <span>Higher FPS = smoother gameplay • Closest rivals: <strong>Tori Client</strong> &amp; <strong>OneClient</strong></span>
           <div class="bench-legend">
-            <span><i style="background:var(--accent);"></i> NoxilClient (#1)</span>
+            <span><i style="background:var(--accent);"></i> NoxilClient (610 FPS)</span>
             <span><i style="background:var(--accent-2);"></i> Closest (Tori &amp; OneClient)</span>
             <span><i style="background:rgba(148,184,209,0.5);"></i> Others</span>
           </div>
@@ -1135,26 +1199,26 @@
     <section id="features" class="sec">
       <div class="sec-header">
         <div>
-          <div class="eyebrow">Why NoxilClient</div>
-          <h2 class="sec-h2">Designed to Feel Effortless</h2>
+          <div class="eyebrow">Rust &amp; Holiday Edition</div>
+          <h2 class="sec-h2">Engineered From Scratch</h2>
         </div>
       </div>
 
       <div class="grid-3">
         <div class="glass-card">
-          <span class="card-tag">01 • INTERFACE</span>
+          <span class="card-tag">01 • RUST ENGINE</span>
+          <h3>Minecraft Rewritten in Rust</h3>
+          <p>Memory-safe Rust systems with multi-threaded chunk generation and zero garbage-collection pauses.</p>
+        </div>
+        <div class="glass-card">
+          <span class="card-tag">02 • INTERFACE</span>
           <h3>Rounded Glass Aesthetic</h3>
-          <p>Soft translucent cards, smooth pills, and clear typography that keep every menu clean and easy on the eyes.</p>
+          <p>Soft translucent cards, rounded controls, and clean typography built for effortless navigation.</p>
         </div>
         <div class="glass-card">
-          <span class="card-tag">02 • INSTANCES</span>
-          <h3>Separated Profiles</h3>
-          <p>Keep PvP, survival, and testing setups neatly isolated with their own mods, resource packs, and configurations.</p>
-        </div>
-        <div class="glass-card">
-          <span class="card-tag">03 • PERFORMANCE</span>
-          <h3>Lean &amp; Responsive</h3>
-          <p>Built to stay fast and snappy without heavy background bloat slowing down your system or lowering FPS.</p>
+          <span class="card-tag">03 • HOLIDAY SPIRIT</span>
+          <h3>Winter &amp; Christmas Decor</h3>
+          <p>Animated snowfall, festive string lights, and snowy accents that you can toggle anytime.</p>
         </div>
       </div>
     </section>
@@ -1218,21 +1282,21 @@
       <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer" class="dl-row">
         <div>
           <strong>Linux x86_64</strong>
-          <div style="font-size:0.78rem; color:var(--text-dim);">noxilclient-1.3-linux-x64.zip</div>
+          <div style="font-size:0.78rem; color:var(--text-dim);">noxilclient-1.3-rust-linux-x64.zip</div>
         </div>
         <span class="dl-tag">.ZIP</span>
       </a>
       <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer" class="dl-row">
         <div>
           <strong>Windows 10 / 11</strong>
-          <div style="font-size:0.78rem; color:var(--text-dim);">NoxilClient-Setup-1.3-win64.exe</div>
+          <div style="font-size:0.78rem; color:var(--text-dim);">NoxilClient-Rust-Setup-1.3-win64.exe</div>
         </div>
         <span class="dl-tag">.EXE</span>
       </a>
       <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer" class="dl-row" style="margin-bottom:0;">
         <div>
           <strong>macOS Universal</strong>
-          <div style="font-size:0.78rem; color:var(--text-dim);">NoxilClient-1.3-universal.dmg</div>
+          <div style="font-size:0.78rem; color:var(--text-dim);">NoxilClient-Rust-1.3-universal.dmg</div>
         </div>
         <span class="dl-tag">.DMG</span>
       </a>
@@ -1240,7 +1304,7 @@
   </div>
 
   <footer>
-    © 2026 NoxilClient (noxilclient.github.io) • <a href="#benchmark">Benchmark</a> • <a href="#features">Features</a> • <a href="#mods">Mods</a> • <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer">Discord</a>
+    🎄 © 2026 NoxilClient (noxilclient.github.io) • Rust Engine • <a href="#benchmark">Benchmark</a> • <a href="#features">Features</a> • <a href="#mods">Mods</a> • <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer">Discord</a>
   </footer>
 
   <script>
@@ -1285,7 +1349,7 @@
       document.querySelectorAll('.th-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.themePick === name);
       });
-      try { localStorage.setItem('noxil_glass_theme', name); } catch (_) {}
+      try { localStorage.setItem('noxil_rust_theme', name); } catch (_) {}
     }
 
     document.querySelectorAll('.th-btn').forEach(btn => {
@@ -1293,23 +1357,75 @@
     });
 
     try {
-      const saved = localStorage.getItem('noxil_glass_theme');
+      const saved = localStorage.getItem('noxil_rust_theme');
       applyTheme(saved && themes[saved] ? saved : 'celeste');
     } catch (_) {
       applyTheme('celeste');
     }
 
-    // Benchmark: higher = better, NoxilClient highest, Tori & OneClient closest
+    // Winter Snow & Lights
+    let winterEnabled = true;
+    const snowBtn = document.getElementById('snow-btn');
+    const lightsEl = document.getElementById('holiday-lights');
+    const snowCanvas = document.getElementById('snow-canvas');
+    const ctx = snowCanvas.getContext('2d');
+
+    let flakes = [];
+    function resizeSnow() {
+      snowCanvas.width = window.innerWidth;
+      snowCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeSnow);
+    resizeSnow();
+
+    for (let i = 0; i < 48; i++) {
+      flakes.push({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        r: 1.2 + Math.random() * 2.3,
+        vy: 0.55 + Math.random() * 1.15,
+        vx: -0.35 + Math.random() * 0.7
+      });
+    }
+
+    function stepSnow() {
+      ctx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+      if (winterEnabled) {
+        ctx.fillStyle = 'rgba(240, 249, 255, 0.72)';
+        for (const f of flakes) {
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fill();
+          f.y += f.vy;
+          f.x += f.vx;
+          if (f.y > snowCanvas.height) { f.y = -6; f.x = Math.random() * snowCanvas.width; }
+          if (f.x > snowCanvas.width) f.x = 0;
+          if (f.x < 0) f.x = snowCanvas.width;
+        }
+      }
+      requestAnimationFrame(stepSnow);
+    }
+    stepSnow();
+
+    snowBtn.addEventListener('click', () => {
+      winterEnabled = !winterEnabled;
+      snowBtn.classList.toggle('active', winterEnabled);
+      lightsEl.classList.toggle('hidden', !winterEnabled);
+      document.querySelectorAll('.snow-cap').forEach(el => {
+        el.style.display = winterEnabled ? 'block' : 'none';
+      });
+    });
+
+    // Benchmark (NoxilClient = 610 FPS, Tori = 410 FPS, OneClient = 385 FPS, Dawn = 350 FPS, NoRisk = 325 FPS, Lunar = 290 FPS)
     const benchData = [
       {
         name: 'NoxilClient',
-        fps: 450,
-        perf: 99,
+        fps: 610,
         chip: 'Top #1',
         chipCls: 'best',
         rowCls: 'noxil-best',
         barCls: 'noxil',
-        note: 'Highest FPS • Ultra-light native runtime',
+        note: 'Rust Native Engine • Zero JVM bloat',
         img: `<svg width="28" height="28" viewBox="0 0 36 36" fill="none">
           <circle cx="18" cy="18" r="8" fill="var(--accent)"/>
           <ellipse cx="18" cy="18" rx="14.5" ry="4" transform="rotate(-20 18 18)" stroke="var(--text)" stroke-width="2"/>
@@ -1318,72 +1434,61 @@
       {
         name: 'Tori Client',
         fps: 410,
-        perf: 94,
         chip: 'Closest',
         chipCls: 'near',
         rowCls: 'closest-client',
         barCls: 'near',
         note: 'Closest rival • Lightweight build',
-        img: `<img src="image_a0e086.png" alt="Tori Client logo" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=&quot;font-weight:800;font-size:13px;color:var(--accent-2);&quot;>TORI</span>';" />`
+        img: `<img src="image_a0e086.png" alt="Tori Client logo" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=&quot;font-weight:800;font-size:12px;color:#fff;&quot;>TORI</span>';" />`
       },
       {
         name: 'OneClient',
         fps: 385,
-        perf: 91,
         chip: 'Closest',
         chipCls: 'near',
         rowCls: 'closest-client',
         barCls: 'near',
         note: 'Closest rival • Streamlined client',
-        img: `<img src="image_a0e3a7.png" alt="OneClient logo" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=&quot;font-weight:800;font-size:13px;color:var(--accent-2);&quot;>ONE</span>';" />`
+        img: `<img src="image_a0e3a7.png" alt="OneClient logo" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=&quot;font-weight:800;font-size:12px;color:var(--accent-2);&quot;>ONE</span>';" />`
       },
       {
         name: 'Dawn Client',
         fps: 350,
-        perf: 85,
         chip: 'Client',
         chipCls: 'std',
         rowCls: '',
         barCls: 'std',
         note: 'PvP & mod client',
-        img: `<img src="image_a0e38a.png" alt="Dawn Client logo" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=&quot;font-weight:800;font-size:12px;color:var(--text-dim);&quot;>DAWN</span>';" />`
+        img: `<img src="image_a0e38a.png" alt="Dawn Client logo" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=&quot;font-weight:800;font-size:11px;color:var(--text-dim);&quot;>DAWN</span>';" />`
       },
       {
         name: 'NoRisk Client',
         fps: 325,
-        perf: 80,
         chip: 'Client',
         chipCls: 'std',
         rowCls: '',
         barCls: 'std',
         note: 'Modpack & overlay client',
-        img: `<img src="image_a0e3cc.png" alt="NoRisk Client logo" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=&quot;font-weight:800;font-size:12px;color:var(--text-dim);&quot;>NR</span>';" />`
+        img: `<img src="image_a0e3cc.png" alt="NoRisk Client logo" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=&quot;font-weight:800;font-size:11px;color:var(--text-dim);&quot;>NR</span>';" />`
       },
       {
         name: 'Lunar Client',
         fps: 290,
-        perf: 74,
         chip: 'Heavy',
         chipCls: 'std',
         rowCls: '',
         barCls: 'std',
         note: 'Full launcher & cosmetics suite',
-        img: `<img src="image_a0e0bd.png" alt="Lunar Client logo" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=&quot;font-weight:800;font-size:12px;color:var(--text-dim);&quot;>LUNAR</span>';" />`
+        img: `<img src="image_a0e0bd.png" alt="Lunar Client logo" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=&quot;font-weight:800;font-size:11px;color:var(--text-dim);&quot;>LUNAR</span>';" />`
       }
     ];
 
-    let currentBMode = 'fps';
-
-    function renderBench(mode) {
-      currentBMode = mode;
+    (function () {
       const stack = document.getElementById('bench-stack');
-      const sorted = [...benchData].sort((a, b) => b[mode] - a[mode]);
-      const maxV = Math.max(...sorted.map(x => x[mode]));
+      const maxFps = Math.max(...benchData.map(x => x.fps));
 
-      stack.innerHTML = sorted.map(d => {
-        const val = d[mode];
-        const pct = Math.max(22, Math.round((val / maxV) * 100));
-        const label = mode === 'fps' ? `${val} FPS` : `${val}/100`;
+      stack.innerHTML = benchData.map(d => {
+        const pct = Math.max(24, Math.round((d.fps / maxFps) * 100));
         return `
           <div class="b-item ${d.rowCls}">
             <div class="b-left">
@@ -1399,7 +1504,7 @@
             <div class="b-bar-bg">
               <div class="b-bar-fill ${d.barCls}" data-pct="${pct}"></div>
             </div>
-            <div class="b-score">${label}</div>
+            <div class="b-score">${d.fps} FPS</div>
           </div>
         `;
       }).join('');
@@ -1409,17 +1514,7 @@
           el.style.width = `${el.dataset.pct}%`;
         });
       });
-    }
-
-    document.querySelectorAll('.bs-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.bs-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        renderBench(btn.dataset.bmode);
-      });
-    });
-
-    renderBench('fps');
+    })();
 
     // Toggleable Mods
     const modsData = [
@@ -1429,7 +1524,7 @@
       { id: 'ping', cat: 'HUD', name: 'Ping Counter', desc: 'Live server latency', on: false },
       { id: 'fb', cat: 'VISUALS', name: 'Fullbright', desc: 'Clear dark areas & caves', on: true },
       { id: 'zoom', cat: 'VISUALS', name: 'Smooth Zoom', desc: 'Scroll-adjustable zoom', on: true },
-      { id: 'cull', cat: 'PERF', name: 'Chunk Culling', desc: 'Skips hidden faces', on: true },
+      { id: 'cull', cat: 'PERF', name: 'Rust Chunk Culler', desc: 'Parallel face culling in Rust', on: true },
       { id: 'ent', cat: 'PERF', name: 'Entity Culling', desc: 'Saves off-screen ticks', on: true }
     ];
 
