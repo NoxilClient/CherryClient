@@ -1,143 +1,76 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NoxilClient (noxilclient.github.io) — Launch Faster. Play Smoother.</title>
+  <title>NoxilClient (noxilclient.github.io) — Ultra-Light Minecraft Client</title>
   <meta name="google-site-verification" content="C-coubP0ezr3zNbqv3HsPuMl9eZCJyWSmEqAWcMN_xg" />
-  <meta name="description" content="A lightweight, minimal Minecraft client that keeps instances, mods, Microsoft accounts, and settings together — so you can get in and play without the busywork." />
+  <meta name="description" content="NoxilClient is a zero-bloat, native Minecraft client engineered for maximum FPS, minimal RAM usage, and instant startup." />
   <meta property="og:site_name" content="noxilclient.github.io" />
   <link rel="canonical" href="https://noxilclient.github.io/" />
 
-  <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' fill='%23140b05'/%3E%3Ccircle cx='18' cy='17' r='7.5' fill='%23ff7b1c'/%3E%3Cellipse cx='18' cy='17' rx='13' ry='3.5' transform='rotate(-18 18 17)' fill='none' stroke='%23ffffff' stroke-width='1.8'/%3E%3Crect x='7' y='27.5' width='22' height='1.6' fill='%23ff7b1c'/%3E%3C/svg%3E" />
+  <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' fill='%23051018'/%3E%3Ccircle cx='18' cy='17' r='7.5' fill='%2338bdf8'/%3E%3Cellipse cx='18' cy='17' rx='13' ry='3.5' transform='rotate(-18 18 17)' fill='none' stroke='%23ffffff' stroke-width='1.8'/%3E%3Crect x='7' y='27.5' width='22' height='1.6' fill='%2338bdf8'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Pacifico&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
 
   <style>
-    /* Default Theme: Dark Orange Minimal */
+    /* Default Theme: Celeste (Sky Cyan) */
     :root,
-    [data-theme="orange"] {
-      --bg-base: #120b07;
-      --bg-simple-grad: radial-gradient(ellipse 80% 55% at 65% 18%, rgba(255, 123, 28, 0.24), transparent 65%),
-                        radial-gradient(ellipse 65% 50% at 20% 80%, rgba(255, 123, 28, 0.11), transparent 70%),
-                        linear-gradient(180deg, #170e09 0%, #0d0805 100%);
-      --grid-line: rgba(255, 123, 28, 0.065);
-      --surface-card: rgba(26, 17, 11, 0.9);
-      --surface-pill: rgba(32, 21, 14, 0.92);
-      --border-soft: rgba(255, 255, 255, 0.1);
-      --border-accent: rgba(255, 123, 28, 0.52);
-      --accent: #ff7b1c;
-      --accent-hover: #ff8e3d;
-      --accent-soft: rgba(255, 123, 28, 0.18);
-      --text-accent: #ff9447;
-      --btn-primary-text: #160902;
-      --glow-rgb: 255, 123, 28;
-      --text-main: #fffaf5;
-      --text-muted: #c4b3a5;
-      --safe-green: #22c55e;
-      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    /* Mono Theme */
-    [data-theme="mono"] {
-      --bg-base: #0a0a0d;
-      --bg-simple-grad: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(255, 255, 255, 0.11), transparent 65%),
-                        radial-gradient(ellipse 60% 45% at 85% 85%, rgba(255, 255, 255, 0.04), transparent 70%),
-                        linear-gradient(180deg, #0e0e12 0%, #070709 100%);
-      --grid-line: rgba(255, 255, 255, 0.04);
-      --surface-card: rgba(18, 18, 23, 0.88);
-      --surface-pill: rgba(24, 24, 30, 0.9);
-      --border-soft: rgba(255, 255, 255, 0.09);
-      --border-accent: rgba(255, 255, 255, 0.38);
-      --accent: #ffffff;
-      --accent-hover: #e4e4e9;
-      --accent-soft: rgba(255, 255, 255, 0.12);
-      --text-accent: #ffffff;
-      --btn-primary-text: #070709;
-      --glow-rgb: 255, 255, 255;
-      --text-main: #f5f5f7;
-      --text-muted: #9a9aa6;
+    [data-theme="celeste"] {
+      --bg-main: #04090e;
+      --bg-elevated: #08121c;
+      --bg-card: #0b1824;
+      --bg-card-hover: #0e1f2f;
+      --border: rgba(56, 189, 248, 0.18);
+      --border-strong: rgba(56, 189, 248, 0.55);
+      --accent: #38bdf8;
+      --accent-bright: #7dd3fc;
+      --accent-dim: rgba(56, 189, 248, 0.13);
+      --accent-glow: rgba(56, 189, 248, 0.25);
+      --btn-fg: #031019;
+      --text-primary: #f0f9ff;
+      --text-secondary: #8fb3cc;
+      --text-muted: #56768d;
+      --grid-color: rgba(56, 189, 248, 0.045);
     }
 
     /* Violet Theme */
     [data-theme="violet"] {
-      --bg-base: #0d081a;
-      --bg-simple-grad: radial-gradient(ellipse 75% 55% at 72% 22%, rgba(168, 85, 247, 0.2), transparent 65%),
-                        radial-gradient(ellipse 65% 50% at 18% 80%, rgba(168, 85, 247, 0.09), transparent 70%),
-                        linear-gradient(180deg, #120b24 0%, #090612 100%);
-      --grid-line: rgba(168, 85, 247, 0.055);
-      --surface-card: rgba(21, 14, 38, 0.88);
-      --surface-pill: rgba(26, 17, 46, 0.88);
-      --border-accent: rgba(168, 85, 247, 0.48);
+      --bg-main: #07050f;
+      --bg-elevated: #0e0a1d;
+      --bg-card: #130e26;
+      --bg-card-hover: #191233;
+      --border: rgba(168, 85, 247, 0.2);
+      --border-strong: rgba(168, 85, 247, 0.58);
       --accent: #a855f7;
-      --accent-hover: #b973fa;
-      --accent-soft: rgba(168, 85, 247, 0.18);
-      --text-accent: #c084fc;
-      --btn-primary-text: #120422;
-      --glow-rgb: 168, 85, 247;
-      --text-main: #faf5ff;
-      --text-muted: #b5a9cf;
+      --accent-bright: #d8b4fe;
+      --accent-dim: rgba(168, 85, 247, 0.14);
+      --accent-glow: rgba(168, 85, 247, 0.26);
+      --btn-fg: #0d0318;
+      --text-primary: #faf5ff;
+      --text-secondary: #b4a3cf;
+      --text-muted: #70608a;
+      --grid-color: rgba(168, 85, 247, 0.045);
     }
 
-    /* Coral Crimson Theme */
-    [data-theme="red"] {
-      --bg-base: #100a0c;
-      --bg-simple-grad: radial-gradient(ellipse 75% 55% at 72% 22%, rgba(255, 90, 95, 0.18), transparent 65%),
-                        radial-gradient(ellipse 65% 50% at 18% 80%, rgba(255, 90, 95, 0.08), transparent 70%),
-                        linear-gradient(180deg, #150d10 0%, #0b0708 100%);
-      --grid-line: rgba(255, 255, 255, 0.04);
-      --surface-card: rgba(22, 14, 17, 0.86);
-      --surface-pill: rgba(28, 18, 21, 0.86);
-      --border-accent: rgba(255, 90, 95, 0.45);
-      --accent: #ff5a5f;
-      --accent-hover: #ff6e73;
-      --accent-soft: rgba(255, 90, 95, 0.16);
-      --text-accent: #ff6e73;
-      --btn-primary-text: #ffffff;
-      --glow-rgb: 255, 90, 95;
-      --text-main: #f4f4f6;
-      --text-muted: #a8a8b2;
-    }
-
-    /* Blue Theme */
-    [data-theme="blue"] {
-      --bg-base: #080d18;
-      --bg-simple-grad: radial-gradient(ellipse 75% 55% at 72% 22%, rgba(56, 189, 248, 0.18), transparent 65%),
-                        radial-gradient(ellipse 65% 50% at 18% 80%, rgba(56, 189, 248, 0.08), transparent 70%),
-                        linear-gradient(180deg, #0b1324 0%, #060911 100%);
-      --grid-line: rgba(56, 189, 248, 0.055);
-      --surface-card: rgba(14, 23, 40, 0.88);
-      --surface-pill: rgba(17, 28, 48, 0.88);
-      --border-accent: rgba(56, 189, 248, 0.48);
-      --accent: #38bdf8;
-      --accent-hover: #60c9fa;
-      --accent-soft: rgba(56, 189, 248, 0.17);
-      --text-accent: #56c8fa;
-      --btn-primary-text: #04101c;
-      --glow-rgb: 56, 189, 248;
-      --text-main: #f1f5f9;
-      --text-muted: #a3b6cc;
-    }
-
-    /* Emerald Theme */
-    [data-theme="emerald"] {
-      --bg-base: #07100b;
-      --bg-simple-grad: radial-gradient(ellipse 75% 55% at 72% 22%, rgba(16, 185, 129, 0.18), transparent 65%),
-                        radial-gradient(ellipse 65% 50% at 18% 80%, rgba(16, 185, 129, 0.08), transparent 70%),
-                        linear-gradient(180deg, #0a1710 0%, #050a07 100%);
-      --grid-line: rgba(16, 185, 129, 0.055);
-      --surface-card: rgba(13, 25, 18, 0.88);
-      --surface-pill: rgba(16, 31, 22, 0.88);
-      --border-accent: rgba(16, 185, 129, 0.48);
-      --accent: #10b981;
-      --accent-hover: #24cf96;
-      --accent-soft: rgba(16, 185, 129, 0.17);
-      --text-accent: #34d399;
-      --btn-primary-text: #03130d;
-      --glow-rgb: 16, 185, 129;
-      --text-main: #f0fdf4;
-      --text-muted: #a1b8ab;
+    /* Mono Theme */
+    [data-theme="mono"] {
+      --bg-main: #060608;
+      --bg-elevated: #0d0d11;
+      --bg-card: #121217;
+      --bg-card-hover: #18181f;
+      --border: rgba(255, 255, 255, 0.12);
+      --border-strong: rgba(255, 255, 255, 0.45);
+      --accent: #ffffff;
+      --accent-bright: #ffffff;
+      --accent-dim: rgba(255, 255, 255, 0.09);
+      --accent-glow: rgba(255, 255, 255, 0.18);
+      --btn-fg: #060608;
+      --text-primary: #ffffff;
+      --text-secondary: #a1a1aa;
+      --text-muted: #63636e;
+      --grid-color: rgba(255, 255, 255, 0.03);
     }
 
     * {
@@ -153,847 +86,824 @@
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-base);
-      color: var(--text-main);
-      min-height: 100vh;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      line-height: 1.55;
       overflow-x: hidden;
-      position: relative;
       -webkit-font-smoothing: antialiased;
-      transition: background-color 0.35s var(--ease-smooth), color 0.35s var(--ease-smooth);
     }
 
-    .bg-simple {
+    /* Ambient Blueprint Background */
+    .ambient-bg {
       position: fixed;
       inset: 0;
       z-index: 0;
       pointer-events: none;
-      background: var(--bg-simple-grad);
-      transition: background 0.4s var(--ease-smooth);
+      background:
+        radial-gradient(circle at 82% 14%, var(--accent-dim) 0%, transparent 45%),
+        radial-gradient(circle at 12% 75%, var(--accent-dim) 0%, transparent 42%),
+        linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
     }
 
-    .bg-grid {
-      position: fixed;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      background-image:
-        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-      background-size: 56px 56px;
-    }
-
-    .scroll-progress {
-      position: fixed;
-      top: 0;
-      left: 0;
-      height: 2px;
-      width: 100%;
-      transform-origin: left center;
-      transform: scaleX(0);
-      background: var(--accent);
-      z-index: 100;
-      pointer-events: none;
-      will-change: transform;
-    }
-
-    .cursor-glow {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 320px;
-      height: 320px;
-      margin-left: -160px;
-      margin-top: -160px;
-      background: radial-gradient(
-        circle,
-        rgba(var(--glow-rgb), 0.14) 0%,
-        rgba(var(--glow-rgb), 0.04) 45%,
-        transparent 72%
-      );
-      transform: translate3d(-9999px, -9999px, 0);
-      pointer-events: none;
+    .wrapper {
+      position: relative;
       z-index: 2;
-      will-change: transform;
-      mix-blend-mode: screen;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 28px;
     }
 
-    /* Sempre visibili per evitare schermate nere su anteprime o scroll parziale */
-    .reveal {
-      opacity: 1;
-      transform: translate3d(0, 0, 0);
-      transition: opacity 0.35s var(--ease-smooth), transform 0.35s var(--ease-smooth);
-    }
-
-    /* Top Navigation Bar */
-    header.topbar-wrap {
+    /* Header */
+    header {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(18, 11, 7, 0.92);
+      background: rgba(4, 9, 14, 0.88);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid var(--border);
     }
 
-    .topbar {
-      max-width: 1180px;
+    .nav-bar {
+      max-width: 1220px;
       margin: 0 auto;
-      height: 72px;
+      height: 74px;
       padding: 0 28px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 18px;
+      gap: 20px;
     }
 
-    /* Angular Client Wordmark SVG Logo with Planet O */
-    .brand {
+    .logo-link {
       display: inline-flex;
       align-items: center;
       text-decoration: none;
-      color: var(--text-main);
       flex-shrink: 0;
-      user-select: none;
-      transition: transform 0.18s var(--ease-smooth);
     }
 
-    .brand:hover {
-      transform: translateY(-1px);
-    }
-
-    .brand-logo-svg {
-      height: 42px;
+    .logo-svg {
+      height: 40px;
       width: auto;
       display: block;
       overflow: visible;
     }
 
-    .brand-logo-svg .wm-main {
-      fill: var(--text-main);
-      transition: fill 0.3s ease;
-    }
+    .logo-svg .wm-text { fill: var(--text-primary); }
+    .logo-svg .wm-planet { fill: var(--accent); }
+    .logo-svg .wm-ring { stroke: var(--accent-bright); }
+    .logo-svg .wm-line { stroke: var(--accent); }
+    .logo-svg .wm-sub { fill: var(--text-secondary); }
 
-    .brand-logo-svg .wm-planet-core {
-      fill: var(--text-accent);
-      transition: fill 0.3s ease;
-    }
-
-    .brand-logo-svg .wm-planet-ring {
-      stroke: var(--text-muted);
-      transition: stroke 0.3s ease;
-    }
-
-    .brand-logo-svg .wm-rule {
-      stroke: var(--text-accent);
-      transition: stroke 0.3s ease;
-    }
-
-    .brand-logo-svg .wm-sub {
-      fill: var(--text-muted);
-      transition: fill 0.3s ease;
-    }
-
-    .nav-links {
+    .nav-menu {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 28px;
     }
 
-    .nav-links a {
-      color: var(--text-muted);
+    .nav-menu a {
+      color: var(--text-secondary);
       text-decoration: none;
       font-size: 0.85rem;
-      font-weight: 500;
-      transition: color 0.16s ease;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      transition: color 0.15s ease;
     }
 
-    .nav-links a:hover {
-      color: var(--text-main);
+    .nav-menu a:hover {
+      color: var(--accent-bright);
     }
 
-    .header-right {
+    .nav-actions {
       display: flex;
       align-items: center;
       gap: 12px;
-      flex-wrap: wrap;
     }
 
-    .theme-bar {
+    .theme-switcher {
       display: inline-flex;
-      align-items: center;
-      gap: 2px;
-      padding: 3px 4px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
     }
 
-    .theme-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
+    .theme-btn {
       border: none;
       background: transparent;
-      color: var(--text-muted);
-      font-family: inherit;
+      color: var(--text-secondary);
+      font-family: 'JetBrains Mono', monospace;
       font-size: 0.72rem;
-      font-weight: 600;
-      padding: 4px 8px;
+      font-weight: 700;
+      padding: 7px 11px;
       cursor: pointer;
-      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease, color 0.15s ease;
     }
 
-    .theme-chip .dot {
+    .theme-btn .swatch {
       width: 7px;
       height: 7px;
-      background: var(--chip-color);
+      background: var(--sw);
     }
 
-    .theme-chip.active {
-      background: var(--accent-soft);
-      color: var(--text-accent);
+    .theme-btn.active {
+      background: var(--accent);
+      color: var(--btn-fg);
     }
 
-    .btn-top-download {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+    .btn-cta-sm {
       padding: 9px 18px;
       background: var(--accent);
-      color: var(--btn-primary-text);
-      text-decoration: none;
-      font-size: 0.84rem;
+      color: var(--btn-fg);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.85rem;
       font-weight: 700;
-      box-shadow: 0 4px 18px rgba(var(--glow-rgb), 0.2);
-      transition: background 0.16s ease, transform 0.16s var(--ease-smooth);
+      text-decoration: none;
+      border: 1px solid var(--accent);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .btn-top-download:hover {
-      background: var(--accent-hover);
+    .btn-cta-sm:hover {
       transform: translateY(-1px);
+      box-shadow: 0 6px 20px var(--accent-glow);
     }
 
-    /* Main Container */
-    .container {
-      position: relative;
-      z-index: 3;
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 0 28px;
-    }
-
-    /* Hero Section */
-    .hero {
-      padding: 80px 0 56px;
-      max-width: 700px;
-    }
-
-    .status-pills {
-      display: flex;
+    /* Split Hero Section */
+    .hero-split {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 44px;
       align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 26px;
+      padding: 76px 0 68px;
+      border-bottom: 1px solid var(--border);
     }
 
-    .pill {
+    .hero-eyebrow {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 6px 13px;
-      background: var(--surface-pill);
-      border: 1px solid var(--border-soft);
-      color: var(--text-main);
-      font-size: 0.78rem;
-      font-weight: 500;
-    }
-
-    .pill.verified {
-      border-color: rgba(34, 197, 94, 0.35);
-      color: #86efac;
-      background: rgba(12, 30, 18, 0.75);
-    }
-
-    .pill.verified svg {
-      color: var(--safe-green);
-      width: 14px;
-      height: 14px;
-      flex-shrink: 0;
-    }
-
-    h1.hero-heading {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: clamp(3.25rem, 6.4vw, 5.1rem);
-      font-weight: 900;
-      letter-spacing: -0.025em;
-      line-height: 1.03;
-      color: var(--text-main);
-      margin-bottom: 18px;
-    }
-
-    h1.hero-heading .script-word {
-      display: inline-block;
-      font-family: 'Pacifico', cursive;
-      font-weight: 400;
-      font-size: clamp(2.9rem, 5.5vw, 4.4rem);
-      letter-spacing: 0.01em;
-      color: var(--text-accent);
-      position: relative;
-      transition: color 0.3s ease;
-    }
-
-    h1.hero-heading .script-word::after {
-      content: '';
-      position: absolute;
-      left: -4px;
-      right: -4px;
-      bottom: 2px;
-      height: 2.5px;
-      background: linear-gradient(90deg, var(--accent), transparent);
-      opacity: 0.75;
-    }
-
-    .hero-tagline {
-      font-size: 1.35rem;
+      gap: 10px;
+      padding: 6px 12px;
+      background: var(--accent-dim);
+      border: 1px solid var(--border-strong);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
       font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--text-main);
-      margin-bottom: 14px;
+      color: var(--accent-bright);
+      margin-bottom: 22px;
     }
 
-    .hero-tagline .tagline-script {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-style: italic;
+    .hero-eyebrow .pulse {
+      width: 7px;
+      height: 7px;
+      background: var(--accent);
+    }
+
+    .hero-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.8rem, 5.2vw, 4.35rem);
       font-weight: 700;
-      color: var(--text-accent);
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
     }
 
-    .hero-sub {
-      font-size: 1.03rem;
-      line-height: 1.68;
-      color: var(--text-muted);
-      max-width: 560px;
+    .hero-title span {
+      color: var(--accent);
+      display: block;
+    }
+
+    .hero-desc {
+      font-size: 1.04rem;
+      color: var(--text-secondary);
+      max-width: 530px;
       margin-bottom: 32px;
     }
 
-    .download-row {
+    .hero-cta-group {
       display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 15px 24px;
+      background: var(--accent);
+      color: var(--btn-fg);
+      text-decoration: none;
+      font-weight: 700;
+      border: 1px solid var(--accent);
+      box-shadow: 0 10px 30px var(--accent-glow);
+      transition: transform 0.16s ease, filter 0.16s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.07);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 15px 24px;
+      background: var(--bg-card);
+      color: var(--text-primary);
+      text-decoration: none;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      transition: background 0.16s ease, transform 0.16s ease;
+    }
+
+    .btn-outline:hover {
+      background: var(--bg-card-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-meta {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .btn-meta small {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      opacity: 0.8;
+      margin-top: 3px;
+    }
+
+    .os-status {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .os-status button {
+      background: none;
+      border: none;
+      color: var(--accent-bright);
+      font-family: inherit;
+      font-size: inherit;
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    /* Interactive Launcher Preview Window (Right Hero) */
+    .launcher-window {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+    }
+
+    .lw-titlebar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 16px;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.73rem;
+      color: var(--text-secondary);
+    }
+
+    .lw-controls {
+      display: flex;
+      gap: 8px;
+    }
+
+    .lw-controls span {
+      width: 10px;
+      height: 10px;
+      border: 1px solid var(--border-strong);
+      display: inline-block;
+    }
+
+    .lw-body {
+      padding: 24px;
+      background:
+        linear-gradient(180deg, rgba(4, 9, 14, 0.45), rgba(4, 9, 14, 0.92)),
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.02) 0 1px, transparent 1px 28px);
+    }
+
+    .lw-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .lw-profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+    }
+
+    .lw-avatar {
+      width: 28px;
+      height: 28px;
+      background: var(--accent);
+      color: var(--btn-fg);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+    }
+
+    .lw-badge {
+      padding: 4px 8px;
+      background: var(--accent-dim);
+      border: 1px solid var(--border-strong);
+      color: var(--accent-bright);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+
+    .lw-center {
+      text-align: center;
+      padding: 18px 0 24px;
+    }
+
+    .lw-center h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2rem;
+      letter-spacing: 0.08em;
+      margin-bottom: 4px;
+    }
+
+    .lw-center p {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      margin-bottom: 22px;
+    }
+
+    .lw-play-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 36px;
+      background: var(--accent);
+      color: var(--btn-fg);
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.14s ease;
+    }
+
+    .lw-play-box:hover {
+      transform: scale(1.02);
+    }
+
+    .lw-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      border-top: 1px solid var(--border);
+      background: var(--bg-card);
+    }
+
+    .lw-tab {
+      padding: 10px 6px;
+      text-align: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--text-secondary);
+      border-right: 1px solid var(--border);
+    }
+
+    .lw-tab:last-child { border-right: none; }
+
+    .lw-tab.active {
+      background: var(--accent);
+      color: var(--btn-fg);
+      font-weight: 800;
+    }
+
+    /* Section Commons */
+    .section {
+      padding: 76px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+
+    .kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+
+    /* BENCHMARK SECTION */
+    .bench-controls {
+      display: inline-flex;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+    }
+
+    .bench-metric-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 10px 16px;
+      cursor: pointer;
+      border-right: 1px solid var(--border);
+      transition: all 0.15s ease;
+    }
+
+    .bench-metric-btn:last-child { border-right: none; }
+
+    .bench-metric-btn.active {
+      background: var(--accent);
+      color: var(--btn-fg);
+    }
+
+    .bench-board {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      padding: 28px;
+    }
+
+    .bench-subnote {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 20px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+
+    .bench-legend {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-box {
+      width: 10px;
+      height: 10px;
+    }
+
+    .bench-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .bench-row {
+      display: grid;
+      grid-template-columns: 270px 1fr 115px;
+      align-items: center;
+      gap: 20px;
+      padding: 16px 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .bench-row:hover {
+      border-color: var(--border-strong);
+    }
+
+    .bench-row.is-noxil {
+      border: 1px solid var(--accent);
+      background: linear-gradient(90deg, var(--accent-dim), var(--bg-card));
+    }
+
+    .bench-row.is-close {
+      border-left: 3px solid var(--accent-bright);
+    }
+
+    .client-id {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .client-icon-box {
+      width: 42px;
+      height: 42px;
+      background: var(--bg-main);
+      border: 1px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .client-info strong {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1rem;
+    }
+
+    .client-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.63rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      text-transform: uppercase;
+    }
+
+    .tag-winner {
+      background: var(--accent);
+      color: var(--btn-fg);
+    }
+
+    .tag-close {
+      background: var(--accent-dim);
+      border: 1px solid var(--border-strong);
+      color: var(--accent-bright);
+    }
+
+    .tag-heavy {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-secondary);
+    }
+
+    .client-info span {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 24px;
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      transition: width 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .bar-fill.noxil { background: var(--accent); }
+    .bar-fill.close { background: var(--accent-bright); opacity: 0.78; }
+    .bar-fill.other { background: #3b5266; }
+
+    .bench-value {
+      text-align: right;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .bench-row.is-noxil .bench-value {
+      color: var(--accent-bright);
+    }
+
+    /* Bento Features Grid */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+    }
+
+    .bento-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 26px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .bento-card:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-card-hover);
+    }
+
+    .span-6 { grid-column: span 6; }
+    .span-4 { grid-column: span 4; }
+    .span-8 { grid-column: span 8; }
+
+    .bento-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .bento-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+
+    .bento-card p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    /* Built-in Mods Grid */
+    .mods-toolbar {
+      display: flex;
+      justify-content: space-between;
       align-items: center;
       gap: 14px;
       flex-wrap: wrap;
       margin-bottom: 18px;
     }
 
-    .btn-dl-primary {
+    .mod-filters {
       display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      padding: 13px 22px;
-      background: var(--accent);
-      color: var(--btn-primary-text);
-      text-decoration: none;
-      box-shadow: 0 10px 28px rgba(var(--glow-rgb), 0.18);
-      transition: transform 0.16s var(--ease-smooth), background 0.16s ease, box-shadow 0.16s ease;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
     }
 
-    .btn-dl-primary:hover {
-      background: var(--accent-hover);
-      transform: translateY(-2px);
-      box-shadow: 0 14px 34px rgba(var(--glow-rgb), 0.28);
-    }
-
-    .btn-dl-secondary {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      padding: 13px 22px;
-      background: var(--surface-card);
-      border: 1px solid var(--border-soft);
-      color: var(--text-main);
-      text-decoration: none;
-      transition: transform 0.16s var(--ease-smooth), border-color 0.16s ease, background 0.16s ease;
-    }
-
-    .btn-dl-secondary:hover {
-      border-color: var(--border-accent);
-      background: rgba(30, 20, 14, 0.92);
-      transform: translateY(-2px);
-    }
-
-    .dl-icon {
-      width: 20px;
-      height: 20px;
-      flex-shrink: 0;
-    }
-
-    .dl-text-col {
-      display: flex;
-      flex-direction: column;
-      text-align: left;
-      line-height: 1.18;
-    }
-
-    .dl-main {
-      font-size: 0.92rem;
-      font-weight: 700;
-    }
-
-    .dl-sub {
-      font-size: 0.72rem;
-      opacity: 0.76;
-      margin-top: 2px;
-    }
-
-    .detected-bar {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
-
-    .detected-bar .live-dot {
-      width: 6px;
-      height: 6px;
-      background: var(--text-accent);
-    }
-
-    .link-all-builds {
-      color: var(--text-accent);
-      text-decoration: none;
-      font-weight: 600;
-      cursor: pointer;
-      border-bottom: 1px dashed var(--border-accent);
-    }
-
-    /* Quick Metrics Strip */
-    .metrics-strip {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-      margin-bottom: 58px;
-    }
-
-    .metric-box {
-      background: var(--surface-card);
-      border: 1px solid var(--border-soft);
-      padding: 20px 22px;
-      transition: border-color 0.2s ease, transform 0.16s var(--ease-smooth);
-    }
-
-    .metric-box:hover {
-      border-color: var(--border-accent);
-      transform: translateY(-2px);
-    }
-
-    .metric-val {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 1.45rem;
-      font-weight: 700;
-      color: var(--text-accent);
-      margin-bottom: 4px;
-    }
-
-    .metric-lbl {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      font-weight: 500;
-    }
-
-    /* Sections */
-    section.block {
-      padding: 60px 0;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
-    }
-
-    .sec-kicker {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--text-accent);
-      opacity: 0.9;
-      margin-bottom: 6px;
-    }
-
-    .sec-title {
-      font-size: clamp(1.55rem, 2.8vw, 2.1rem);
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      color: var(--text-main);
-      margin-bottom: 24px;
-    }
-
-    .sec-title .title-script {
-      font-family: 'Pacifico', cursive;
-      font-weight: 400;
-      color: var(--text-accent);
-    }
-
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-
-    .card {
-      background: var(--surface-card);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--border-soft);
-      padding: 22px;
-      transition: border-color 0.2s ease, transform 0.16s var(--ease-smooth), background 0.35s ease;
-    }
-
-    .card:hover {
-      border-color: var(--border-accent);
-      transform: translateY(-2px);
-    }
-
-    .card-badge {
-      display: inline-block;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      color: var(--text-accent);
-      background: var(--accent-soft);
-      border: 1px solid rgba(var(--glow-rgb), 0.22);
-      padding: 3px 8px;
-      margin-bottom: 12px;
-    }
-
-    .card h3 {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--text-main);
-      margin-bottom: 8px;
-    }
-
-    .card p {
-      font-size: 0.87rem;
-      color: var(--text-muted);
-      line-height: 1.62;
-    }
-
-    /* Mod Explorer */
-    .mod-controls {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-    }
-
-    .tab-group {
-      display: inline-flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .tab-btn {
-      padding: 7px 14px;
-      border: 1px solid var(--border-soft);
-      background: rgba(255, 255, 255, 0.02);
-      color: var(--text-muted);
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .tab-btn.active {
-      background: var(--accent-soft);
-      border-color: var(--border-accent);
-      color: var(--text-accent);
-    }
-
-    .search-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 14px;
-      background: rgba(0, 0, 0, 0.35);
-      border: 1px solid var(--border-soft);
-      min-width: 220px;
-    }
-
-    .search-pill input {
-      background: transparent;
+    .filter-btn {
       border: none;
-      outline: none;
-      color: var(--text-main);
-      font-size: 0.84rem;
-      width: 100%;
-    }
-
-    .mod-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-
-    .mod-item {
-      background: rgba(0, 0, 0, 0.3);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      padding: 14px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      transition: border-color 0.15s ease;
-    }
-
-    .mod-item.active {
-      border-color: var(--border-accent);
-    }
-
-    .mod-tag {
+      background: transparent;
+      color: var(--text-secondary);
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.66rem;
+      font-size: 0.75rem;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-accent);
-      opacity: 0.9;
-      margin-bottom: 3px;
-    }
-
-    .mod-name {
-      font-size: 0.89rem;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    .mod-desc {
-      font-size: 0.77rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .toggle {
-      width: 38px;
-      height: 21px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(255, 255, 255, 0.12);
-      position: relative;
+      padding: 9px 15px;
       cursor: pointer;
-      flex-shrink: 0;
-      transition: background 0.16s ease, border-color 0.16s ease;
     }
 
-    .toggle::after {
-      content: '';
-      position: absolute;
-      top: 2px;
-      left: 2px;
-      width: 15px;
-      height: 15px;
-      background: #ffffff;
-      transition: transform 0.18s var(--ease-smooth), background 0.18s ease;
-    }
-
-    .toggle.active {
+    .filter-btn.active {
       background: var(--accent);
+      color: var(--btn-fg);
+    }
+
+    .mod-search {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      padding: 9px 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      min-width: 240px;
+      outline: none;
+    }
+
+    .mod-search:focus {
       border-color: var(--accent);
     }
 
-    .toggle.active::after {
-      transform: translateX(17px);
-      background: var(--btn-primary-text);
+    .mods-list {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
     }
 
-    .mod-footer-bar {
+    .mod-tile {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+
+    .mod-tile.on {
+      border-color: var(--accent);
+      background: linear-gradient(180deg, var(--accent-dim), var(--bg-card));
+    }
+
+    .mod-tile-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-top: 16px;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      flex-wrap: wrap;
-      gap: 10px;
     }
 
-    .mod-actions {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .btn-mini {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border-soft);
-      color: var(--text-main);
-      font-family: inherit;
-      font-size: 0.74rem;
-      font-weight: 600;
-      padding: 5px 10px;
-      cursor: pointer;
-      transition: border-color 0.15s ease, background 0.15s ease;
-    }
-
-    .btn-mini:hover {
-      border-color: var(--border-accent);
-      background: var(--accent-soft);
-    }
-
-    .mod-note {
-      color: var(--text-accent);
-      font-weight: 600;
-    }
-
-    /* Comparison Table */
-    .compare-wrap {
-      background: var(--surface-card);
-      border: 1px solid var(--border-soft);
-      overflow-x: auto;
-    }
-
-    table.compare-table {
-      width: 100%;
-      border-collapse: collapse;
-      text-align: left;
-      font-size: 0.88rem;
-    }
-
-    .compare-table th,
-    .compare-table td {
-      padding: 16px 20px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-    }
-
-    .compare-table th {
-      font-size: 0.76rem;
+    .mod-cat {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.66rem;
+      color: var(--accent-bright);
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-muted);
-      background: rgba(255, 255, 255, 0.02);
     }
 
-    .compare-table th.hl,
-    .compare-table td.hl {
-      color: var(--text-accent);
+    .mod-state {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
       font-weight: 700;
-      background: var(--accent-soft);
+      padding: 2px 7px;
+      background: rgba(255,255,255,0.06);
+      color: var(--text-secondary);
     }
 
-    .compare-table tr:last-child td {
-      border-bottom: none;
+    .mod-tile.on .mod-state {
+      background: var(--accent);
+      color: var(--btn-fg);
     }
 
-    /* Security & Checksum Box */
-    .sec-grid {
+    .mod-tile h4 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .mod-tile p {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    /* Security & Checksum */
+    .security-strip {
       display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
+      grid-template-columns: 1.4fr 0.6fr;
       gap: 16px;
     }
 
-    .hash-box {
-      margin-top: 14px;
+    .sha-bar {
+      margin-top: 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      background: rgba(0, 0, 0, 0.38);
-      border: 1px solid var(--border-soft);
-      padding: 10px 14px;
+      gap: 12px;
+      padding: 11px 14px;
+      background: var(--bg-main);
+      border: 1px solid var(--border);
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      color: var(--text-muted);
+      font-size: 0.74rem;
+      color: var(--text-secondary);
     }
 
-    .hash-text {
+    .sha-bar code {
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
 
-    .btn-copy-hash {
-      border: 1px solid var(--border-accent);
-      background: var(--accent-soft);
-      color: var(--text-accent);
-      font-family: inherit;
+    .copy-btn {
+      padding: 6px 12px;
+      background: var(--accent);
+      color: var(--btn-fg);
+      border: none;
+      font-family: 'JetBrains Mono', monospace;
       font-size: 0.72rem;
       font-weight: 700;
-      padding: 5px 10px;
       cursor: pointer;
       flex-shrink: 0;
     }
 
-    /* FAQ Accordion */
-    .faq-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .faq-item {
-      background: var(--surface-card);
-      border: 1px solid var(--border-soft);
-      overflow: hidden;
-      transition: border-color 0.2s ease;
-    }
-
-    .faq-item.open {
-      border-color: var(--border-accent);
-    }
-
-    .faq-q {
-      width: 100%;
-      padding: 18px 20px;
-      background: transparent;
-      border: none;
-      color: var(--text-main);
-      font-family: inherit;
-      font-size: 0.94rem;
-      font-weight: 600;
-      text-align: left;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      cursor: pointer;
-    }
-
-    .faq-icon {
-      color: var(--text-accent);
-      font-family: 'JetBrains Mono', monospace;
-      font-weight: 700;
-      transition: transform 0.2s ease;
-    }
-
-    .faq-item.open .faq-icon {
-      transform: rotate(45deg);
-    }
-
-    .faq-a {
-      display: grid;
-      grid-template-rows: 0fr;
-      transition: grid-template-rows 0.25s var(--ease-smooth);
-    }
-
-    .faq-item.open .faq-a {
-      grid-template-rows: 1fr;
-    }
-
-    .faq-inner {
-      overflow: hidden;
-    }
-
-    .faq-inner p {
-      padding: 0 20px 18px;
-      font-size: 0.86rem;
-      color: var(--text-muted);
-      line-height: 1.65;
-    }
-
-    /* Releases Modal */
-    .modal-backdrop {
+    /* Modal */
+    .modal-overlay {
       position: fixed;
       inset: 0;
-      z-index: 90;
-      background: rgba(7, 5, 4, 0.84);
+      z-index: 100;
+      background: rgba(2, 6, 10, 0.86);
       backdrop-filter: blur(8px);
       display: none;
       align-items: center;
@@ -1001,713 +911,684 @@
       padding: 20px;
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-overlay.open { display: flex; }
 
-    .modal-card {
-      background: #120c09;
-      border: 1px solid var(--border-accent);
-      max-width: 520px;
+    .modal-box {
       width: 100%;
-      padding: 24px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+      max-width: 520px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--accent);
+      padding: 26px;
     }
 
-    .modal-head {
+    .modal-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
 
-    .modal-head h3 {
-      font-size: 1.05rem;
-      font-weight: 800;
+    .modal-top h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.2rem;
     }
 
     .modal-close {
-      background: transparent;
-      border: none;
-      color: var(--text-muted);
-      font-size: 1.2rem;
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      width: 30px;
+      height: 30px;
       cursor: pointer;
     }
 
-    .release-rows {
+    .build-item {
       display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .release-row {
-      display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 12px 14px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border-soft);
+      align-items: center;
+      padding: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
       text-decoration: none;
-      color: var(--text-main);
-      transition: border-color 0.15s ease;
+      color: var(--text-primary);
+      margin-bottom: 10px;
     }
 
-    .release-row:hover {
-      border-color: var(--border-accent);
-    }
+    .build-item:hover { border-color: var(--accent); }
 
-    .release-row strong {
-      display: block;
-      font-size: 0.88rem;
-    }
-
-    .release-row span {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-    }
-
-    .release-tag {
+    .build-ext {
+      padding: 4px 10px;
+      background: var(--accent);
+      color: var(--btn-fg);
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--text-accent);
-      background: var(--accent-soft);
-      padding: 4px 9px;
+      font-size: 0.74rem;
+      font-weight: 800;
     }
 
     footer {
       position: relative;
-      z-index: 3;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
-      padding: 32px 28px;
+      z-index: 2;
+      padding: 36px 28px;
       text-align: center;
-      font-size: 0.82rem;
-      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
     }
 
     footer a {
-      color: var(--text-accent);
+      color: var(--accent-bright);
       text-decoration: none;
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-      }
-      .cursor-glow, .scroll-progress {
-        display: none !important;
-      }
-    }
-
-    @media (max-width: 1120px) {
-      .nav-links {
-        display: none;
-      }
-    }
-
-    @media (max-width: 900px) {
-      .cards-grid,
-      .sec-grid {
+    @media (max-width: 980px) {
+      .hero-split,
+      .security-strip {
         grid-template-columns: 1fr;
       }
-      .metrics-strip {
+      .mods-list {
         grid-template-columns: repeat(2, 1fr);
       }
-      .hero {
-        padding-top: 56px;
+      .span-6, .span-4, .span-8 {
+        grid-column: span 12;
+      }
+      .nav-menu {
+        display: none;
       }
     }
 
-    @media (max-width: 640px) {
-      .mod-grid,
-      .metrics-strip {
+    @media (max-width: 720px) {
+      .bench-row {
         grid-template-columns: 1fr;
+        gap: 10px;
       }
-      .cursor-glow {
-        display: none;
+      .bench-value {
+        text-align: left;
+      }
+      .mods-list {
+        grid-template-columns: 1fr;
       }
     }
   </style>
 </head>
-<body data-theme="orange">
-  <div class="bg-simple"></div>
-  <div class="bg-grid"></div>
-  <div class="scroll-progress" id="scroll-progress"></div>
-  <div class="cursor-glow" id="cursor-glow"></div>
+<body data-theme="celeste">
+  <div class="ambient-bg"></div>
 
-  <!-- Header -->
-  <header class="topbar-wrap">
-    <div class="topbar">
-      <a href="#" class="brand" aria-label="Noxil Client Home">
-        <svg class="brand-logo-svg" viewBox="0 0 132 48" fill="none" aria-hidden="true">
-          <polygon class="wm-main" points="4,30 9.4,7 14.8,7 19.6,20.2 22.6,7 27.8,7 22.4,30 17,30 12.2,16.8 9.2,30"/>
-          <path class="wm-planet-ring" d="M25.5 23.8C23.8 22.5 24.4 18.8 32.2 15.8" stroke-width="2.1" stroke-linecap="square"/>
-          <circle class="wm-planet-core" cx="37.5" cy="18.5" r="8.6"/>
-          <path class="wm-planet-ring" d="M44.5 14.2C48.8 13.6 51.2 15.2 49.4 18.6C47.5 22.1 40.5 25.4 33.2 26.2" stroke-width="2.2" stroke-linecap="square"/>
-          <polygon class="wm-main" points="51.5,7 57.6,7 61.2,14.2 67.4,7 73.2,7 64.4,18.2 69.8,30 63.6,30 59.6,21.6 52.6,30 46.8,30 56.2,18.2"/>
-          <polygon class="wm-main" points="75.5,7 81.5,7 76.3,30 70.3,30"/>
-          <polygon class="wm-main" points="85.5,7 91.5,7 87.5,24.6 98.5,24.6 97.2,30 80.3,30"/>
-          <line class="wm-rule" x1="4" y1="34.5" x2="98.5" y2="34.5" stroke-width="1.35" stroke-opacity="0.8"/>
+  <header>
+    <div class="nav-bar">
+      <a href="#" class="logo-link" aria-label="NoxilClient Home">
+        <svg class="logo-svg" viewBox="0 0 132 48" fill="none" aria-hidden="true">
+          <!-- N -->
+          <polygon class="wm-text" points="4,30 9.4,7 14.8,7 19.6,20.2 22.6,7 27.8,7 22.4,30 17,30 12.2,16.8 9.2,30"/>
+          <!-- Planet O -->
+          <path class="wm-ring" d="M25.5 23.8C23.8 22.5 24.4 18.8 32.2 15.8" stroke-width="2.1" stroke-linecap="square"/>
+          <circle class="wm-planet" cx="37.5" cy="18.5" r="8.6"/>
+          <path class="wm-ring" d="M44.5 14.2C48.8 13.6 51.2 15.2 49.4 18.6C47.5 22.1 40.5 25.4 33.2 26.2" stroke-width="2.2" stroke-linecap="square"/>
+          <!-- X -->
+          <polygon class="wm-text" points="51.5,7 57.6,7 61.2,14.2 67.4,7 73.2,7 64.4,18.2 69.8,30 63.6,30 59.6,21.6 52.6,30 46.8,30 56.2,18.2"/>
+          <!-- I -->
+          <polygon class="wm-text" points="75.5,7 81.5,7 76.3,30 70.3,30"/>
+          <!-- L -->
+          <polygon class="wm-text" points="85.5,7 91.5,7 87.5,24.6 98.5,24.6 97.2,30 80.3,30"/>
+          <!-- CLIENT -->
+          <line class="wm-line" x1="4" y1="34.5" x2="98.5" y2="34.5" stroke-width="1.35"/>
           <text class="wm-sub" x="51.2" y="43.5" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.2" font-weight="800" letter-spacing="6.5">CLIENT</text>
-          <line class="wm-rule" x1="4" y1="46.2" x2="98.5" y2="46.2" stroke-width="1.35" stroke-opacity="0.8"/>
+          <line class="wm-line" x1="4" y1="46.2" x2="98.5" y2="46.2" stroke-width="1.35"/>
         </svg>
       </a>
 
-      <nav class="nav-links">
-        <a href="#features">Features</a>
-        <a href="#mods">Mods</a>
-        <a href="#compare">Compare</a>
+      <nav class="nav-menu">
+        <a href="#benchmark">Benchmark</a>
+        <a href="#features">Architecture</a>
+        <a href="#mods">Modules</a>
         <a href="#security">Security</a>
-        <a href="#faq">FAQ</a>
         <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer">Discord</a>
       </nav>
 
-      <div class="header-right">
-        <div class="theme-bar" id="theme-bar" aria-label="Color theme">
-          <button class="theme-chip active" data-theme-val="orange" style="--chip-color:#ff7b1c;">
-            <span class="dot"></span><span>Orange</span>
+      <div class="nav-actions">
+        <div class="theme-switcher" aria-label="Theme Selector">
+          <button class="theme-btn active" data-theme-set="celeste" style="--sw:#38bdf8;">
+            <span class="swatch"></span><span>CELESTE</span>
           </button>
-          <button class="theme-chip" data-theme-val="mono" style="--chip-color:#ffffff;">
-            <span class="dot"></span><span>Mono</span>
+          <button class="theme-btn" data-theme-set="violet" style="--sw:#a855f7;">
+            <span class="swatch"></span><span>VIOLET</span>
           </button>
-          <button class="theme-chip" data-theme-val="violet" style="--chip-color:#a855f7;">
-            <span class="dot"></span><span>Violet</span>
-          </button>
-          <button class="theme-chip" data-theme-val="red" style="--chip-color:#ff5a5f;">
-            <span class="dot"></span><span>Red</span>
-          </button>
-          <button class="theme-chip" data-theme-val="blue" style="--chip-color:#38bdf8;">
-            <span class="dot"></span><span>Blue</span>
-          </button>
-          <button class="theme-chip" data-theme-val="emerald" style="--chip-color:#10b981;">
-            <span class="dot"></span><span>Emerald</span>
+          <button class="theme-btn" data-theme-set="mono" style="--sw:#ffffff;">
+            <span class="swatch"></span><span>MONO</span>
           </button>
         </div>
-
-        <a href="#downloads" class="btn-top-download">Download Now</a>
+        <a href="#downloads" class="btn-cta-sm">GET v1.3</a>
       </div>
     </div>
   </header>
 
-  <main class="container">
-    <!-- Hero -->
-    <section id="downloads" class="hero reveal visible">
-      <div class="status-pills">
-        <span class="pill">Native Minecraft client</span>
-        <span class="pill verified">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <path d="M12 3l7 3v6c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6l7-3z"/>
-            <path d="M9 12l2 2 4-4" stroke-linecap="square" stroke-linejoin="miter"/>
-          </svg>
-          <span>VirusTotal 0/62</span>
-        </span>
-        <span class="pill">100 MB footprint</span>
-      </div>
-
-      <h1 class="hero-heading">
-        Noxil
-        <span class="script-word">Client.</span>
-      </h1>
-
-      <div class="hero-tagline">Launch Faster. <span class="tagline-script">Play Smoother.</span></div>
-
-      <p class="hero-sub">
-        A lightweight, minimal Minecraft client that keeps instances, mods, Microsoft accounts, and settings together — so you can get in and play without the busywork.
-      </p>
-
-      <div class="download-row">
-        <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer" class="btn-dl-primary" id="btn-linux">
-          <svg class="dl-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M12 2c-2.1 0-3.5 1.8-3.5 4.2 0 1.4.4 2.7.2 4-.5 1.7-2.2 3.1-2.8 5-.5 1.5-.1 3.2.8 4.4.8 1.1 2 1.8 3.3 2 .7.1 1.4-.1 2-.4.6.3 1.3.5 2 .4 1.3-.2 2.5-.9 3.3-2 .9-1.2 1.3-2.9.8-4.4-.6-1.9-2.3-3.3-2.8-5-.2-1.3.2-2.6.2-4C15.5 3.8 14.1 2 12 2zm-1.6 4.4a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6zm3.2 0a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6zM12 9.2c.9 0 1.8.4 2.2 1.1-.6.6-1.4.9-2.2.9s-1.6-.3-2.2-.9c.4-.7 1.3-1.1 2.2-1.1z"/>
-          </svg>
-          <span class="dl-text-col">
-            <span class="dl-main">Download for Linux</span>
-            <span class="dl-sub">v1.3 (x64 .zip)</span>
-          </span>
-        </a>
-
-        <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer" class="btn-dl-secondary" id="btn-windows">
-          <svg class="dl-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M3 5.5L10.5 4.4V11.3H3V5.5zm8.5-1.2L21 2.8V11.3H11.5V4.3zM3 12.3H10.5V19.2L3 18.1V12.3zm8.5 0H21V20.8L11.5 19.3V12.3z"/>
-          </svg>
-          <span class="dl-text-col">
-            <span class="dl-main">Download for Windows (.exe)</span>
-            <span class="dl-sub">v1.3 • Windows 64-bit</span>
-          </span>
-        </a>
-      </div>
-
-      <div class="detected-bar">
-        <span class="live-dot"></span>
-        <span id="detected-os-text">Detecting platform...</span>
-        <span>•</span>
-        <a class="link-all-builds" id="open-releases-btn">All platforms &amp; checksums</a>
-      </div>
-    </section>
-
-    <!-- Metrics Strip -->
-    <div class="metrics-strip reveal visible">
-      <div class="metric-box">
-        <div class="metric-val">~100 MB</div>
-        <div class="metric-lbl">Client memory footprint</div>
-      </div>
-      <div class="metric-box">
-        <div class="metric-val">&lt; 1.2s</div>
-        <div class="metric-lbl">Cold startup speed</div>
-      </div>
-      <div class="metric-box">
-        <div class="metric-val">0 / 62</div>
-        <div class="metric-lbl">Clean VirusTotal report</div>
-      </div>
-      <div class="metric-box">
-        <div class="metric-val">100% Free</div>
-        <div class="metric-lbl">No locked core features</div>
-      </div>
-    </div>
-
-    <!-- Features -->
-    <section id="features" class="block reveal visible">
-      <div class="sec-kicker">Features</div>
-      <h2 class="sec-title">Everything in One <span class="title-script">Clean</span> Workspace</h2>
-      <div class="cards-grid">
-        <div class="card">
-          <span class="card-badge">INSTANCES</span>
-          <h3>Isolated Profiles</h3>
-          <p>Keep separate Fabric, Quilt, or Vanilla profiles, resource packs, and configs cleanly isolated without file conflicts.</p>
+  <main class="wrapper">
+    <!-- Hero Split -->
+    <section id="downloads" class="hero-split">
+      <div>
+        <div class="hero-eyebrow">
+          <span class="pulse"></span>
+          <span>NOXILCLIENT.GITHUB.IO • BUILD 1.3 NATIVE</span>
         </div>
-        <div class="card">
-          <span class="card-badge">ACCOUNTS</span>
-          <h3>Instant Account Switcher</h3>
-          <p>Switch between your Microsoft accounts in one click with encrypted local token storage.</p>
+
+        <h1 class="hero-title">
+          Built for Raw FPS.
+          <span>Zero Launcher Bloat.</span>
+        </h1>
+
+        <p class="hero-desc">
+          A sharp, ultra-lightweight Minecraft client that unifies Fabric instances, built-in PvP/HUD modules, and Microsoft accounts inside a 100 MB native footprint.
+        </p>
+
+        <div class="hero-cta-group">
+          <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer" class="btn-primary" id="dl-primary">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2c-2.1 0-3.5 1.8-3.5 4.2 0 1.4.4 2.7.2 4-.5 1.7-2.2 3.1-2.8 5-.5 1.5-.1 3.2.8 4.4.8 1.1 2 1.8 3.3 2 .7.1 1.4-.1 2-.4.6.3 1.3.5 2 .4 1.3-.2 2.5-.9 3.3-2 .9-1.2 1.3-2.9.8-4.4-.6-1.9-2.3-3.3-2.8-5-.2-1.3.2-2.6.2-4C15.5 3.8 14.1 2 12 2z"/>
+            </svg>
+            <div class="btn-meta">
+              <span>Download for Linux</span>
+              <small>v1.3 • x86_64 .ZIP</small>
+            </div>
+          </a>
+
+          <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer" class="btn-outline" id="dl-secondary">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M3 5.5L10.5 4.4V11.3H3V5.5zm8.5-1.2L21 2.8V11.3H11.5V4.3zM3 12.3H10.5V19.2L3 18.1V12.3zm8.5 0H21V20.8L11.5 19.3V12.3z"/>
+            </svg>
+            <div class="btn-meta">
+              <span>Download for Windows</span>
+              <small>v1.3 • 64-bit .EXE</small>
+            </div>
+          </a>
         </div>
-        <div class="card">
-          <span class="card-badge">ENGINE</span>
-          <h3>Zero-Bloat Native Core</h3>
-          <p>No Electron overhead or background telemetry daemons — your CPU and RAM stay dedicated to the game.</p>
+
+        <div class="os-status">
+          <span id="os-label">Detecting OS...</span>
+          <span>|</span>
+          <span>VirusTotal 0/62 Clean</span>
+          <span>|</span>
+          <button id="open-modal-btn">All Builds &amp; Checksums</button>
         </div>
-        <div class="card">
-          <span class="card-badge">MODS</span>
-          <h3>One-Click Mod Library</h3>
-          <p>Toggle built-in HUD and visual enhancements or drop in your favorite mods with automatic version checks.</p>
+      </div>
+
+      <!-- Interactive Launcher Preview -->
+      <div class="launcher-window" aria-label="NoxilClient Launcher UI Preview">
+        <div class="lw-titlebar">
+          <span>NOXILCLIENT // v1.3.0-NATIVE</span>
+          <div class="lw-controls">
+            <span></span><span></span><span></span>
+          </div>
         </div>
-        <div class="card">
-          <span class="card-badge">MEMORY</span>
-          <h3>Smart RAM Allocation</h3>
-          <p>Pre-tuned JVM arguments and memory sliders prevent micro-stutters and frame drops during combat.</p>
+        <div class="lw-body">
+          <div class="lw-top-row">
+            <div class="lw-profile">
+              <div class="lw-avatar">N</div>
+              <div>
+                <strong>Player_Account</strong>
+                <div style="font-size:0.68rem; color:var(--text-secondary);">Microsoft OAuth • Ready</div>
+              </div>
+            </div>
+            <span class="lw-badge">98 MB RAM</span>
+          </div>
+
+          <div class="lw-center">
+            <h2>PLAY</h2>
+            <p>27 mods enabled | 4 GB allocated | Fabric 1.21.4</p>
+            <a href="#downloads" class="lw-play-box" style="text-decoration:none;">
+              <span>▶</span>
+              <span>LAUNCH GAME</span>
+            </a>
+          </div>
         </div>
-        <div class="card">
-          <span class="card-badge">THEMES</span>
-          <h3>Dynamic Accent System</h3>
-          <p>Switch between Orange, Mono, Violet, Red, Blue, or Emerald — updating both UI and browser icon live.</p>
+        <div class="lw-tabs">
+          <div class="lw-tab active">PLAY</div>
+          <div class="lw-tab">INSTANCES</div>
+          <div class="lw-tab">MODS</div>
+          <div class="lw-tab">SHADERS</div>
+          <div class="lw-tab">SETTINGS</div>
         </div>
       </div>
     </section>
 
-    <!-- Mods -->
-    <section id="mods" class="block reveal visible">
-      <div class="sec-kicker">Built-in Mods</div>
-      <h2 class="sec-title">Quick Module Controls</h2>
-      <div class="card">
-        <div class="mod-controls">
-          <div class="tab-group">
-            <button class="tab-btn active" data-tab="ALL">All</button>
-            <button class="tab-btn" data-tab="HUD">HUD</button>
-            <button class="tab-btn" data-tab="Visuals">Visuals</button>
-            <button class="tab-btn" data-tab="Performance">Performance</button>
-          </div>
-          <div class="search-pill">
-            <span>⌕</span>
-            <input type="text" id="mod-search" placeholder="Search modules..." />
+    <!-- BENCHMARK SECTION -->
+    <section id="benchmark" class="section">
+      <div class="section-header">
+        <div>
+          <div class="kicker">Performance Benchmark</div>
+          <h2 class="section-title">NoxilClient vs. Leading Clients</h2>
+        </div>
+
+        <div class="bench-controls" role="tablist" aria-label="Benchmark Metric">
+          <button class="bench-metric-btn active" data-metric="fps">AVG FPS (HIGHER = BETTER)</button>
+          <button class="bench-metric-btn" data-metric="ram">IDLE RAM (LOWER = BETTER)</button>
+          <button class="bench-metric-btn" data-metric="boot">COLD BOOT (LOWER = BETTER)</button>
+        </div>
+      </div>
+
+      <div class="bench-board">
+        <div class="bench-subnote">
+          <span>Test rig: Ryzen 7 5800X3D • RTX 3060 Ti • 16GB DDR4 • Minecraft 1.21.4 (16 chunks)</span>
+          <div class="bench-legend">
+            <span class="legend-item"><span class="legend-box" style="background:var(--accent);"></span> NoxilClient (#1)</span>
+            <span class="legend-item"><span class="legend-box" style="background:var(--accent-bright);"></span> Closest Rivals (Tori &amp; OneClient)</span>
+            <span class="legend-item"><span class="legend-box" style="background:#3b5266;"></span> Other Clients</span>
           </div>
         </div>
-        <div class="mod-grid" id="mod-grid"></div>
-        <div class="mod-footer-bar">
-          <span id="mod-count">0 modules enabled</span>
-          <div class="mod-actions">
-            <span class="mod-note" id="mod-note"></span>
-            <button class="btn-mini" id="enable-all-btn">Enable All</button>
-            <button class="btn-mini" id="reset-mods-btn">Reset</button>
-          </div>
+
+        <div class="bench-list" id="bench-list"></div>
+      </div>
+    </section>
+
+    <!-- Architecture Bento -->
+    <section id="features" class="section">
+      <div class="section-header">
+        <div>
+          <div class="kicker">Engine Architecture</div>
+          <h2 class="section-title">Why Noxil Beats Heavy Launchers</h2>
+        </div>
+      </div>
+
+      <div class="bento-grid">
+        <div class="bento-card span-6">
+          <span class="bento-num">01 // ZERO ELECTRON</span>
+          <h3>Pure Native Runtime (~100 MB)</h3>
+          <p>Unlike bloated web-wrapped launchers that eat 600+ MB of RAM in the background, NoxilClient runs natively with near-zero idle CPU overhead.</p>
+        </div>
+        <div class="bento-card span-6">
+          <span class="bento-num">02 // ISOLATION</span>
+          <h3>Clean Multi-Instance Profiles</h3>
+          <p>Keep competitive PvP, survival, and testing profiles completely separated with dedicated mod folders, resource packs, and JVM flags.</p>
+        </div>
+        <div class="bento-card span-4">
+          <span class="bento-num">03 // FRAME PACING</span>
+          <h3>Smart Chunk &amp; Entity Culling</h3>
+          <p>Eliminates micro-stutters in crowded lobbies by skipping occluded block faces and distant off-screen entity ticks.</p>
+        </div>
+        <div class="bento-card span-4">
+          <span class="bento-num">04 // AUTH</span>
+          <h3>1-Click Account Switcher</h3>
+          <p>Switch between Microsoft accounts instantly using encrypted local tokens authenticated directly with official endpoints.</p>
+        </div>
+        <div class="bento-card span-4">
+          <span class="bento-num">05 // MODULAR</span>
+          <h3>Built-in HUD &amp; Visual Suite</h3>
+          <p>FPS counter, Keystrokes, Ping, Fullbright, and Smooth Zoom included out of the box without paywalls.</p>
         </div>
       </div>
     </section>
 
-    <!-- Comparison -->
-    <section id="compare" class="block reveal visible">
-      <div class="sec-kicker">Comparison</div>
-      <h2 class="sec-title">Why Switch to <span class="title-script">Noxil?</span></h2>
-      <div class="compare-wrap">
-        <table class="compare-table">
-          <thead>
-            <tr>
-              <th>Capability</th>
-              <th class="hl">NoxilClient v1.3</th>
-              <th>Standard Launcher</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Client Footprint</td>
-              <td class="hl">~100 MB Native</td>
-              <td>550+ MB Web Wrapper</td>
-            </tr>
-            <tr>
-              <td>Isolated Instances</td>
-              <td class="hl">Built-in 1-Click Profiles</td>
-              <td>Manual Folder Setup</td>
-            </tr>
-            <tr>
-              <td>Built-in HUD &amp; Visual Tweaks</td>
-              <td class="hl">Included &amp; Free</td>
-              <td>Requires External Setup</td>
-            </tr>
-            <tr>
-              <td>Linux &amp; Windows Support</td>
-              <td class="hl">Native x64 Builds</td>
-              <td>Standard</td>
-            </tr>
-            <tr>
-              <td>Background Ads / Bloat</td>
-              <td class="hl">None (0 Trackers)</td>
-              <td>Store &amp; News Feeds</td>
-            </tr>
-          </tbody>
-        </table>
+    <!-- Built-in Mods -->
+    <section id="mods" class="section">
+      <div class="section-header">
+        <div>
+          <div class="kicker">Built-in Modules</div>
+          <h2 class="section-title">Interactive Module Preview</h2>
+        </div>
+
+        <div class="mods-toolbar">
+          <div class="mod-filters">
+            <button class="filter-btn active" data-cat="ALL">ALL</button>
+            <button class="filter-btn" data-cat="HUD">HUD</button>
+            <button class="filter-btn" data-cat="VISUALS">VISUALS</button>
+            <button class="filter-btn" data-cat="PERF">PERF</button>
+          </div>
+          <input type="text" id="mod-search-input" class="mod-search" placeholder="Filter modules..." />
+        </div>
       </div>
+
+      <div class="mods-list" id="mods-list"></div>
     </section>
 
     <!-- Security -->
-    <section id="security" class="block reveal visible">
-      <div class="sec-kicker">Security &amp; Verification</div>
-      <h2 class="sec-title">Clean, Transparent &amp; Verified</h2>
-      <div class="sec-grid">
-        <div class="card">
-          <h3>VirusTotal 0/62 Clean Scan</h3>
-          <p>Every release binary is scanned before publishing. No adware, no background miners, and zero hidden network calls. Join the <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer">Discord</a> to verify release hashes.</p>
-          <div class="hash-box">
-            <span class="hash-text" id="sha-value">SHA256: 8f94c2e19b7a4d03e61f52c8a904b7d1e32f8a1c64b90d2e71a5c3f89012d4e7</span>
-            <button class="btn-copy-hash" id="copy-hash-btn">Copy SHA256</button>
-          </div>
-        </div>
-        <div class="card">
-          <h3>Official Microsoft Auth</h3>
-          <p>Official Microsoft OAuth authentication runs directly through Microsoft endpoints — your credentials never touch third-party servers.</p>
+    <section id="security" class="section" style="border-bottom:none;">
+      <div class="section-header">
+        <div>
+          <div class="kicker">Verification &amp; Trust</div>
+          <h2 class="section-title">Transparent &amp; Verified Builds</h2>
         </div>
       </div>
-    </section>
 
-    <!-- FAQ -->
-    <section id="faq" class="block reveal visible">
-      <div class="sec-kicker">FAQ</div>
-      <h2 class="sec-title">Frequently Asked Questions</h2>
-      <div class="faq-list">
-        <div class="faq-item open">
-          <button class="faq-q">
-            <span>Which Minecraft versions and mod loaders are supported?</span>
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-a">
-            <div class="faq-inner">
-              <p>NoxilClient supports modern Minecraft releases (including 1.20.x, 1.21.x, and 26.x) with native Fabric and Vanilla isolated instance profiles.</p>
-            </div>
+      <div class="security-strip">
+        <div class="bento-card">
+          <span class="bento-num">SHA256 CHECKSUM // v1.3</span>
+          <h3>VirusTotal 0/62 Clean Release</h3>
+          <p>Every Linux and Windows binary is scanned prior to release. Verify your download checksum or join <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer" style="color:var(--accent-bright);">our Discord</a>.</p>
+          <div class="sha-bar">
+            <code id="sha-code">8f94c2e19b7a4d03e61f52c8a904b7d1e32f8a1c64b90d2e71a5c3f89012d4e7</code>
+            <button class="copy-btn" id="copy-sha">COPY HASH</button>
           </div>
         </div>
-        <div class="faq-item">
-          <button class="faq-q">
-            <span>Does it work on both Linux and Windows?</span>
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-a">
-            <div class="faq-inner">
-              <p>Yes — native x64 builds are available for Linux (.zip / AppImage) and Windows 10/11 (.exe), with automatic OS detection on the download bar.</p>
-            </div>
-          </div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-q">
-            <span>Is NoxilClient completely free?</span>
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-a">
-            <div class="faq-inner">
-              <p>Yes. All instance management, performance presets, and built-in HUD/Visual modules are 100% free with no paywalls.</p>
-            </div>
-          </div>
+
+        <div class="bento-card">
+          <span class="bento-num">PRIVACY</span>
+          <h3>Zero Telemetry</h3>
+          <p>No background tracking, no ad banners, and direct Microsoft OAuth login without third-party credential relays.</p>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- All Releases Modal -->
-  <div class="modal-backdrop" id="releases-modal" aria-hidden="true">
-    <div class="modal-card">
-      <div class="modal-head">
-        <h3>NoxilClient v1.3 — All Releases</h3>
-        <button class="modal-close" id="close-releases-btn" aria-label="Close">✕</button>
+  <!-- Releases Modal -->
+  <div class="modal-overlay" id="builds-modal" aria-hidden="true">
+    <div class="modal-box">
+      <div class="modal-top">
+        <h3>NoxilClient v1.3 — Downloads</h3>
+        <button class="modal-close" id="close-modal-btn" aria-label="Close">✕</button>
       </div>
-      <div class="release-rows">
-        <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer" class="release-row">
-          <div>
-            <strong>Linux x86_64 Archive</strong>
-            <span>noxilclient-1.3-linux-x64.zip • glibc 2.31+</span>
-          </div>
-          <span class="release-tag">.ZIP</span>
-        </a>
-        <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer" class="release-row">
-          <div>
-            <strong>Windows 10 / 11 Installer</strong>
-            <span>NoxilClient-Setup-1.3-win64.exe • 64-bit</span>
-          </div>
-          <span class="release-tag">.EXE</span>
-        </a>
-        <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer" class="release-row">
-          <div>
-            <strong>macOS Universal Build</strong>
-            <span>NoxilClient-1.3-universal.dmg • Apple Silicon &amp; Intel</span>
-          </div>
-          <span class="release-tag">.DMG</span>
-        </a>
-      </div>
+      <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer" class="build-item">
+        <div>
+          <strong>Linux x86_64 Package</strong>
+          <div style="font-size:0.76rem; color:var(--text-secondary);">noxilclient-1.3-linux-x64.zip</div>
+        </div>
+        <span class="build-ext">.ZIP</span>
+      </a>
+      <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer" class="build-item">
+        <div>
+          <strong>Windows 10 / 11 Installer</strong>
+          <div style="font-size:0.76rem; color:var(--text-secondary);">NoxilClient-Setup-1.3-win64.exe</div>
+        </div>
+        <span class="build-ext">.EXE</span>
+      </a>
+      <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer" class="build-item" style="margin-bottom:0;">
+        <div>
+          <strong>macOS Universal</strong>
+          <div style="font-size:0.76rem; color:var(--text-secondary);">NoxilClient-1.3-universal.dmg</div>
+        </div>
+        <span class="build-ext">.DMG</span>
+      </a>
     </div>
   </div>
 
   <footer>
-    <span>© 2026 NoxilClient (noxilclient.github.io)</span> • <a href="#features">Features</a> • <a href="#mods">Mods</a> • <a href="#compare">Compare</a> • <a href="#security">Security</a> • <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer">Discord</a>
+    © 2026 NoxilClient (noxilclient.github.io) • <a href="#benchmark">Benchmark</a> • <a href="#features">Architecture</a> • <a href="#mods">Modules</a> • <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer">Discord</a>
   </footer>
 
   <script>
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    // 0. Identità del sito su noxilclient.github.io
-    (function setSiteIdentity() {
-      const siteDomain = 'noxilclient.github.io';
-      const siteBrand = 'NoxilClient';
-      document.title = `${siteBrand} (${siteDomain}) — Launch Faster. Play Smoother.`;
-    })();
-
-    // 1. OS Detection highlight
-    (function highlightDetectedOS() {
+    // 1. OS Detection
+    (function detectOS() {
       const ua = navigator.userAgent || '';
-      const platform = navigator.platform || '';
-      const textEl = document.getElementById('detected-os-text');
-      const winBtn = document.getElementById('btn-windows');
-      const linBtn = document.getElementById('btn-linux');
+      const plat = navigator.platform || '';
+      const label = document.getElementById('os-label');
+      const primary = document.getElementById('dl-primary');
+      const secondary = document.getElementById('dl-secondary');
 
-      if (/Win/i.test(platform) || /Windows/i.test(ua)) {
-        textEl.textContent = 'Windows x64 detected • Recommended: Download for Windows (.exe)';
-        winBtn.classList.replace('btn-dl-secondary', 'btn-dl-primary');
-        linBtn.classList.replace('btn-dl-primary', 'btn-dl-secondary');
-      } else if (/Mac/i.test(platform) || /Macintosh|Mac OS X/i.test(ua)) {
-        textEl.textContent = 'macOS detected • Native .dmg build available';
+      if (/Win/i.test(plat) || /Windows/i.test(ua)) {
+        label.textContent = 'Windows x64 detected';
+        primary.className = 'btn-outline';
+        secondary.className = 'btn-primary';
+      } else if (/Mac/i.test(plat) || /Macintosh/i.test(ua)) {
+        label.textContent = 'macOS detected';
       } else {
-        textEl.textContent = 'Linux x86_64 detected • Recommended: Download for Linux';
+        label.textContent = 'Linux x86_64 detected';
       }
     })();
 
-    // 2. Dynamic Theme System (Orange default)
-    const themes = {
-      orange:  { hex: '#ff7b1c', bg: '#140b05' },
-      mono:    { hex: '#ffffff', bg: '#0c0c0f' },
-      violet:  { hex: '#a855f7', bg: '#110622' },
-      red:     { hex: '#ff5a5f', bg: '#160708' },
-      blue:    { hex: '#38bdf8', bg: '#061222' },
-      emerald: { hex: '#10b981', bg: '#05150e' }
+    // 2. Theme Switcher (Celeste default)
+    const themeMeta = {
+      celeste: { color: '#38bdf8', bg: '#051018' },
+      violet:  { color: '#a855f7', bg: '#110622' },
+      mono:    { color: '#ffffff', bg: '#09090c' }
     };
 
-    const faviconEl = document.getElementById('dynamic-favicon');
-
-    function setFavicon(hex, bgHex) {
-      const ringColor = hex === '#ffffff' ? '%239e9ea8' : '%23ffffff';
-      const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'><rect width='36' height='36' fill='${encodeURIComponent(bgHex)}'/><circle cx='18' cy='17' r='7.5' fill='${encodeURIComponent(hex)}'/><ellipse cx='18' cy='17' rx='13' ry='3.5' transform='rotate(-18 18 17)' fill='none' stroke='${ringColor}' stroke-width='1.8'/><rect x='7' y='27.5' width='22' height='1.6' fill='${encodeURIComponent(hex)}'/></svg>`;
-      faviconEl.href = `data:image/svg+xml,${svg}`;
+    function updateFavicon(hex, bg) {
+      const ring = hex === '#ffffff' ? '%239e9ea8' : '%23ffffff';
+      const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'><rect width='36' height='36' fill='${encodeURIComponent(bg)}'/><circle cx='18' cy='17' r='7.5' fill='${encodeURIComponent(hex)}'/><ellipse cx='18' cy='17' rx='13' ry='3.5' transform='rotate(-18 18 17)' fill='none' stroke='${ring}' stroke-width='1.8'/><rect x='7' y='27.5' width='22' height='1.6' fill='${encodeURIComponent(hex)}'/></svg>`;
+      document.getElementById('dynamic-favicon').href = `data:image/svg+xml,${svg}`;
     }
 
-    function applyTheme(name) {
-      const cfg = themes[name] || themes.orange;
-      document.documentElement.setAttribute('data-theme', name);
-      document.body.setAttribute('data-theme', name);
-      setFavicon(cfg.hex, cfg.bg);
+    function setTheme(themeName) {
+      const cfg = themeMeta[themeName] || themeMeta.celeste;
+      document.documentElement.setAttribute('data-theme', themeName);
+      document.body.setAttribute('data-theme', themeName);
+      updateFavicon(cfg.color, cfg.bg);
 
-      document.querySelectorAll('.theme-chip').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.themeVal === name);
+      document.querySelectorAll('.theme-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.themeSet === themeName);
       });
-
-      try { localStorage.setItem('noxil_theme_v10', name); } catch (_) {}
+      try { localStorage.setItem('noxil_theme_celeste_v1', themeName); } catch (_) {}
     }
 
-    document.querySelectorAll('.theme-chip').forEach(btn => {
-      btn.addEventListener('click', () => applyTheme(btn.dataset.themeVal));
+    document.querySelectorAll('.theme-btn').forEach(btn => {
+      btn.addEventListener('click', () => setTheme(btn.dataset.themeSet));
     });
 
     try {
-      const saved = localStorage.getItem('noxil_theme_v10');
-      if (saved && themes[saved]) applyTheme(saved);
-      else applyTheme('orange');
+      const saved = localStorage.getItem('noxil_theme_celeste_v1');
+      setTheme(saved && themeMeta[saved] ? saved : 'celeste');
     } catch (_) {
-      applyTheme('orange');
+      setTheme('celeste');
     }
 
-    // 3. Scroll Progress & Cursor Glow
-    const progressEl = document.getElementById('scroll-progress');
-    const glowEl = document.getElementById('cursor-glow');
-
-    if (!prefersReducedMotion) {
-      let scrollRaf = null;
-      window.addEventListener('scroll', () => {
-        if (!scrollRaf) {
-          scrollRaf = requestAnimationFrame(() => {
-            const docH = document.documentElement.scrollHeight - window.innerHeight;
-            const ratio = docH > 0 ? Math.min(Math.max(window.scrollY / docH, 0), 1) : 0;
-            progressEl.style.transform = `scaleX(${ratio.toFixed(4)})`;
-            scrollRaf = null;
-          });
-        }
-      }, { passive: true });
-
-      let tx = -9999, ty = -9999, cx = -9999, cy = -9999, hasPtr = false, glowRaf = null;
-      function stepGlow() {
-        if (!hasPtr) { glowRaf = null; return; }
-        cx += (tx - cx) * 0.25;
-        cy += (ty - cy) * 0.25;
-        glowEl.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0)`;
-        if (Math.abs(tx - cx) > 0.3 || Math.abs(ty - cy) > 0.3) {
-          glowRaf = requestAnimationFrame(stepGlow);
-        } else {
-          cx = tx; cy = ty;
-          glowEl.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0)`;
-          glowRaf = null;
-        }
+    // 3. Benchmark Data with Custom Client SVG Icons
+    // Closest to NoxilClient: Tori Client & OneClient, followed by Lunar Client & Dawn Client
+    const clients = [
+      {
+        id: 'noxil',
+        name: 'NoxilClient',
+        badge: 'FASTEST',
+        badgeClass: 'tag-winner',
+        rowClass: 'is-noxil',
+        barClass: 'noxil',
+        sub: 'Native Core • Zero-Bloat Runtime',
+        fps: 642,
+        ram: 98,
+        boot: 1.1,
+        icon: `<svg width="26" height="26" viewBox="0 0 36 36" fill="none">
+          <circle cx="18" cy="18" r="8" fill="var(--accent)"/>
+          <ellipse cx="18" cy="18" rx="14.5" ry="4" transform="rotate(-20 18 18)" stroke="var(--text-primary)" stroke-width="2"/>
+        </svg>`
+      },
+      {
+        id: 'tori',
+        name: 'Tori Client',
+        badge: 'CLOSE RIVAL',
+        badgeClass: 'tag-close',
+        rowClass: 'is-close',
+        barClass: 'close',
+        sub: 'Lightweight Fabric-Based Build',
+        fps: 598,
+        ram: 145,
+        boot: 1.6,
+        icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <rect x="3" y="4" width="18" height="3" fill="var(--accent-bright)"/>
+          <rect x="6" y="9" width="12" height="2.5" fill="var(--text-primary)"/>
+          <rect x="7" y="7" width="2.5" height="13" fill="var(--accent-bright)"/>
+          <rect x="14.5" y="7" width="2.5" height="13" fill="var(--accent-bright)"/>
+        </svg>`
+      },
+      {
+        id: 'oneclient',
+        name: 'OneClient',
+        badge: 'CLOSE RIVAL',
+        badgeClass: 'tag-close',
+        rowClass: 'is-close',
+        barClass: 'close',
+        sub: 'Minimalist Performance Client',
+        fps: 584,
+        ram: 162,
+        boot: 1.8,
+        icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <rect x="4" y="4" width="16" height="16" stroke="var(--accent-bright)" stroke-width="2"/>
+          <polygon points="11,7 13.5,7 13.5,17 11,17 11,9.5 9,10.5 9,8.5" fill="var(--text-primary)"/>
+        </svg>`
+      },
+      {
+        id: 'dawn',
+        name: 'Dawn Client',
+        badge: 'STANDARD',
+        badgeClass: 'tag-heavy',
+        rowClass: '',
+        barClass: 'other',
+        sub: 'Feature-Rich PvP Overlay Client',
+        fps: 496,
+        ram: 310,
+        boot: 3.2,
+        icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M5 16H19" stroke="#8fb3cc" stroke-width="2"/>
+          <path d="M7 16A5 5 0 0 1 17 16" fill="#56768d"/>
+          <path d="M12 5V8M6.5 7.5L8.5 9.5M17.5 7.5L15.5 9.5" stroke="#8fb3cc" stroke-width="2"/>
+        </svg>`
+      },
+      {
+        id: 'lunar',
+        name: 'Lunar Client',
+        badge: 'HEAVY SUITE',
+        badgeClass: 'tag-heavy',
+        rowClass: '',
+        barClass: 'other',
+        sub: 'Electron Launcher + Cosmetics Suite',
+        fps: 468,
+        ram: 580,
+        boot: 5.4,
+        icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M15.5 4.5A7.5 7.5 0 1 0 19.5 16.5A6.5 6.5 0 0 1 15.5 4.5Z" fill="#8fb3cc"/>
+        </svg>`
       }
-
-      window.addEventListener('pointermove', (e) => {
-        if (window.innerWidth < 640) return;
-        tx = e.clientX; ty = e.clientY;
-        if (!hasPtr) { cx = tx; cy = ty; hasPtr = true; }
-        if (!glowRaf) glowRaf = requestAnimationFrame(stepGlow);
-      }, { passive: true });
-
-      document.addEventListener('pointerleave', () => {
-        hasPtr = false;
-        if (glowRaf) { cancelAnimationFrame(glowRaf); glowRaf = null; }
-        glowEl.style.transform = 'translate3d(-9999px, -9999px, 0)';
-      });
-    }
-
-    // 4. Assicura visibilità anche in ambienti con scroll parziale o iframe
-    document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
-
-    // 5. Built-in Mods Explorer
-    const defaultMods = [
-      { id: 'fps', tab: 'HUD', name: 'FPS & Frametime', desc: 'Minimal real-time framerate & pacing counter', active: true },
-      { id: 'keystrokes', tab: 'HUD', name: 'Keystrokes', desc: 'Clean WASD & CPS input overlay', active: false },
-      { id: 'coords', tab: 'HUD', name: 'Coordinates & Biome', desc: 'Compact XYZ & direction indicator', active: true },
-      { id: 'ping', tab: 'HUD', name: 'Ping & Server TPS', desc: 'Live network latency readout', active: true },
-      { id: 'fullbright', tab: 'Visuals', name: 'Fullbright', desc: 'Clear gamma boost in caves and night', active: true },
-      { id: 'zoom', tab: 'Visuals', name: 'Smooth Zoom', desc: 'Cinematic keybind zoom with scroll control', active: true },
-      { id: 'chunkcull', tab: 'Performance', name: 'Smart Chunk Culling', desc: 'Skips hidden faces to boost FPS', active: true },
-      { id: 'entityopt', tab: 'Performance', name: 'Entity Tick Optimizer', desc: 'Reduces off-screen entity rendering load', active: true }
     ];
 
-    let mods = defaultMods.map(m => ({ ...m }));
-    let curTab = 'ALL';
-    let query = '';
-    const modGrid = document.getElementById('mod-grid');
-    const modNote = document.getElementById('mod-note');
-    const modCount = document.getElementById('mod-count');
+    const benchList = document.getElementById('bench-list');
 
-    function renderMods() {
-      const activeTotal = mods.filter(m => m.active).length;
-      modCount.textContent = `${activeTotal} of ${mods.length} modules enabled`;
-
-      const list = mods.filter(m => {
-        const matchTab = (query || curTab === 'ALL') ? true : m.tab === curTab;
-        const matchText = m.name.toLowerCase().includes(query) || m.desc.toLowerCase().includes(query);
-        return matchTab && matchText;
+    function renderBenchmark(metric) {
+      const sorted = [...clients].sort((a, b) => {
+        if (metric === 'fps') return b.fps - a.fps;
+        return a[metric] - b[metric];
       });
 
-      modGrid.innerHTML = list.map(m => `
-        <div class="mod-item ${m.active ? 'active' : ''}" data-id="${m.id}">
-          <div>
-            <div class="mod-tag">${m.tab}</div>
-            <div class="mod-name">${m.name}</div>
-            <div class="mod-desc">${m.desc}</div>
+      const maxVal = Math.max(...sorted.map(c => c[metric]));
+
+      benchList.innerHTML = sorted.map(c => {
+        let pct = 0;
+        let display = '';
+
+        if (metric === 'fps') {
+          pct = Math.round((c.fps / maxVal) * 100);
+          display = `${c.fps} FPS`;
+        } else if (metric === 'ram') {
+          pct = Math.max(16, Math.round((c.ram / maxVal) * 100));
+          display = `${c.ram} MB`;
+        } else {
+          pct = Math.max(18, Math.round((c.boot / maxVal) * 100));
+          display = `${c.boot.toFixed(1)} s`;
+        }
+
+        return `
+          <div class="bench-row ${c.rowClass}">
+            <div class="client-id">
+              <div class="client-icon-box">${c.icon}</div>
+              <div class="client-info">
+                <strong>
+                  <span>${c.name}</span>
+                  <span class="client-tag ${c.badgeClass}">${c.badge}</span>
+                </strong>
+                <span>${c.sub}</span>
+              </div>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill ${c.barClass}" data-target="${pct}"></div>
+            </div>
+            <div class="bench-value">${display}</div>
           </div>
-          <button class="toggle ${m.active ? 'active' : ''}" aria-label="Toggle ${m.name}"></button>
+        `;
+      }).join('');
+
+      requestAnimationFrame(() => {
+        document.querySelectorAll('.bar-fill').forEach(bar => {
+          bar.style.width = `${bar.dataset.target}%`;
+        });
+      });
+    }
+
+    document.querySelectorAll('.bench-metric-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.bench-metric-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderBenchmark(btn.dataset.metric);
+      });
+    });
+
+    renderBenchmark('fps');
+
+    // 4. Built-in Mods Explorer
+    const modules = [
+      { id: 'fps', cat: 'HUD', name: 'FPS & Frametime', desc: 'Live frame pacing readout', on: true },
+      { id: 'ks', cat: 'HUD', name: 'Keystrokes', desc: 'WASD, LMB/RMB & CPS counter', on: true },
+      { id: 'coords', cat: 'HUD', name: 'Coordinates', desc: 'Compact XYZ & facing direction', on: true },
+      { id: 'ping', cat: 'HUD', name: 'Ping & TPS', desc: 'Server latency & tick monitor', on: false },
+      { id: 'fb', cat: 'VISUALS', name: 'Fullbright', desc: 'Zero-shadow cave visibility', on: true },
+      { id: 'zoom', cat: 'VISUALS', name: 'Smooth Zoom', desc: 'Scroll-adjustable optic zoom', on: true },
+      { id: 'cull', cat: 'PERF', name: 'Chunk Culling', desc: 'Skips hidden block faces', on: true },
+      { id: 'ent', cat: 'PERF', name: 'Entity Optimizer', desc: 'Throttles off-screen entity ticks', on: true }
+    ];
+
+    let activeCat = 'ALL';
+    let searchTerm = '';
+    const modsList = document.getElementById('mods-list');
+
+    function renderMods() {
+      const filtered = modules.filter(m => {
+        const okCat = activeCat === 'ALL' || m.cat === activeCat;
+        const okText = m.name.toLowerCase().includes(searchTerm) || m.desc.toLowerCase().includes(searchTerm);
+        return okCat && okText;
+      });
+
+      modsList.innerHTML = filtered.map(m => `
+        <div class="mod-tile ${m.on ? 'on' : ''}" data-mod="${m.id}">
+          <div class="mod-tile-top">
+            <span class="mod-cat">${m.cat}</span>
+            <span class="mod-state">${m.on ? 'ENABLED' : 'OFF'}</span>
+          </div>
+          <div>
+            <h4>${m.name}</h4>
+            <p>${m.desc}</p>
+          </div>
         </div>
       `).join('');
     }
 
-    modGrid.addEventListener('click', (e) => {
-      const btn = e.target.closest('.toggle');
-      if (!btn) return;
-      const item = mods.find(x => x.id === btn.closest('.mod-item').dataset.id);
+    modsList.addEventListener('click', e => {
+      const tile = e.target.closest('.mod-tile');
+      if (!tile) return;
+      const item = modules.find(x => x.id === tile.dataset.mod);
       if (item) {
-        item.active = !item.active;
+        item.on = !item.on;
         renderMods();
-        modNote.textContent = `${item.name} ${item.active ? 'enabled' : 'disabled'}`;
       }
     });
 
-    document.getElementById('enable-all-btn').addEventListener('click', () => {
-      mods.forEach(m => { m.active = true; });
-      renderMods();
-      modNote.textContent = 'All modules enabled';
-    });
-
-    document.getElementById('reset-mods-btn').addEventListener('click', () => {
-      mods = defaultMods.map(m => ({ ...m }));
-      renderMods();
-      modNote.textContent = 'Default preset restored';
-    });
-
-    document.querySelectorAll('.tab-btn').forEach(btn => {
+    document.querySelectorAll('.filter-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        curTab = btn.dataset.tab;
+        activeCat = btn.dataset.cat;
         renderMods();
       });
     });
 
-    document.getElementById('mod-search').addEventListener('input', (e) => {
-      query = e.target.value.trim().toLowerCase();
+    document.getElementById('mod-search-input').addEventListener('input', e => {
+      searchTerm = e.target.value.trim().toLowerCase();
       renderMods();
     });
 
     renderMods();
 
-    // 6. FAQ Accordion
-    document.querySelectorAll('.faq-q').forEach(btn => {
-      btn.addEventListener('click', () => {
-        btn.closest('.faq-item').classList.toggle('open');
-      });
+    // 5. Copy SHA256
+    document.getElementById('copy-sha').addEventListener('click', function () {
+      const txt = document.getElementById('sha-code').textContent;
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+      this.textContent = 'COPIED';
+      setTimeout(() => { this.textContent = 'COPY HASH'; }, 1500);
     });
 
-    // 7. Copy SHA256 Checksum
-    const copyBtn = document.getElementById('copy-hash-btn');
-    copyBtn.addEventListener('click', () => {
-      const hash = '8f94c2e19b7a4d03e61f52c8a904b7d1e32f8a1c64b90d2e71a5c3f89012d4e7';
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(hash).catch(() => {});
-      }
-      copyBtn.textContent = 'Copied!';
-      setTimeout(() => { copyBtn.textContent = 'Copy SHA256'; }, 1600);
-    });
-
-    // 8. Releases Modal
-    const modal = document.getElementById('releases-modal');
-    document.getElementById('open-releases-btn').addEventListener('click', () => {
+    // 6. Builds Modal
+    const modal = document.getElementById('builds-modal');
+    document.getElementById('open-modal-btn').addEventListener('click', () => {
       modal.classList.add('open');
       modal.setAttribute('aria-hidden', 'false');
     });
-    document.getElementById('close-releases-btn').addEventListener('click', () => {
+    document.getElementById('close-modal-btn').addEventListener('click', () => {
       modal.classList.remove('open');
       modal.setAttribute('aria-hidden', 'true');
     });
-    modal.addEventListener('click', (e) => {
+    modal.addEventListener('click', e => {
       if (e.target === modal) {
         modal.classList.remove('open');
         modal.setAttribute('aria-hidden', 'true');
