@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Noxil Client — A Fast, Clean Launcher and Client for Minecraft</title>
   <meta name="google-site-verification" content="C-coubP0ezr3zNbqv3HsPuMl9eZCJyWSmEqAWcMN_xg" />
-  <meta name="description" content="Noxil Client — A fast, clean launcher and client for Minecraft rewritten in Rust for smooth FPS, clean HUD, and zero clutter." />
+  <meta name="description" content="Noxil Client — A fast, clean launcher and client for Minecraft built for smooth FPS, clean HUD, and zero clutter." />
   <meta property="og:site_name" content="noxilclient.github.io" />
   <link rel="canonical" href="https://noxilclient.github.io/" />
 
@@ -50,7 +50,6 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Falling Starfield Canvas */
     #starfield {
       position: fixed;
       inset: 0;
@@ -60,7 +59,6 @@
       pointer-events: none;
     }
 
-    /* Subtle top radial light */
     .ambient-glow {
       position: fixed;
       inset: 0;
@@ -69,7 +67,6 @@
       background: radial-gradient(ellipse 70% 42% at 50% 0%, rgba(255, 255, 255, 0.045), transparent 72%);
     }
 
-    /* Header */
     header {
       position: sticky;
       top: 0;
@@ -137,7 +134,6 @@
       border: 1px solid var(--border);
     }
 
-    /* Center Pill Navbar */
     .nav-pill-bar {
       display: flex;
       align-items: center;
@@ -173,7 +169,6 @@
       border-color: rgba(255, 255, 255, 0.22);
     }
 
-    /* Header Right Buttons */
     .header-actions {
       display: flex;
       align-items: center;
@@ -221,7 +216,6 @@
       opacity: 0.94;
     }
 
-    /* Main Container */
     .container {
       position: relative;
       z-index: 2;
@@ -230,7 +224,6 @@
       padding: 0 24px;
     }
 
-    /* Hero Two-Column Layout (matching reference) */
     .hero {
       padding: 72px 0 88px;
       display: grid;
@@ -382,7 +375,6 @@
       color: var(--text-dim);
     }
 
-    /* Right Card: WHAT'S INCLUDED — Noxil Client v1.3 */
     .included-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -475,7 +467,6 @@
       color: var(--text-mute);
     }
 
-    /* Sections Below */
     .section {
       padding: 80px 0;
       border-top: 1px solid rgba(255, 255, 255, 0.06);
@@ -539,39 +530,6 @@
       color: var(--text-dim);
     }
 
-    /* Changelog & Reviews */
-    .two-col {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
-    }
-
-    .log-item {
-      padding: 16px 18px;
-      border-radius: 14px;
-      background: var(--surface-2);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      margin-bottom: 10px;
-    }
-
-    .log-item:last-child { margin-bottom: 0; }
-
-    .log-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.74rem;
-      color: #ffffff;
-      margin-bottom: 6px;
-    }
-
-    .log-item p {
-      font-size: 0.84rem;
-      color: var(--text-dim);
-    }
-
-    /* Download Section */
     .dl-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -643,7 +601,7 @@
     }
 
     @media (max-width: 760px) {
-      .features-grid, .two-col, .dl-grid { grid-template-columns: 1fr; }
+      .features-grid, .dl-grid { grid-template-columns: 1fr; }
       .btn-discord-sm { display: none; }
     }
   </style>
@@ -657,7 +615,6 @@
       <div class="brand-group">
         <a href="#overview" class="brand-link" aria-label="Noxil Client Home">
           <span class="brand-badge-icon">
-            <!-- Noxil Saturn Logo -->
             <svg width="22" height="22" viewBox="0 0 36 36" fill="none" aria-hidden="true">
               <path d="M5.5 21.5C3.5 19.5 6.5 14.5 15 11.5" stroke="#a1a1aa" stroke-width="2" stroke-linecap="round"/>
               <circle cx="18" cy="18" r="7.2" fill="#ffffff"/>
@@ -672,8 +629,6 @@
       <nav class="nav-pill-bar" aria-label="Primary Navigation">
         <a href="#overview" class="active">OVERVIEW</a>
         <a href="#features">FEATURES</a>
-        <a href="#changelog">CHANGELOG</a>
-        <a href="#reviews">REVIEWS</a>
         <a href="#download">DOWNLOAD</a>
         <a href="#tos">TOS &amp; PRIVACY</a>
       </nav>
@@ -698,7 +653,6 @@
   </header>
 
   <main class="container">
-    <!-- Hero Section -->
     <section id="overview" class="hero">
       <div>
         <div class="hero-pills">
@@ -723,7 +677,7 @@
         <h1>A fast, clean launcher and client for Minecraft.</h1>
 
         <p class="hero-desc">
-          Rewritten in Rust and easy to install on Windows, Linux &amp; macOS. Built for smooth FPS, a clean on-screen HUD, custom capes, and a built-in music player without any clutter.
+          Easy to install on Windows, Linux &amp; macOS. Built for smooth FPS, a clean on-screen HUD, custom capes, and a built-in music player without any clutter.
         </p>
 
         <div class="hero-cta-row">
@@ -736,11 +690,8 @@
             <span id="hero-dl-label">Download for Windows</span>
           </a>
 
-          <a href="#reviews" class="btn-hero-dark">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
-            </svg>
-            <span>Player Reviews</span>
+          <a href="#features" class="btn-hero-dark">
+            <span>Explore Features</span>
           </a>
 
           <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer" class="btn-hero-discord">
@@ -773,7 +724,6 @@
         </div>
       </div>
 
-      <!-- Right Card: Noxil Client v1.3 -->
       <aside class="included-card">
         <div class="inc-head">
           <div>
@@ -792,7 +742,7 @@
             </div>
             <div>
               <h3>Higher, Smoother FPS</h3>
-              <p>Rust core engine with faster loading and fewer frame drops</p>
+              <p>Faster loading and fewer frame drops</p>
             </div>
           </div>
 
@@ -840,7 +790,6 @@
       </aside>
     </section>
 
-    <!-- Features Section -->
     <section id="features" class="section">
       <div class="section-center-head">
         <span class="section-pill">FEATURES</span>
@@ -849,8 +798,8 @@
 
       <div class="features-grid">
         <div class="feat-card">
-          <h3>Rust Native Performance</h3>
-          <p>Rewritten in Rust for ultra-low memory overhead, parallel chunk meshing, and steady frame pacing.</p>
+          <h3>Optimized Frame Pacing</h3>
+          <p>Lightweight client pipeline built for consistent FPS, fast startup, and smooth PvP gameplay.</p>
         </div>
         <div class="feat-card">
           <h3>Clean PvP HUD</h3>
@@ -863,54 +812,6 @@
       </div>
     </section>
 
-    <!-- Changelog & Reviews -->
-    <section id="changelog" class="section">
-      <div class="two-col">
-        <div>
-          <span class="section-pill">CHANGELOG</span>
-          <h2 class="section-title" style="font-size:1.8rem; margin-bottom:20px;">Latest Updates</h2>
-
-          <div class="log-item">
-            <div class="log-top">
-              <span>Noxil Client v1.3</span>
-              <span>LATEST</span>
-            </div>
-            <p>Added Minecraft 1.21.11 &amp; 1.16.5 support, faster Rust chunk culler, and updated HUD editor.</p>
-          </div>
-
-          <div class="log-item">
-            <div class="log-top">
-              <span>Noxil Client v1.2</span>
-              <span>RELEASE</span>
-            </div>
-            <p>Added official Microsoft OAuth profile switcher, animated capes, and auto-updater.</p>
-          </div>
-        </div>
-
-        <div id="reviews">
-          <span class="section-pill">REVIEWS</span>
-          <h2 class="section-title" style="font-size:1.8rem; margin-bottom:20px;">Player Feedback</h2>
-
-          <div class="log-item">
-            <div class="log-top">
-              <span>@kairo_pvp</span>
-              <span>★★★★★</span>
-            </div>
-            <p>"Launches in seconds and keeps my frames locked during fights without heavy launcher bloat."</p>
-          </div>
-
-          <div class="log-item">
-            <div class="log-top">
-              <span>@vortexMC</span>
-              <span>★★★★★</span>
-            </div>
-            <p>"Super clean Right-Shift menu, smooth zoom, and works seamlessly on both Windows and Linux."</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Download Section -->
     <section id="download" class="section">
       <div class="section-center-head">
         <span class="section-pill">DOWNLOAD</span>
@@ -944,7 +845,6 @@
       </div>
     </section>
 
-    <!-- TOS & Privacy -->
     <section id="tos" class="section" style="padding-bottom:64px;">
       <div class="feat-card" style="max-width:820px; margin:0 auto; text-align:center;">
         <span class="section-pill">TOS &amp; PRIVACY</span>
@@ -961,7 +861,7 @@
   </footer>
 
   <script>
-    // Falling Starfield Animation (stars gently descending with depth & twinkle)
+    // Falling Starfield Animation
     (function () {
       const canvas = document.getElementById('starfield');
       const ctx = canvas.getContext('2d');
@@ -982,7 +882,7 @@
         const count = Math.min(220, Math.max(110, Math.floor((width * height) / 8500)));
         stars = [];
         for (let i = 0; i < count; i++) {
-          const depth = Math.random(); // 0 = far/small/slow, 1 = close/bright/faster
+          const depth = Math.random();
           stars.push({
             x: Math.random() * width,
             y: Math.random() * height,
@@ -1058,7 +958,7 @@
 
     // Active nav highlight on scroll
     const navLinks = document.querySelectorAll('.nav-pill-bar a');
-    const sections = ['overview', 'features', 'changelog', 'reviews', 'download', 'tos']
+    const sections = ['overview', 'features', 'download', 'tos']
       .map(id => document.getElementById(id))
       .filter(Boolean);
 
