@@ -9,56 +9,23 @@
   <meta property="og:site_name" content="noxilclient.github.io" />
   <link rel="canonical" href="https://noxilclient.github.io/" />
 
-  <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%230b0b0e'/%3E%3Ccircle cx='18' cy='17' r='7.2' fill='%2338bdf8'/%3E%3Cellipse cx='18' cy='17' rx='13.5' ry='3.5' transform='rotate(-18 18 17)' fill='none' stroke='%23ffffff' stroke-width='1.8'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%230b0b0e'/%3E%3Ccircle cx='18' cy='17' r='7.2' fill='%23ffffff'/%3E%3Cellipse cx='18' cy='17' rx='13.8' ry='3.4' transform='rotate(-22 18 17)' fill='none' stroke='%23a1a1aa' stroke-width='1.8'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
 
   <style>
-    :root,
-    [data-theme="celeste"] {
+    :root {
       --bg: #08080a;
-      --bg-elevated: #111216;
-      --surface: #14161b;
-      --surface-2: #1b1e25;
+      --bg-elevated: #111114;
+      --surface: #141418;
+      --surface-2: #1c1c22;
       --border: rgba(255, 255, 255, 0.1);
-      --border-strong: rgba(56, 189, 248, 0.45);
-      --accent: #38bdf8;
-      --accent-2: #7dd3fc;
-      --accent-soft: rgba(56, 189, 248, 0.14);
-      --on-accent: #05090e;
-      --text: #ffffff;
-      --text-dim: #a1a6b3;
-      --text-mute: #686d7a;
-    }
-
-    [data-theme="violet"] {
-      --bg: #08080a;
-      --bg-elevated: #12101a;
-      --surface: #161321;
-      --surface-2: #1f1a30;
-      --border: rgba(255, 255, 255, 0.1);
-      --border-strong: rgba(168, 85, 247, 0.48);
-      --accent: #a855f7;
-      --accent-2: #d8b4fe;
-      --accent-soft: rgba(168, 85, 247, 0.15);
-      --on-accent: #0a0412;
-      --text: #ffffff;
-      --text-dim: #aca4bd;
-      --text-mute: #6d6580;
-    }
-
-    [data-theme="mono"] {
-      --bg: #08080a;
-      --bg-elevated: #111113;
-      --surface: #151518;
-      --surface-2: #1d1d22;
-      --border: rgba(255, 255, 255, 0.12);
-      --border-strong: rgba(255, 255, 255, 0.4);
+      --border-strong: rgba(255, 255, 255, 0.28);
       --accent: #ffffff;
-      --accent-2: #e4e4e7;
-      --accent-soft: rgba(255, 255, 255, 0.12);
-      --on-accent: #08080a;
+      --accent-2: #d4d4d8;
+      --accent-soft: rgba(255, 255, 255, 0.08);
+      --on-accent: #09090b;
       --text: #ffffff;
       --text-dim: #a1a1aa;
       --text-mute: #63636e;
@@ -84,24 +51,24 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    .bg-vignette {
+    .bg-glow {
       position: fixed;
       inset: 0;
       z-index: 0;
       pointer-events: none;
       background:
-        radial-gradient(circle at 50% 24%, var(--accent-soft), transparent 48%),
-        linear-gradient(180deg, #08080a 0%, #0a0b0e 60%, #08080a 100%);
+        radial-gradient(circle at 50% 22%, rgba(255, 255, 255, 0.055), transparent 46%),
+        linear-gradient(180deg, #08080a 0%, #0b0b0e 60%, #08080a 100%);
     }
 
     header {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(8, 8, 10, 0.85);
+      background: rgba(8, 8, 10, 0.86);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     }
 
     .topbar {
@@ -124,11 +91,11 @@
     .brand-link {
       display: inline-flex;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
       text-decoration: none;
-      color: var(--text);
+      color: #ffffff;
       font-weight: 800;
-      font-size: 0.96rem;
+      font-size: 0.94rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       flex-shrink: 0;
@@ -140,9 +107,6 @@
       display: block;
       overflow: visible;
     }
-
-    .brand-mark .m-planet { fill: var(--accent); }
-    .brand-mark .m-ring { stroke: var(--accent-2); }
 
     .nav-menu {
       display: flex;
@@ -165,7 +129,7 @@
     }
 
     .nav-item:hover {
-      color: var(--text);
+      color: #ffffff;
       background: rgba(255, 255, 255, 0.05);
     }
 
@@ -175,52 +139,10 @@
       font-weight: 700;
     }
 
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .theme-mini {
-      display: inline-flex;
-      padding: 3px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
-      gap: 2px;
-    }
-
-    .tm-btn {
-      border: none;
-      background: transparent;
-      color: var(--text-dim);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.68rem;
-      font-weight: 700;
-      padding: 5px 8px;
-      border-radius: 7px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .tm-btn .sw {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--sw);
-    }
-
-    .tm-btn.active {
-      background: rgba(255, 255, 255, 0.14);
-      color: #ffffff;
-    }
-
     .btn-nav-dl {
       padding: 9px 18px;
       border-radius: 10px;
-      background: #141519;
+      background: #141418;
       color: #ffffff;
       border: 1px solid rgba(255, 255, 255, 0.12);
       font-size: 0.88rem;
@@ -231,8 +153,8 @@
     }
 
     .btn-nav-dl:hover {
-      background: #1e2026;
-      border-color: rgba(255, 255, 255, 0.24);
+      background: #1d1d24;
+      border-color: rgba(255, 255, 255, 0.26);
     }
 
     .main-wrap {
@@ -261,16 +183,11 @@
     }
 
     .hero-logo-svg {
-      width: min(560px, 92vw);
+      width: min(520px, 92vw);
       height: auto;
       display: block;
       overflow: visible;
     }
-
-    .hero-logo-svg .h-word { fill: #ffffff; }
-    .hero-logo-svg .h-planet { fill: var(--accent); }
-    .hero-logo-svg .h-ring { stroke: var(--accent-2); }
-    .hero-logo-svg .h-sub { fill: var(--accent-2); }
 
     .hero-tagline {
       font-size: clamp(1.35rem, 2.5vw, 1.85rem);
@@ -322,7 +239,7 @@
       justify-content: center;
       padding: 11px 28px;
       border-radius: 9px;
-      background: #141519;
+      background: #141418;
       color: #ffffff;
       font-size: 0.92rem;
       font-weight: 600;
@@ -334,8 +251,8 @@
 
     .btn-dark:hover {
       transform: translateY(-1px);
-      background: #1b1d23;
-      border-color: var(--border-strong);
+      background: #1c1c22;
+      border-color: rgba(255, 255, 255, 0.25);
     }
 
     .hero-platforms {
@@ -359,7 +276,7 @@
       font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--accent);
+      color: var(--text-dim);
       margin-bottom: 8px;
     }
 
@@ -376,11 +293,10 @@
     }
 
     .card {
-      background: rgba(20, 22, 27, 0.84);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 24px;
-      backdrop-filter: blur(12px);
     }
 
     .card h3 {
@@ -413,11 +329,11 @@
     }
 
     .coming-soon-box {
-      max-width: 620px;
+      max-width: 600px;
       width: 100%;
       padding: 52px 32px;
       border-radius: 22px;
-      background: #111318;
+      background: #111115;
       border: 1px solid var(--border-strong);
       box-shadow: 0 28px 80px rgba(0, 0, 0, 0.75);
     }
@@ -428,7 +344,7 @@
       font-weight: 700;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--accent);
+      color: var(--text-dim);
       margin-bottom: 14px;
     }
 
@@ -468,7 +384,7 @@
     .dl-box {
       max-width: 440px;
       width: 100%;
-      background: #12141a;
+      background: #121216;
       border: 1px solid var(--border-strong);
       border-radius: 18px;
       padding: 22px;
@@ -490,7 +406,7 @@
       width: 30px;
       height: 30px;
       border-radius: 8px;
-      background: #1b1e26;
+      background: #1b1b21;
       border: 1px solid var(--border);
       color: #fff;
       cursor: pointer;
@@ -502,7 +418,7 @@
       align-items: center;
       padding: 12px 14px;
       border-radius: 12px;
-      background: #171a22;
+      background: #17171c;
       border: 1px solid var(--border);
       color: #fff;
       text-decoration: none;
@@ -511,7 +427,7 @@
     }
 
     .dl-link:last-child { margin-bottom: 0; }
-    .dl-link:hover { border-color: var(--accent); }
+    .dl-link:hover { border-color: #ffffff; }
 
     footer {
       position: relative;
@@ -536,17 +452,17 @@
     }
   </style>
 </head>
-<body data-theme="celeste">
-  <div class="bg-vignette"></div>
+<body>
+  <div class="bg-glow"></div>
 
   <header>
     <div class="topbar">
       <div class="nav-left">
         <a href="#home" class="brand-link" id="brand-home">
           <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-            <circle class="m-planet" cx="18" cy="18" r="7.4"/>
-            <path class="m-ring" d="M5.5 21.5C3.5 19.5 6.5 14.5 15 11.5" stroke-width="2.1" stroke-linecap="round"/>
-            <path class="m-ring" d="M25.2 13.4C29.5 13 31.8 15 29.8 18.8C27.6 22.6 20.5 25.5 12.5 26" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="18" cy="18" r="7.2" fill="#ffffff"/>
+            <path d="M5.5 21.5C3.5 19.5 6.5 14.5 15 11.5" stroke="#a1a1aa" stroke-width="2" stroke-linecap="round"/>
+            <path d="M25.2 13.4C29.5 13 31.8 15 29.8 18.8C27.6 22.6 20.5 25.5 12.5 26" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round"/>
           </svg>
           <span>NOXIL</span>
         </a>
@@ -560,11 +476,6 @@
       </div>
 
       <div class="nav-right">
-        <div class="theme-mini" aria-label="Theme">
-          <button class="tm-btn active" data-th="celeste" style="--sw:#38bdf8;"><span class="sw"></span>Celeste</button>
-          <button class="tm-btn" data-th="violet" style="--sw:#a855f7;"><span class="sw"></span>Violet</button>
-          <button class="tm-btn" data-th="mono" style="--sw:#ffffff;"><span class="sw"></span>Mono</button>
-        </div>
         <button class="btn-nav-dl" id="open-dl-top">Download</button>
       </div>
     </div>
@@ -573,12 +484,18 @@
   <main class="main-wrap">
     <section id="home" class="hero-center">
       <div class="hero-logo-box">
-        <svg class="hero-logo-svg" viewBox="0 0 540 126" fill="none" aria-label="NOXIL CLIENT">
-          <path class="h-ring" d="M18 76C8 67 13 46 49 34" stroke-width="5.5" stroke-linecap="round"/>
-          <circle class="h-planet" cx="68" cy="58" r="24"/>
-          <path class="h-ring" d="M91 44C106 42 114 48 107 62C99 76 74 88 46 92" stroke-width="6" stroke-linecap="round"/>
-          <text class="h-word" x="128" y="75" font-family="Plus Jakarta Sans, sans-serif" font-size="60" font-weight="800" letter-spacing="8">NOXIL</text>
-          <text class="h-sub" x="255" y="106" font-family="Plus Jakarta Sans, sans-serif" font-size="18" font-weight="700" letter-spacing="14">CLIENT</text>
+        <svg class="hero-logo-svg" viewBox="0 0 540 124" fill="none" aria-label="NOXIL CLIENT">
+          <!-- Clean Orbital Emblem -->
+          <path d="M16 74C6 65 11 45 48 33" stroke="#a1a1aa" stroke-width="4.5" stroke-linecap="round"/>
+          <circle cx="67" cy="58" r="23" fill="#ffffff"/>
+          <path d="M90 44C105 42 113 48 106 62C98 76 73 88 45 92" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="96" cy="34" r="3.5" fill="#ffffff"/>
+
+          <!-- NOXIL wordmark -->
+          <text x="128" y="74" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="58" font-weight="800" letter-spacing="8">NOXIL</text>
+
+          <!-- CLIENT sub-label -->
+          <text x="255" y="103" fill="#a1a1aa" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="700" letter-spacing="14">CLIENT</text>
         </svg>
       </div>
 
@@ -624,7 +541,7 @@
       <div class="grid-3">
         <div class="card">
           <h3>Discord Server</h3>
-          <p>Join <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer" style="color:var(--accent-2);">discord.gg/tbjp5JtMVu</a> for builds, updates, and help.</p>
+          <p>Join <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer" style="color:#ffffff;text-decoration:underline;">discord.gg/tbjp5JtMVu</a> for builds, updates, and help.</p>
         </div>
         <div class="card">
           <h3>Clean Builds</h3>
@@ -632,7 +549,7 @@
         </div>
         <div class="card">
           <h3>Noxil Store</h3>
-          <p>Open <button onclick="showStoreScreen()" style="background:none;border:none;color:var(--accent-2);text-decoration:underline;cursor:pointer;font:inherit;">Store</button> to view the status screen.</p>
+          <p>Open <button onclick="showStoreScreen()" style="background:none;border:none;color:#ffffff;text-decoration:underline;cursor:pointer;font:inherit;">Store</button> to view the status screen.</p>
         </div>
       </div>
     </section>
@@ -655,15 +572,15 @@
       </div>
       <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer" class="dl-link">
         <span><strong>Windows</strong> • 64-bit .EXE</span>
-        <span style="color:var(--accent-2);font-family:'JetBrains Mono',monospace;font-size:0.75rem;">.EXE</span>
+        <span style="color:#a1a1aa;font-family:'JetBrains Mono',monospace;font-size:0.75rem;">.EXE</span>
       </a>
       <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer" class="dl-link">
         <span><strong>macOS</strong> • Universal .DMG</span>
-        <span style="color:var(--accent-2);font-family:'JetBrains Mono',monospace;font-size:0.75rem;">.DMG</span>
+        <span style="color:#a1a1aa;font-family:'JetBrains Mono',monospace;font-size:0.75rem;">.DMG</span>
       </a>
       <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer" class="dl-link">
         <span><strong>Linux</strong> • x86_64 .ZIP</span>
-        <span style="color:var(--accent-2);font-family:'JetBrains Mono',monospace;font-size:0.75rem;">.ZIP</span>
+        <span style="color:#a1a1aa;font-family:'JetBrains Mono',monospace;font-size:0.75rem;">.ZIP</span>
       </a>
     </div>
   </div>
@@ -673,33 +590,6 @@
   </footer>
 
   <script>
-    const palette = {
-      celeste: { hex: '#38bdf8', bg: '#0b0b0e' },
-      violet:  { hex: '#a855f7', bg: '#0e0b16' },
-      mono:    { hex: '#ffffff', bg: '#0b0b0d' }
-    };
-
-    function applyPalette(name) {
-      const p = palette[name] || palette.celeste;
-      document.documentElement.setAttribute('data-theme', name);
-      document.body.setAttribute('data-theme', name);
-      const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'><rect width='36' height='36' rx='10' fill='${encodeURIComponent(p.bg)}'/><circle cx='18' cy='17' r='7.2' fill='${encodeURIComponent(p.hex)}'/><ellipse cx='18' cy='17' rx='13.5' ry='3.5' transform='rotate(-18 18 17)' fill='none' stroke='%23ffffff' stroke-width='1.8'/></svg>`;
-      document.getElementById('dynamic-favicon').href = `data:image/svg+xml,${svg}`;
-      document.querySelectorAll('.tm-btn').forEach(b => b.classList.toggle('active', b.dataset.th === name));
-      try { localStorage.setItem('noxil_ref_theme', name); } catch (_) {}
-    }
-
-    document.querySelectorAll('.tm-btn').forEach(btn => {
-      btn.addEventListener('click', () => applyPalette(btn.dataset.th));
-    });
-
-    try {
-      const s = localStorage.getItem('noxil_ref_theme');
-      applyPalette(s && palette[s] ? s : 'celeste');
-    } catch (_) {
-      applyPalette('celeste');
-    }
-
     const storeScreen = document.getElementById('store-screen');
     function setNavActive(key) {
       document.querySelectorAll('.nav-item').forEach(el => {
