@@ -3,31 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Noxil Client — A Fast, Clean Launcher and Client for Minecraft</title>
+  <title>Noxil Client — Lightweight Minecraft Client &amp; Launcher</title>
   <meta name="google-site-verification" content="C-coubP0ezr3zNbqv3HsPuMl9eZCJyWSmEqAWcMN_xg" />
-  <meta name="description" content="Noxil Client — A fast, clean launcher and client for Minecraft built for smooth FPS, clean HUD, and zero clutter." />
+  <meta name="description" content="Noxil Client — Fast, lightweight Minecraft client and launcher built for smooth FPS, customizable HUD, and zero clutter." />
   <meta property="og:site_name" content="noxilclient.github.io" />
   <link rel="canonical" href="https://noxilclient.github.io/" />
 
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Ccircle cx='18' cy='18' r='17' fill='%230b0b0e' stroke='%23ffffff' stroke-opacity='0.22' stroke-width='1.5'/%3E%3Ccircle cx='18' cy='18' r='7.2' fill='%23ffffff'/%3E%3Cellipse cx='18' cy='18' rx='13.6' ry='3.5' transform='rotate(-22 18 18)' fill='none' stroke='%23d4d4d8' stroke-width='1.7'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%2308080a'/%3E%3Ccircle cx='18' cy='18' r='7.2' fill='%23ffffff'/%3E%3Cellipse cx='18' cy='18' rx='13.6' ry='3.5' transform='rotate(-22 18 18)' fill='none' stroke='%23d4d4d8' stroke-width='1.8'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --bg: #050507;
-      --surface: rgba(13, 13, 16, 0.86);
-      --surface-2: rgba(22, 22, 27, 0.92);
-      --surface-hover: rgba(30, 30, 37, 0.96);
-      --border: rgba(255, 255, 255, 0.09);
-      --border-strong: rgba(255, 255, 255, 0.22);
+      --bg: #060608;
+      --bg-card: rgba(14, 14, 18, 0.78);
+      --bg-card-solid: #0f0f13;
+      --bg-elevated: rgba(24, 24, 30, 0.85);
+      --border: rgba(255, 255, 255, 0.1);
+      --border-bright: rgba(255, 255, 255, 0.28);
       --text: #ffffff;
-      --text-dim: #9ca3af;
-      --text-mute: #6b7280;
-      --discord: #4752c4;
-      --discord-hover: #5865f2;
-      --green: #22c55e;
+      --text-dim: #a1a1aa;
+      --text-mute: #63636e;
+      --discord: #5865f2;
     }
 
     * {
@@ -50,7 +48,8 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    #starfield {
+    /* Falling Stars Canvas */
+    #falling-stars {
       position: fixed;
       inset: 0;
       width: 100%;
@@ -59,533 +58,583 @@
       pointer-events: none;
     }
 
-    .ambient-glow {
+    /* Subtle architectural grid overlay */
+    .grid-backdrop {
       position: fixed;
       inset: 0;
       z-index: 0;
       pointer-events: none;
-      background: radial-gradient(ellipse 70% 42% at 50% 0%, rgba(255, 255, 255, 0.045), transparent 72%);
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: radial-gradient(ellipse 80% 65% at 50% 20%, #000 30%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 65% at 50% 20%, #000 30%, transparent 100%);
     }
 
+    /* Top Navigation */
     header {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(5, 5, 7, 0.78);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      background: rgba(6, 6, 8, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
     }
 
-    .topbar {
-      max-width: 1240px;
+    .nav-shell {
+      max-width: 1200px;
       margin: 0 auto;
-      height: 76px;
+      height: 72px;
       padding: 0 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 20px;
     }
 
-    .brand-group {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-shrink: 0;
-    }
-
-    .brand-link {
+    .brand {
       display: inline-flex;
       align-items: center;
-      gap: 11px;
+      gap: 12px;
       text-decoration: none;
       color: var(--text);
     }
 
-    .brand-badge-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: #0d0d11;
-      border: 1.5px solid rgba(255, 255, 255, 0.25);
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #ffffff;
+      color: #060608;
       display: grid;
       place-items: center;
-      box-shadow: 0 0 18px rgba(255, 255, 255, 0.08);
-    }
-
-    .brand-title {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.96rem;
-      font-weight: 800;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: #ffffff;
-    }
-
-    .ver-pill {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
-      font-weight: 600;
-      color: var(--text-dim);
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
-    }
-
-    .nav-pill-bar {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      padding: 5px;
-      border-radius: 999px;
-      background: rgba(14, 14, 18, 0.88);
-      border: 1px solid var(--border);
-    }
-
-    .nav-pill-bar a {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--text-dim);
-      text-decoration: none;
-      padding: 7px 14px;
-      border-radius: 999px;
-      border: 1px solid transparent;
-      transition: all 0.16s ease;
-    }
-
-    .nav-pill-bar a:hover {
-      color: #ffffff;
-      background: rgba(255, 255, 255, 0.05);
-    }
-
-    .nav-pill-bar a.active {
-      color: #ffffff;
-      background: rgba(255, 255, 255, 0.08);
-      border-color: rgba(255, 255, 255, 0.22);
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
       flex-shrink: 0;
     }
 
-    .btn-discord-sm {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 9px 15px;
-      border-radius: 10px;
-      background: rgba(71, 82, 196, 0.35);
-      border: 1px solid rgba(88, 101, 242, 0.45);
-      color: #dbeafe;
-      font-size: 0.82rem;
+    .brand-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.08rem;
       font-weight: 700;
-      text-decoration: none;
-      transition: all 0.16s ease;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
     }
 
-    .btn-discord-sm:hover {
-      background: var(--discord-hover);
+    .nav-center {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-center a {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-dim);
+      text-decoration: none;
+      transition: color 0.16s ease;
+    }
+
+    .nav-center a:hover {
       color: #ffffff;
     }
 
-    .btn-download-sm {
-      display: inline-flex;
+    .nav-right {
+      display: flex;
       align-items: center;
-      gap: 8px;
-      padding: 9px 16px;
-      border-radius: 10px;
+      gap: 10px;
+    }
+
+    .btn-ghost {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--border-bright);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .btn-solid {
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: 1px solid #ffffff;
       background: #ffffff;
-      color: #09090b;
-      font-size: 0.82rem;
+      color: #060608;
+      font-size: 0.84rem;
       font-weight: 700;
       text-decoration: none;
-      border: 1px solid #ffffff;
-      transition: transform 0.15s ease, opacity 0.15s ease;
+      transition: opacity 0.16s ease, transform 0.16s ease;
     }
 
-    .btn-download-sm:hover {
+    .btn-solid:hover {
+      opacity: 0.92;
       transform: translateY(-1px);
-      opacity: 0.94;
     }
 
-    .container {
+    /* Main Wrapper */
+    .wrap {
       position: relative;
       z-index: 2;
-      max-width: 1180px;
+      max-width: 1200px;
       margin: 0 auto;
       padding: 0 24px;
     }
 
+    /* Hero Section — Original Split Editorial + Interactive HUD Preview */
     .hero {
-      padding: 72px 0 88px;
+      padding: 76px 0 88px;
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 44px;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 48px;
       align-items: center;
     }
 
-    .hero-pills {
-      display: flex;
+    .hero-tag {
+      display: inline-flex;
       align-items: center;
-      flex-wrap: wrap;
       gap: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--text-dim);
+      padding: 6px 12px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
       margin-bottom: 24px;
     }
 
-    .status-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(15, 15, 19, 0.88);
-      border: 1px solid var(--border);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      color: var(--text-dim);
-    }
-
-    .status-chip strong {
-      color: #ffffff;
+    .hero-tag span.badge {
+      background: #ffffff;
+      color: #060608;
       font-weight: 700;
-    }
-
-    .dot-green {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 8px var(--green);
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 0.68rem;
     }
 
     .hero h1 {
-      font-size: clamp(2.6rem, 4.9vw, 4.1rem);
-      font-weight: 800;
-      line-height: 1.06;
-      letter-spacing: -0.035em;
-      color: #ffffff;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.8rem, 5.2vw, 4.5rem);
+      font-weight: 700;
+      line-height: 1.02;
+      letter-spacing: -0.04em;
       margin-bottom: 20px;
     }
 
-    .hero-desc {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.92rem;
-      line-height: 1.7;
+    .hero h1 span {
       color: var(--text-dim);
-      max-width: 540px;
-      margin-bottom: 30px;
     }
 
-    .hero-cta-row {
+    .hero-lead {
+      font-size: 1.04rem;
+      color: var(--text-dim);
+      max-width: 500px;
+      margin-bottom: 32px;
+    }
+
+    .hero-buttons {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 24px;
+      margin-bottom: 32px;
     }
 
-    .btn-hero-white {
+    .cta-primary {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      padding: 13px 22px;
-      border-radius: 12px;
+      padding: 14px 24px;
+      border-radius: 10px;
       background: #ffffff;
-      color: #09090b;
+      color: #060608;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .cta-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(255, 255, 255, 0.14);
+    }
+
+    .cta-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 14px 20px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: #ffffff;
+      font-weight: 600;
       font-size: 0.9rem;
-      font-weight: 700;
       text-decoration: none;
-      border: 1px solid #ffffff;
-      box-shadow: 0 10px 28px rgba(255, 255, 255, 0.08);
-      transition: transform 0.16s ease, opacity 0.16s ease;
-    }
-
-    .btn-hero-white:hover {
-      transform: translateY(-2px);
-      opacity: 0.94;
-    }
-
-    .btn-hero-dark {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      padding: 13px 18px;
-      border-radius: 12px;
-      background: rgba(18, 18, 23, 0.9);
-      color: #e5e7eb;
-      font-size: 0.88rem;
-      font-weight: 600;
-      text-decoration: none;
-      border: 1px solid var(--border);
-      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
-    }
-
-    .btn-hero-dark:hover {
-      transform: translateY(-2px);
-      border-color: var(--border-strong);
-      background: rgba(26, 26, 33, 0.95);
-    }
-
-    .btn-hero-discord {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      padding: 13px 18px;
-      border-radius: 12px;
-      background: rgba(54, 62, 148, 0.42);
-      color: #dbeafe;
-      font-size: 0.88rem;
-      font-weight: 600;
-      text-decoration: none;
-      border: 1px solid rgba(88, 101, 242, 0.4);
-      transition: transform 0.16s ease, background 0.16s ease;
-    }
-
-    .btn-hero-discord:hover {
-      transform: translateY(-2px);
-      background: var(--discord-hover);
-      color: #ffffff;
-    }
-
-    .trust-row {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 20px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.74rem;
-      color: var(--text-mute);
-    }
-
-    .trust-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .trust-item svg {
-      color: var(--text-dim);
-    }
-
-    .included-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 26px;
-      backdrop-filter: blur(16px);
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
-    }
-
-    .inc-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-
-    .inc-kicker {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--text-mute);
-      margin-bottom: 4px;
-    }
-
-    .inc-title {
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: #ffffff;
-      letter-spacing: -0.02em;
-    }
-
-    .os-pill {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
-      color: var(--text-dim);
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
-      white-space: nowrap;
-    }
-
-    .inc-list {
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-    }
-
-    .inc-row {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding: 14px 16px;
-      border-radius: 14px;
-      background: var(--surface-2);
-      border: 1px solid rgba(255, 255, 255, 0.07);
       transition: border-color 0.16s ease, background 0.16s ease;
     }
 
-    .inc-row:hover {
-      border-color: var(--border-strong);
-      background: var(--surface-hover);
+    .cta-secondary:hover {
+      border-color: var(--border-bright);
+      background: var(--bg-elevated);
     }
 
-    .inc-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.09);
+    .hero-metrics {
       display: grid;
-      place-items: center;
-      color: #e5e7eb;
-      flex-shrink: 0;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
     }
 
-    .inc-row h3 {
-      font-size: 0.9rem;
+    .metric strong {
+      display: block;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.35rem;
       font-weight: 700;
       color: #ffffff;
-      margin-bottom: 2px;
     }
 
-    .inc-row p {
+    .metric span {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.72rem;
       color: var(--text-mute);
     }
 
-    .section {
-      padding: 80px 0;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
-    }
-
-    .section-center-head {
-      text-align: center;
-      margin-bottom: 42px;
-    }
-
-    .section-pill {
-      display: inline-block;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--text-dim);
-      padding: 5px 14px;
-      border-radius: 999px;
-      background: rgba(15, 15, 19, 0.9);
+    /* Interactive Noxil HUD Preview Panel */
+    .hud-window {
+      background: var(--bg-card);
       border: 1px solid var(--border);
-      margin-bottom: 14px;
+      border-radius: 18px;
+      overflow: hidden;
+      backdrop-filter: blur(18px);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.75);
     }
 
-    .section-title {
-      font-size: clamp(1.9rem, 3.5vw, 2.65rem);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      color: #ffffff;
+    .hud-bar {
+      padding: 13px 18px;
+      background: rgba(255, 255, 255, 0.03);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--text-dim);
     }
 
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
+    .hud-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .hud-dots i {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.22);
+      display: block;
+    }
+
+    .hud-stage {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
       gap: 16px;
     }
 
-    .feat-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 24px;
-      backdrop-filter: blur(12px);
-      transition: border-color 0.16s ease, transform 0.16s ease;
+    /* Simulated In-Game HUD Readout */
+    .hud-preview-screen {
+      position: relative;
+      border-radius: 12px;
+      padding: 18px;
+      min-height: 168px;
+      background:
+        radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.08), transparent 55%),
+        #09090c;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
     }
 
-    .feat-card:hover {
-      border-color: var(--border-strong);
+    .hud-widgets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .hud-chip {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      padding: 6px 10px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .hud-chip.hidden {
+      opacity: 0.22;
+      text-decoration: line-through;
+    }
+
+    .hud-keystrokes {
+      align-self: flex-end;
+      display: grid;
+      grid-template-columns: repeat(3, 30px);
+      gap: 4px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      transition: opacity 0.18s ease;
+    }
+
+    .hud-keystrokes.hidden {
+      opacity: 0.2;
+    }
+
+    .hud-keystrokes span {
+      height: 28px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      display: grid;
+      place-items: center;
+    }
+
+    .hud-keystrokes span.empty {
+      background: transparent;
+      border-color: transparent;
+    }
+
+    .hud-toggles {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .toggle-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .toggle-btn:hover {
+      border-color: var(--border-bright);
+    }
+
+    .toggle-btn .state {
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: #ffffff;
+      color: #060608;
+    }
+
+    .toggle-btn.off .state {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text-dim);
+    }
+
+    /* Sections */
+    .sec {
+      padding: 84px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .sec-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+
+    .sec-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-mute);
+      margin-bottom: 8px;
+    }
+
+    .sec-heading {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+
+    /* Bento Grid for Features */
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+    }
+
+    .bento-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+      backdrop-filter: blur(12px);
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .bento-card:hover {
+      border-color: var(--border-bright);
       transform: translateY(-2px);
     }
 
-    .feat-card h3 {
-      font-size: 1.05rem;
+    .span-7 { grid-column: span 7; }
+    .span-5 { grid-column: span 5; }
+    .span-4 { grid-column: span 4; }
+
+    .bento-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--text-mute);
+      margin-bottom: 14px;
+    }
+
+    .bento-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.2rem;
       font-weight: 700;
       margin-bottom: 8px;
     }
 
-    .feat-card p {
-      font-size: 0.88rem;
+    .bento-card p {
+      font-size: 0.9rem;
       color: var(--text-dim);
     }
 
-    .dl-grid {
+    /* Download Row */
+    .platforms {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 16px;
     }
 
-    .dl-card {
-      background: var(--surface);
+    .plat-card {
+      background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 18px;
+      border-radius: 16px;
       padding: 24px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 18px;
+      gap: 20px;
     }
 
-    .dl-card h3 {
-      font-size: 1.15rem;
-      font-weight: 800;
-      margin-bottom: 4px;
+    .plat-card.recommended {
+      border-color: #ffffff;
+      background: rgba(255, 255, 255, 0.04);
     }
 
-    .dl-card p {
+    .plat-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .plat-head h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .plat-ext {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      padding: 3px 8px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+    }
+
+    .plat-card p {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.76rem;
       color: var(--text-dim);
     }
 
-    .dl-card a {
+    .plat-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 11px 16px;
-      border-radius: 11px;
+      padding: 12px 16px;
+      border-radius: 9px;
       background: #ffffff;
-      color: #09090b;
-      font-size: 0.86rem;
+      color: #060608;
       font-weight: 700;
+      font-size: 0.86rem;
       text-decoration: none;
+      transition: opacity 0.16s ease;
     }
 
-    .dl-card a:hover {
-      opacity: 0.92;
+    .plat-btn:hover {
+      opacity: 0.9;
+    }
+
+    /* Security / Privacy Strip */
+    .privacy-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .privacy-panel h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.15rem;
+      margin-bottom: 4px;
+    }
+
+    .privacy-panel p {
+      font-size: 0.88rem;
+      color: var(--text-dim);
+      max-width: 660px;
     }
 
     footer {
       position: relative;
       z-index: 2;
+      border-top: 1px solid var(--border);
       padding: 32px 24px 44px;
       text-align: center;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       color: var(--text-mute);
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
     }
 
     footer a {
@@ -593,332 +642,307 @@
       text-decoration: none;
     }
 
-    footer a:hover { color: #ffffff; }
-
-    @media (max-width: 1040px) {
-      .nav-pill-bar { display: none; }
-      .hero { grid-template-columns: 1fr; padding-top: 48px; }
+    footer a:hover {
+      color: #ffffff;
     }
 
-    @media (max-width: 760px) {
-      .features-grid, .dl-grid { grid-template-columns: 1fr; }
-      .btn-discord-sm { display: none; }
+    @media (max-width: 980px) {
+      .hero { grid-template-columns: 1fr; padding-top: 48px; }
+      .nav-center { display: none; }
+      .span-7, .span-5, .span-4 { grid-column: span 12; }
+    }
+
+    @media (max-width: 720px) {
+      .platforms { grid-template-columns: 1fr; }
+      .hero-metrics { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <canvas id="starfield"></canvas>
-  <div class="ambient-glow"></div>
+  <canvas id="falling-stars"></canvas>
+  <div class="grid-backdrop"></div>
 
   <header>
-    <div class="topbar">
-      <div class="brand-group">
-        <a href="#overview" class="brand-link" aria-label="Noxil Client Home">
-          <span class="brand-badge-icon">
-            <svg width="22" height="22" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-              <path d="M5.5 21.5C3.5 19.5 6.5 14.5 15 11.5" stroke="#a1a1aa" stroke-width="2" stroke-linecap="round"/>
-              <circle cx="18" cy="18" r="7.2" fill="#ffffff"/>
-              <path d="M25.2 13.4C29.5 13 31.8 15 29.8 18.8C27.6 22.6 20.5 25.5 12.5 26" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
-            </svg>
-          </span>
-          <span class="brand-title">NOXIL CLIENT</span>
-        </a>
-        <span class="ver-pill">v1.3</span>
-      </div>
+    <div class="nav-shell">
+      <a href="#top" class="brand" aria-label="Noxil Client">
+        <span class="brand-icon">
+          <!-- Noxil Saturn Logo -->
+          <svg width="22" height="22" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <path d="M5.5 21.5C3.5 19.5 6.5 14.5 15 11.5" stroke="#52525b" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="18" cy="18" r="7.2" fill="#060608"/>
+            <path d="M25.2 13.4C29.5 13 31.8 15 29.8 18.8C27.6 22.6 20.5 25.5 12.5 26" stroke="#060608" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-name">Noxil Client</span>
+      </a>
 
-      <nav class="nav-pill-bar" aria-label="Primary Navigation">
-        <a href="#overview" class="active">OVERVIEW</a>
-        <a href="#features">FEATURES</a>
-        <a href="#download">DOWNLOAD</a>
-        <a href="#tos">TOS &amp; PRIVACY</a>
+      <nav class="nav-center" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#download">Download</a>
+        <a href="#privacy">Security &amp; Privacy</a>
       </nav>
 
-      <div class="header-actions">
-        <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer" class="btn-discord-sm">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/>
-          </svg>
-          <span>Discord</span>
-        </a>
-        <a href="#download" class="btn-download-sm">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-            <polyline points="7 10 12 15 17 10"/>
-            <line x1="12" y1="15" x2="12" y2="3"/>
-          </svg>
-          <span>Download</span>
-        </a>
+      <div class="nav-right">
+        <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer" class="btn-ghost">Discord</a>
+        <a href="#download" class="btn-solid">Download v1.3</a>
       </div>
     </div>
   </header>
 
-  <main class="container">
-    <section id="overview" class="hero">
+  <main id="top" class="wrap">
+    <!-- Hero -->
+    <section class="hero">
       <div>
-        <div class="hero-pills">
-          <span class="status-chip">
-            <span class="dot-green"></span>
-            <strong>v1.3</strong>
-            <span>|</span>
-            <span>Minecraft 1.21.11 &amp; 1.16.5</span>
-          </span>
-
-          <span class="status-chip">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-              <circle cx="9" cy="7" r="4"/>
-              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
-              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-            </svg>
-            <strong id="online-count">148 Players Online</strong>
-          </span>
+        <div class="hero-tag">
+          <span class="badge">v1.3</span>
+          <span>Minecraft 1.21.11 &amp; 1.16.5 • Permanent Identity</span>
         </div>
 
-        <h1>A fast, clean launcher and client for Minecraft.</h1>
+        <h1>
+          Clean FPS.<br />
+          <span>Zero Launcher Bloat.</span>
+        </h1>
 
-        <p class="hero-desc">
-          Easy to install on Windows, Linux &amp; macOS. Built for smooth FPS, a clean on-screen HUD, custom capes, and a built-in music player without any clutter.
+        <p class="hero-lead">
+          Noxil Client is a lightweight Minecraft client and launcher designed for high frame stability, instant startup, and a distraction-free in-game HUD.
         </p>
 
-        <div class="hero-cta-row">
-          <a href="#download" class="btn-hero-white" id="hero-primary-dl">
+        <div class="hero-buttons">
+          <a href="#download" class="cta-primary" id="main-dl-btn">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
               <polyline points="7 10 12 15 17 10"/>
               <line x1="12" y1="15" x2="12" y2="3"/>
             </svg>
-            <span id="hero-dl-label">Download for Windows</span>
+            <span id="main-dl-text">Download for Windows</span>
           </a>
 
-          <a href="#features" class="btn-hero-dark">
-            <span>Explore Features</span>
-          </a>
-
-          <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer" class="btn-hero-discord">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/>
-            </svg>
-            <span>Discord</span>
+          <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer" class="cta-secondary">
+            <span>Join Discord</span>
           </a>
         </div>
 
-        <div class="trust-row">
-          <span class="trust-item">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <circle cx="12" cy="12" r="10"/><polyline points="9 12 11 14 15 10"/>
-            </svg>
-            Official Microsoft Login
-          </span>
-          <span class="trust-item">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <circle cx="12" cy="12" r="10"/><polyline points="9 12 11 14 15 10"/>
-            </svg>
-            No Ads or Bloat
-          </span>
-          <span class="trust-item">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <circle cx="12" cy="12" r="10"/><polyline points="9 12 11 14 15 10"/>
-            </svg>
-            Auto-Updates Included
-          </span>
+        <div class="hero-metrics">
+          <div class="metric">
+            <strong>1.21.11 &amp; 1.16.5</strong>
+            <span>Supported Versions</span>
+          </div>
+          <div class="metric">
+            <strong>0 / 62</strong>
+            <span>VirusTotal Clean</span>
+          </div>
+          <div class="metric">
+            <strong>Right Shift</strong>
+            <span>Instant Mod Menu</span>
+          </div>
         </div>
       </div>
 
-      <aside class="included-card">
-        <div class="inc-head">
-          <div>
-            <div class="inc-kicker">WHAT'S INCLUDED</div>
-            <div class="inc-title">Noxil Client v1.3</div>
-          </div>
-          <span class="os-pill">Windows 10/11 &amp; Linux</span>
+      <!-- Interactive HUD Preview -->
+      <div class="hud-window">
+        <div class="hud-bar">
+          <div class="hud-dots"><i></i><i></i><i></i></div>
+          <span>NOXIL HUD PREVIEW • CLICK TO TOGGLE</span>
         </div>
 
-        <div class="inc-list">
-          <div class="inc-row">
-            <div class="inc-icon">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
-              </svg>
+        <div class="hud-stage">
+          <div class="hud-preview-screen">
+            <div class="hud-widgets">
+              <div class="hud-chip" id="w-fps">FPS: 480</div>
+              <div class="hud-chip" id="w-ping">PING: 18 ms</div>
+              <div class="hud-chip" id="w-coords">XYZ: 142 / 68 / -310</div>
             </div>
-            <div>
-              <h3>Higher, Smoother FPS</h3>
-              <p>Faster loading and fewer frame drops</p>
+
+            <div class="hud-keystrokes" id="w-keys">
+              <span class="empty"></span><span>W</span><span class="empty"></span>
+              <span>A</span><span>S</span><span>D</span>
             </div>
           </div>
 
-          <div class="inc-row">
-            <div class="inc-icon">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/>
-                <line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/>
-                <line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/>
-                <line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/>
-                <line x1="17" y1="16" x2="23" y2="16"/>
-              </svg>
-            </div>
-            <div>
-              <h3>Simple In-Game Menu &amp; HUD</h3>
-              <p>Press Right Shift to move or toggle anything</p>
-            </div>
+          <div class="hud-toggles">
+            <button class="toggle-btn" data-target="w-fps">
+              <span>FPS Counter</span>
+              <span class="state">ON</span>
+            </button>
+            <button class="toggle-btn" data-target="w-ping">
+              <span>Ping Display</span>
+              <span class="state">ON</span>
+            </button>
+            <button class="toggle-btn" data-target="w-coords">
+              <span>Coordinates</span>
+              <span class="state">ON</span>
+            </button>
+            <button class="toggle-btn" data-target="w-keys">
+              <span>Keystrokes</span>
+              <span class="state">ON</span>
+            </button>
           </div>
-
-          <div class="inc-row">
-            <div class="inc-icon">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8L12 3z"/>
-                <path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/>
-              </svg>
-            </div>
-            <div>
-              <h3>Custom Capes &amp; Skins</h3>
-              <p>Animated capes visible to other Noxil players</p>
-            </div>
-          </div>
-
-          <div class="inc-row">
-            <div class="inc-icon">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-              </svg>
-            </div>
-            <div>
-              <h3>Safe &amp; Private</h3>
-              <p>Encrypted updates, zero tracking ads</p>
-            </div>
-          </div>
-        </div>
-      </aside>
-    </section>
-
-    <section id="features" class="section">
-      <div class="section-center-head">
-        <span class="section-pill">FEATURES</span>
-        <h2 class="section-title">Everything you need, nothing you don't.</h2>
-      </div>
-
-      <div class="features-grid">
-        <div class="feat-card">
-          <h3>Optimized Frame Pacing</h3>
-          <p>Lightweight client pipeline built for consistent FPS, fast startup, and smooth PvP gameplay.</p>
-        </div>
-        <div class="feat-card">
-          <h3>Clean PvP HUD</h3>
-          <p>FPS counter, Keystrokes, Ping, Armor Status, and Coordinates with drag-and-drop placement.</p>
-        </div>
-        <div class="feat-card">
-          <h3>Built-in Music &amp; Capes</h3>
-          <p>Control playback in-game and equip custom Noxil cosmetics without installing extra mods.</p>
         </div>
       </div>
     </section>
 
-    <section id="download" class="section">
-      <div class="section-center-head">
-        <span class="section-pill">DOWNLOAD</span>
-        <h2 class="section-title">Install Noxil Client v1.3</h2>
+    <!-- Bento Features -->
+    <section id="features" class="sec">
+      <div class="sec-top">
+        <div>
+          <div class="sec-label">Architecture &amp; Suite</div>
+          <h2 class="sec-heading">Built Around Performance</h2>
+        </div>
       </div>
 
-      <div class="dl-grid">
-        <div class="dl-card">
-          <div>
-            <h3>Windows 10 / 11</h3>
-            <p>NoxilClient-Setup-1.3-win64.exe • VirusTotal 0/62</p>
-          </div>
-          <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer">Download .EXE</a>
+      <div class="bento">
+        <div class="bento-card span-7">
+          <div class="bento-num">01 / FRAME PACING</div>
+          <h3>Consistent FPS &amp; Fast Launch</h3>
+          <p>Stripped of heavy background services and bloated overlays so your hardware focuses strictly on rendering frames smoothly during intense PvP fights.</p>
         </div>
 
-        <div class="dl-card">
+        <div class="bento-card span-5">
+          <div class="bento-num">02 / INTERFACE</div>
+          <h3>Right-Shift HUD Editor</h3>
+          <p>Drag, resize, and toggle every module directly on screen without digging through nested menus.</p>
+        </div>
+
+        <div class="bento-card span-4">
+          <div class="bento-num">03 / COSMETICS</div>
+          <h3>Custom Capes &amp; Skins</h3>
+          <p>Equip animated Noxil capes visible to every player using Noxil Client.</p>
+        </div>
+
+        <div class="bento-card span-4">
+          <div class="bento-num">04 / AUDIO</div>
+          <h3>Built-in Music Player</h3>
+          <p>Switch tracks and control volume right inside the client overlay without alt-tabbing.</p>
+        </div>
+
+        <div class="bento-card span-4">
+          <div class="bento-num">05 / ACCOUNTS</div>
+          <h3>Microsoft OAuth Switcher</h3>
+          <p>Log in through official Microsoft authentication and swap profiles in a single click.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download Section -->
+    <section id="download" class="sec">
+      <div class="sec-top">
+        <div>
+          <div class="sec-label">Releases</div>
+          <h2 class="sec-heading">Download Noxil Client v1.3</h2>
+        </div>
+      </div>
+
+      <div class="platforms">
+        <div class="plat-card" id="card-win">
           <div>
-            <h3>Linux x86_64</h3>
+            <div class="plat-head">
+              <h3>Windows 10 / 11</h3>
+              <span class="plat-ext">.EXE</span>
+            </div>
+            <p>NoxilClient-Setup-1.3-win64.exe • 64-bit Installer</p>
+          </div>
+          <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer" class="plat-btn">Download for Windows</a>
+        </div>
+
+        <div class="plat-card" id="card-linux">
+          <div>
+            <div class="plat-head">
+              <h3>Linux x86_64</h3>
+              <span class="plat-ext">.ZIP</span>
+            </div>
             <p>noxilclient-1.3-linux-x64.zip • Portable Archive</p>
           </div>
-          <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer">Download .ZIP</a>
+          <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer" class="plat-btn">Download for Linux</a>
         </div>
 
-        <div class="dl-card">
+        <div class="plat-card" id="card-mac">
           <div>
-            <h3>macOS Universal</h3>
+            <div class="plat-head">
+              <h3>macOS Universal</h3>
+              <span class="plat-ext">.DMG</span>
+            </div>
             <p>NoxilClient-1.3-universal.dmg • Apple Silicon &amp; Intel</p>
           </div>
-          <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer">Download .DMG</a>
+          <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer" class="plat-btn">Download for macOS</a>
         </div>
       </div>
     </section>
 
-    <section id="tos" class="section" style="padding-bottom:64px;">
-      <div class="feat-card" style="max-width:820px; margin:0 auto; text-align:center;">
-        <span class="section-pill">TOS &amp; PRIVACY</span>
-        <h3 style="margin-bottom:10px;">Zero Telemetry &amp; Official Authentication</h3>
-        <p>
-          Noxil Client authenticates exclusively through official Microsoft OAuth endpoints, stores session tokens locally with encryption, and includes zero third-party tracking or ads.
-        </p>
+    <!-- Privacy -->
+    <section id="privacy" class="sec" style="padding-bottom:68px;">
+      <div class="privacy-panel">
+        <div>
+          <h3>Official Login &amp; Zero Tracking</h3>
+          <p>
+            Noxil Client uses official Microsoft OAuth authentication, keeps session credentials encrypted locally on your device, and ships with zero ads or telemetry.
+          </p>
+        </div>
+        <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer" class="btn-ghost">Official Discord</a>
       </div>
     </section>
   </main>
 
   <footer>
-    © 2026 Noxil Client (noxilclient.github.io) • <a href="#overview">Overview</a> • <a href="#features">Features</a> • <a href="#download">Download</a> • <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer">Discord</a>
+    © 2026 Noxil Client (noxilclient.github.io) • <a href="#features">Features</a> • <a href="#download">Download</a> • <a href="#privacy">Privacy</a> • <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer">Discord</a>
   </footer>
 
   <script>
-    // Falling Starfield Animation
+    // Falling Stars Animation (dark & white theme)
     (function () {
-      const canvas = document.getElementById('starfield');
+      const canvas = document.getElementById('falling-stars');
       const ctx = canvas.getContext('2d');
-      let width = 0;
-      let height = 0;
+      let w = 0;
+      let h = 0;
       let stars = [];
 
       function resize() {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        width = window.innerWidth;
-        height = window.innerHeight;
-        canvas.width = Math.floor(width * dpr);
-        canvas.height = Math.floor(height * dpr);
+        w = window.innerWidth;
+        h = window.innerHeight;
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
 
-      function createStars() {
-        const count = Math.min(220, Math.max(110, Math.floor((width * height) / 8500)));
+      function populate() {
+        const total = Math.min(200, Math.max(95, Math.floor((w * h) / 9000)));
         stars = [];
-        for (let i = 0; i < count; i++) {
-          const depth = Math.random();
+        for (let i = 0; i < total; i++) {
+          const z = Math.random();
           stars.push({
-            x: Math.random() * width,
-            y: Math.random() * height,
-            r: 0.55 + depth * 1.65,
-            speedY: 0.18 + depth * 0.72,
-            driftX: (Math.random() - 0.5) * 0.12,
-            alpha: 0.25 + depth * 0.7,
-            twinkleSpeed: 0.012 + Math.random() * 0.025,
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: 0.55 + z * 1.55,
+            vy: 0.16 + z * 0.68,
+            vx: (Math.random() - 0.5) * 0.1,
+            alpha: 0.22 + z * 0.72,
             phase: Math.random() * Math.PI * 2,
-            glow: depth > 0.78
+            twinkle: 0.01 + Math.random() * 0.022,
+            halo: z > 0.8
           });
         }
       }
 
-      function render() {
-        ctx.clearRect(0, 0, width, height);
-
+      function tick() {
+        ctx.clearRect(0, 0, w, h);
         for (let i = 0; i < stars.length; i++) {
           const s = stars[i];
-          s.y += s.speedY;
-          s.x += s.driftX;
-          s.phase += s.twinkleSpeed;
+          s.y += s.vy;
+          s.x += s.vx;
+          s.phase += s.twinkle;
 
-          if (s.y - s.r > height) {
+          if (s.y - s.r > h) {
             s.y = -s.r - 4;
-            s.x = Math.random() * width;
+            s.x = Math.random() * w;
           }
-          if (s.x > width + 5) s.x = -5;
-          if (s.x < -5) s.x = width + 5;
+          if (s.x > w + 4) s.x = -4;
+          if (s.x < -4) s.x = w + 4;
 
-          const twinkle = 0.72 + 0.28 * Math.sin(s.phase);
-          const a = Math.min(1, s.alpha * twinkle);
+          const a = Math.min(1, s.alpha * (0.74 + 0.26 * Math.sin(s.phase)));
 
-          if (s.glow) {
+          if (s.halo) {
             ctx.beginPath();
-            ctx.arc(s.x, s.y, s.r * 2.8, 0, Math.PI * 2);
+            ctx.arc(s.x, s.y, s.r * 2.6, 0, Math.PI * 2);
             ctx.fillStyle = `rgba(255, 255, 255, ${a * 0.12})`;
             ctx.fill();
           }
@@ -928,50 +952,46 @@
           ctx.fillStyle = `rgba(255, 255, 255, ${a})`;
           ctx.fill();
         }
-
-        requestAnimationFrame(render);
+        requestAnimationFrame(tick);
       }
 
       resize();
-      createStars();
-      render();
+      populate();
+      tick();
 
       window.addEventListener('resize', () => {
         resize();
-        createStars();
+        populate();
       });
     })();
 
-    // OS Detection for main button
+    // Interactive HUD toggles
+    document.querySelectorAll('.toggle-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = document.getElementById(btn.dataset.target);
+        const isOff = btn.classList.toggle('off');
+        btn.querySelector('.state').textContent = isOff ? 'OFF' : 'ON';
+        if (target) target.classList.toggle('hidden', isOff);
+      });
+    });
+
+    // OS Detection
     (function () {
       const ua = navigator.userAgent || '';
       const plat = navigator.platform || '';
-      const lbl = document.getElementById('hero-dl-label');
+      const label = document.getElementById('main-dl-text');
+
       if (/Mac/i.test(plat) || /Macintosh|Mac OS X/i.test(ua)) {
-        lbl.textContent = 'Download for macOS';
+        label.textContent = 'Download for macOS';
+        document.getElementById('card-mac').classList.add('recommended');
       } else if (/Linux/i.test(plat) || /Linux/i.test(ua)) {
-        lbl.textContent = 'Download for Linux';
+        label.textContent = 'Download for Linux';
+        document.getElementById('card-linux').classList.add('recommended');
       } else {
-        lbl.textContent = 'Download for Windows';
+        label.textContent = 'Download for Windows';
+        document.getElementById('card-win').classList.add('recommended');
       }
     })();
-
-    // Active nav highlight on scroll
-    const navLinks = document.querySelectorAll('.nav-pill-bar a');
-    const sections = ['overview', 'features', 'download', 'tos']
-      .map(id => document.getElementById(id))
-      .filter(Boolean);
-
-    window.addEventListener('scroll', () => {
-      const pos = window.scrollY + 140;
-      let current = 'overview';
-      for (const sec of sections) {
-        if (pos >= sec.offsetTop) current = sec.id;
-      }
-      navLinks.forEach(a => {
-        a.classList.toggle('active', a.getAttribute('href') === `#${current}`);
-      });
-    }, { passive: true });
   </script>
 </body>
 </html>
