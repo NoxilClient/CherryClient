@@ -3,74 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NoxilClient (noxilclient.github.io) — High FPS &amp; Rounded Glass UI</title>
-  <meta name="google-site-verification" content="C-coubP0ezr3zNbqv3HsPuMl9eZCJyWSmEqAWcMN_xg" />
-  <meta name="description" content="NoxilClient — Clean Minecraft client and launcher with rounded glass UI, instant profile switching, and high FPS." />
-  <meta property="og:site_name" content="noxilclient.github.io" />
-  <link rel="canonical" href="https://noxilclient.github.io/" />
-
-  <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%2306131f'/%3E%3Ccircle cx='18' cy='17' r='7.5' fill='%2338bdf8'/%3E%3Cellipse cx='18' cy='17' rx='13.5' ry='3.5' transform='rotate(-18 18 17)' fill='none' stroke='%23ffffff' stroke-width='1.8'/%3E%3Crect x='7' y='27.5' width='22' height='1.6' rx='0.8' fill='%2338bdf8'/%3E%3C/svg%3E" />
+  <title>NOXIL CLIENT — Minecraft Launcher &amp; Benchmark</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%230b0e13'/%3E%3Ccircle cx='12' cy='12' r='5.5' fill='%23ffffff'/%3E%3Cellipse cx='12' cy='12' rx='10' ry='2.6' transform='rotate(-20 12 12)' fill='none' stroke='%23ffffff' stroke-width='1.5'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
 
   <style>
-    :root,
-    [data-theme="celeste"] {
-      --bg: #050b12;
-      --bg-soft: #091522;
-      --surface: rgba(13, 28, 44, 0.76);
-      --surface-hover: rgba(18, 39, 61, 0.9);
-      --border: rgba(125, 211, 252, 0.16);
-      --border-strong: rgba(56, 189, 248, 0.5);
-      --accent: #38bdf8;
-      --accent-2: #7dd3fc;
-      --accent-soft: rgba(56, 189, 248, 0.15);
-      --glow: rgba(56, 189, 248, 0.28);
-      --on-accent: #04111c;
-      --text: #f0f9ff;
-      --text-dim: #94b8d1;
-      --text-mute: #5a7d96;
-    }
-
-    [data-theme="violet"] {
-      --bg: #080512;
-      --bg-soft: #110b24;
-      --surface: rgba(22, 14, 46, 0.78);
-      --surface-hover: rgba(31, 20, 64, 0.92);
-      --border: rgba(216, 180, 254, 0.16);
-      --border-strong: rgba(168, 85, 247, 0.52);
-      --accent: #a855f7;
-      --accent-2: #d8b4fe;
-      --accent-soft: rgba(168, 85, 247, 0.16);
-      --glow: rgba(168, 85, 247, 0.28);
-      --on-accent: #0f031c;
-      --text: #faf5ff;
-      --text-dim: #b8a5d8;
-      --text-mute: #746094;
-    }
-
-    [data-theme="mono"] {
-      --bg: #070709;
-      --bg-soft: #101014;
-      --surface: rgba(20, 20, 26, 0.8);
-      --surface-hover: rgba(28, 28, 36, 0.92);
-      --border: rgba(255, 255, 255, 0.14);
-      --border-strong: rgba(255, 255, 255, 0.45);
-      --accent: #ffffff;
-      --accent-2: #e4e4e7;
-      --accent-soft: rgba(255, 255, 255, 0.12);
-      --glow: rgba(255, 255, 255, 0.2);
-      --on-accent: #070709;
-      --text: #ffffff;
-      --text-dim: #a1a1aa;
-      --text-mute: #63636e;
-    }
-
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      border-radius: 0 !important;
     }
 
     html {
@@ -78,737 +22,938 @@
     }
 
     body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.58;
+      font-family: 'JetBrains Mono', monospace;
+      background-color: #080a0e;
+      color: #ffffff;
+      min-height: 100vh;
       overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
+      -webkit-font-smoothing: none;
     }
 
-    .aurora {
+    #world-canvas {
       position: fixed;
       inset: 0;
+      width: 100%;
+      height: 100%;
       z-index: 0;
       pointer-events: none;
-      background:
-        radial-gradient(ellipse 65% 45% at 50% -5%, var(--glow), transparent 70%),
-        radial-gradient(circle at 85% 30%, var(--accent-soft), transparent 45%),
-        radial-gradient(circle at 15% 75%, var(--accent-soft), transparent 45%);
     }
 
+    .vignette-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        linear-gradient(180deg, rgba(6, 8, 12, 0.56) 0%, rgba(8, 10, 14, 0.22) 48%, rgba(6, 8, 12, 0.72) 100%),
+        radial-gradient(circle at 50% 76%, rgba(255, 138, 38, 0.14), transparent 46%);
+    }
+
+    /* Top Bar */
     header {
       position: sticky;
       top: 0;
-      z-index: 60;
-      background: rgba(5, 11, 18, 0.76);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border-bottom: 1px solid var(--border);
+      z-index: 25;
+      height: 68px;
+      background: rgba(9, 11, 15, 0.72);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    .nav-inner {
-      max-width: 1180px;
+    .nav-wrap {
+      max-width: 1240px;
+      height: 100%;
       margin: 0 auto;
-      height: 74px;
-      padding: 0 24px;
+      padding: 0 32px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 18px;
+      gap: 20px;
     }
 
     .brand {
       display: inline-flex;
       align-items: center;
+      gap: 11px;
       text-decoration: none;
-      flex-shrink: 0;
+      color: #ffffff;
     }
 
-    .brand-logo {
-      height: 40px;
-      width: auto;
-      display: block;
-      overflow: visible;
-    }
-
-    .brand-logo .l-text { fill: var(--text); }
-    .brand-logo .l-planet { fill: var(--accent); }
-    .brand-logo .l-ring { stroke: var(--accent-2); }
-    .brand-logo .l-line { stroke: var(--accent); }
-    .brand-logo .l-sub { fill: var(--text-dim); }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 26px;
-    }
-
-    .nav-links a {
-      color: var(--text-dim);
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 600;
-      transition: color 0.18s ease;
-    }
-
-    .nav-links a:hover {
-      color: var(--text);
-    }
-
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .theme-pill {
-      display: inline-flex;
-      padding: 4px;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      gap: 2px;
-    }
-
-    .th-btn {
-      border: none;
-      background: transparent;
-      color: var(--text-dim);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
+    .brand-name {
+      font-family: 'Silkscreen', monospace;
+      font-size: 1.04rem;
       font-weight: 700;
-      padding: 6px 11px;
-      border-radius: 999px;
-      cursor: pointer;
-      display: inline-flex;
+      letter-spacing: 0.14em;
+    }
+
+    .brand-tag {
+      font-size: 0.64rem;
+      letter-spacing: 0.28em;
+      color: rgba(255, 255, 255, 0.68);
+      margin-left: -3px;
+    }
+
+    .nav-actions {
+      display: flex;
       align-items: center;
-      gap: 6px;
-      transition: all 0.18s ease;
+      gap: 22px;
     }
 
-    .th-btn .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--dot);
-    }
-
-    .th-btn.active {
-      background: var(--accent);
-      color: var(--on-accent);
-    }
-
-    .nav-dl {
-      padding: 9px 18px;
-      border-radius: 999px;
-      background: var(--accent);
-      color: var(--on-accent);
+    .nav-link {
+      color: rgba(255, 255, 255, 0.8);
+      text-decoration: none;
       font-size: 0.86rem;
-      font-weight: 700;
+      transition: color 0.14s ease;
+    }
+
+    .nav-link:hover {
+      color: #ffffff;
+    }
+
+    .nav-dl-btn {
+      padding: 8px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      background: rgba(11, 13, 17, 0.85);
+      color: #ffffff;
       text-decoration: none;
-      box-shadow: 0 6px 20px var(--glow);
-      transition: transform 0.18s ease, filter 0.18s ease;
+      font-size: 0.82rem;
+      font-weight: 700;
+      transition: background 0.14s ease, color 0.14s ease;
     }
 
-    .nav-dl:hover {
-      transform: translateY(-1px);
-      filter: brightness(1.07);
+    .nav-dl-btn:hover {
+      background: #ffffff;
+      color: #080a0e;
     }
 
-    .container {
+    main {
       position: relative;
       z-index: 2;
-      max-width: 1180px;
+      max-width: 1240px;
       margin: 0 auto;
-      padding: 0 24px;
+      padding: 0 32px;
     }
 
+    /* Hero */
     .hero {
-      padding: 84px 0 68px;
-      text-align: center;
-    }
-
-    .pill-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 16px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      border: 1px solid var(--border-strong);
-      color: var(--accent-2);
-      font-size: 0.8rem;
-      font-weight: 600;
-      margin-bottom: 24px;
-    }
-
-    .pill-badge .live {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 10px var(--accent);
-    }
-
-    .hero h1 {
-      font-size: clamp(2.6rem, 5.8vw, 4.4rem);
-      font-weight: 800;
-      line-height: 1.07;
-      letter-spacing: -0.035em;
-      max-width: 840px;
-      margin: 0 auto 20px;
-    }
-
-    .hero h1 .grad {
-      background: linear-gradient(135deg, var(--text) 15%, var(--accent) 60%, var(--accent-2) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    .hero p {
-      max-width: 620px;
-      margin: 0 auto 34px;
-      color: var(--text-dim);
-      font-size: 1.06rem;
-    }
-
-    .cta-row {
+      min-height: calc(100vh - 68px);
       display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 14px;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 58px 0 34px;
+    }
+
+    .hero-block {
+      max-width: 780px;
+    }
+
+    .kicker {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.76);
       margin-bottom: 18px;
     }
 
-    .btn-main {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      padding: 15px 26px;
-      border-radius: 16px;
-      background: var(--accent);
-      color: var(--on-accent);
-      text-decoration: none;
+    .hero h1 {
+      font-family: 'Silkscreen', monospace;
+      font-size: clamp(2.2rem, 4.9vw, 4.05rem);
+      line-height: 1.12;
       font-weight: 700;
-      box-shadow: 0 12px 32px var(--glow);
-      transition: transform 0.2s ease, filter 0.2s ease;
+      color: #ffffff;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.78);
+      margin-bottom: 20px;
     }
 
-    .btn-main:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.06);
+    .hero-desc {
+      max-width: 540px;
+      font-size: 0.92rem;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.84);
+      margin-bottom: 28px;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
     }
 
-    .btn-sec {
+    .hero-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn-primary-sq {
       display: inline-flex;
       align-items: center;
-      gap: 12px;
-      padding: 15px 26px;
-      border-radius: 16px;
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-      backdrop-filter: blur(12px);
+      gap: 10px;
+      padding: 14px 22px;
+      background: #ffffff;
+      color: #080a0e;
+      border: 2px solid #ffffff;
       text-decoration: none;
-      font-weight: 600;
-      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+      font-size: 0.88rem;
+      font-weight: 700;
+      transition: transform 0.12s ease, opacity 0.12s ease;
     }
 
-    .btn-sec:hover {
+    .btn-primary-sq:hover {
       transform: translateY(-2px);
-      background: var(--surface-hover);
-      border-color: var(--border-strong);
+      opacity: 0.94;
     }
 
-    .btn-txt {
-      display: flex;
-      flex-direction: column;
-      text-align: left;
-      line-height: 1.18;
+    .btn-primary-sq .ver {
+      font-size: 0.72rem;
+      opacity: 0.65;
+      font-weight: 500;
     }
 
-    .btn-txt small {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
-      opacity: 0.78;
-      margin-top: 2px;
+    .btn-secondary-sq {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 24px;
+      background: rgba(10, 12, 16, 0.86);
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.56);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 700;
+      transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
     }
 
-    .sec {
+    .btn-secondary-sq:hover {
+      transform: translateY(-2px);
+      border-color: #ffffff;
+      background: rgba(20, 24, 32, 0.94);
+    }
+
+    .status-strip {
+      align-self: flex-start;
+      margin-top: 72px;
+      padding: 12px 18px;
+      background: rgba(9, 11, 15, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.82rem;
+    }
+
+    .status-led {
+      width: 8px;
+      height: 8px;
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
+      display: inline-block;
+    }
+
+    .status-strip strong {
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .status-strip span.muted {
+      color: rgba(255, 255, 255, 0.68);
+    }
+
+    /* How it works + Benchmark Sections */
+    .sec-sq {
       padding: 72px 0;
     }
 
-    .sec-header {
+    .panel-sq {
+      background: rgba(9, 11, 15, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 32px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .panel-head {
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
       flex-wrap: wrap;
-      gap: 16px;
-      margin-bottom: 28px;
+      gap: 14px;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
     }
 
-    .eyebrow {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.76rem;
-      font-weight: 700;
+    .panel-sub {
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--accent);
+      color: rgba(255, 255, 255, 0.65);
       margin-bottom: 6px;
     }
 
-    .sec-h2 {
-      font-size: clamp(1.8rem, 3.4vw, 2.5rem);
-      font-weight: 800;
-      letter-spacing: -0.025em;
+    .panel-head h2 {
+      font-family: 'Silkscreen', monospace;
+      font-size: clamp(1.35rem, 2.8vw, 2rem);
+      color: #ffffff;
     }
 
-    .bench-card {
-      border-radius: 24px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      backdrop-filter: blur(16px);
-      padding: 26px;
+    .panel-caption {
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.72);
     }
 
-    .bench-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      padding-bottom: 18px;
-      margin-bottom: 20px;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.84rem;
-      color: var(--text-dim);
-    }
-
-    .bench-legend {
-      display: flex;
+    .how-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
       gap: 16px;
-      flex-wrap: wrap;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.74rem;
     }
 
-    .bench-legend span {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
+    .how-cell {
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(16, 20, 27, 0.82);
+      padding: 20px;
     }
 
-    .bench-legend i {
-      width: 10px;
-      height: 10px;
-      border-radius: 999px;
-      display: inline-block;
+    .how-cell h3 {
+      font-family: 'Silkscreen', monospace;
+      font-size: 0.92rem;
+      margin-bottom: 8px;
     }
 
-    .bench-stack {
+    .how-cell p {
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.75);
+      line-height: 1.55;
+    }
+
+    /* Benchmark List */
+    .bench-list {
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
 
-    .b-item {
+    .bench-row {
       display: grid;
-      grid-template-columns: 270px 1fr 110px;
+      grid-template-columns: 280px 1fr 112px;
       align-items: center;
       gap: 18px;
       padding: 14px 18px;
-      border-radius: 18px;
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      transition: border-color 0.2s ease, transform 0.18s ease;
+      background: rgba(15, 18, 24, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      transition: border-color 0.15s ease, background 0.15s ease;
     }
 
-    .b-item:hover {
-      border-color: var(--border-strong);
-      transform: translateY(-1px);
+    .bench-row:hover {
+      border-color: rgba(255, 255, 255, 0.36);
+      background: rgba(22, 26, 34, 0.94);
     }
 
-    .b-item.noxil-best {
-      border: 1.5px solid var(--accent);
-      background: linear-gradient(90deg, var(--accent-soft), var(--bg-soft));
-      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.25);
+    .bench-row.is-noxil {
+      border: 2px solid #ffffff;
+      background: rgba(255, 255, 255, 0.08);
     }
 
-    .b-item.closest-client {
-      border-left: 4px solid var(--accent-2);
+    .bench-row.is-rival {
+      border-left: 3px solid rgba(255, 255, 255, 0.68);
     }
 
-    .b-left {
+    .bench-left {
       display: flex;
       align-items: center;
       gap: 14px;
     }
 
-    .b-avatar {
-      width: 46px;
-      height: 46px;
-      border-radius: 14px;
-      overflow: hidden;
-      background: #14091d;
-      border: 1px solid var(--border-strong);
+    .bench-icon {
+      width: 44px;
+      height: 44px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: #0d1016;
       display: grid;
       place-items: center;
       flex-shrink: 0;
+      overflow: hidden;
     }
 
-    .b-avatar.millida-icon {
-      background: transparent;
+    .bench-icon.millida-box {
       border: none;
+      background: transparent;
     }
 
-    .b-avatar img {
+    .bench-icon img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
 
-    .b-title {
+    .bench-name-line {
       display: flex;
       align-items: center;
       gap: 8px;
-      font-weight: 700;
-      font-size: 1rem;
+      font-family: 'Silkscreen', monospace;
+      font-size: 0.86rem;
+      color: #ffffff;
     }
 
-    .b-chip {
+    .bench-tag {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.64rem;
-      font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 999px;
+      font-weight: 700;
+      padding: 2px 7px;
       text-transform: uppercase;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: rgba(255, 255, 255, 0.78);
     }
 
-    .b-chip.best {
-      background: var(--accent);
-      color: var(--on-accent);
+    .bench-tag.top {
+      background: #ffffff;
+      color: #080a0e;
+      border-color: #ffffff;
     }
 
-    .b-chip.near {
-      background: var(--accent-soft);
-      border: 1px solid var(--border-strong);
-      color: var(--accent-2);
+    .bench-tag.rival {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.55);
     }
 
-    .b-chip.std {
-      background: rgba(255, 255, 255, 0.07);
-      color: var(--text-dim);
+    .bench-sub {
+      font-size: 0.74rem;
+      color: rgba(255, 255, 255, 0.62);
+      margin-top: 3px;
     }
 
-    .b-note {
-      font-size: 0.78rem;
-      color: var(--text-dim);
-      margin-top: 2px;
-    }
-
-    .b-bar-bg {
-      height: 16px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.05);
+    .bench-track {
+      height: 14px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       overflow: hidden;
     }
 
-    .b-bar-fill {
+    .bench-fill {
       height: 100%;
       width: 0%;
-      border-radius: 999px;
-      transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      background: rgba(255, 255, 255, 0.36);
+      transition: width 0.75s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .b-bar-fill.noxil { background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
-    .b-bar-fill.near { background: var(--accent-2); opacity: 0.85; }
-    .b-bar-fill.std { background: rgba(148, 184, 209, 0.38); }
+    .bench-row.is-rival .bench-fill {
+      background: rgba(255, 255, 255, 0.66);
+    }
 
-    .b-score {
+    .bench-row.is-noxil .bench-fill {
+      background: #ffffff;
+    }
+
+    .bench-fps {
       text-align: right;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 1.12rem;
-      font-weight: 800;
-      color: var(--text);
-    }
-
-    .b-item.noxil-best .b-score {
-      color: var(--accent-2);
+      font-family: 'Silkscreen', monospace;
+      font-size: 0.92rem;
+      color: #ffffff;
     }
 
     footer {
       position: relative;
       z-index: 2;
-      padding: 36px 24px 48px;
+      padding: 28px 32px 44px;
       text-align: center;
-      font-size: 0.84rem;
-      color: var(--text-dim);
-      border-top: 1px solid var(--border);
+      font-size: 0.76rem;
+      color: rgba(255, 255, 255, 0.6);
     }
 
     footer a {
-      color: var(--accent-2);
+      color: #ffffff;
       text-decoration: none;
     }
 
-    @media (max-width: 720px) {
-      .b-item {
-        grid-template-columns: 1fr;
-        gap: 12px;
-      }
-      .b-score { text-align: left; }
-      .nav-links { display: none; }
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 820px) {
+      .how-grid { grid-template-columns: 1fr; }
+      .bench-row { grid-template-columns: 1fr; gap: 10px; }
+      .bench-fps { text-align: left; }
+      .nav-actions { gap: 12px; }
     }
   </style>
 </head>
-<body data-theme="celeste">
-  <div class="aurora"></div>
+<body>
+  <canvas id="world-canvas"></canvas>
+  <div class="vignette-layer"></div>
 
   <header>
-    <div class="nav-inner">
-      <a href="#" class="brand" aria-label="NoxilClient Home">
-        <svg class="brand-logo" viewBox="0 0 132 48" fill="none" aria-hidden="true">
-          <polygon class="l-text" points="4,30 9.4,7 14.8,7 19.6,20.2 22.6,7 27.8,7 22.4,30 17,30 12.2,16.8 9.2,30"/>
-          <path class="l-ring" d="M25.5 23.8C23.8 22.5 24.4 18.8 32.2 15.8" stroke-width="2.1" stroke-linecap="round"/>
-          <circle class="l-planet" cx="37.5" cy="18.5" r="8.6"/>
-          <path class="l-ring" d="M44.5 14.2C48.8 13.6 51.2 15.2 49.4 18.6C47.5 22.1 40.5 25.4 33.2 26.2" stroke-width="2.2" stroke-linecap="round"/>
-          <polygon class="l-text" points="51.5,7 57.6,7 61.2,14.2 67.4,7 73.2,7 64.4,18.2 69.8,30 63.6,30 59.6,21.6 52.6,30 46.8,30 56.2,18.2"/>
-          <polygon class="l-text" points="75.5,7 81.5,7 76.3,30 70.3,30"/>
-          <polygon class="l-text" points="85.5,7 91.5,7 87.5,24.6 98.5,24.6 97.2,30 80.3,30"/>
-          <line class="l-line" x1="4" y1="34.5" x2="98.5" y2="34.5" stroke-width="1.35" stroke-linecap="round"/>
-          <text class="l-sub" x="51.2" y="43.5" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="8.2" font-weight="800" letter-spacing="6.5">CLIENT</text>
-          <line class="l-line" x1="4" y1="46.2" x2="98.5" y2="46.2" stroke-width="1.35" stroke-linecap="round"/>
+    <div class="nav-wrap">
+      <a href="#top" class="brand" aria-label="Noxil Client">
+        <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path d="M4 17C2.5 15.5 5 11.5 11.5 9.2" stroke="#d4d4d8" stroke-width="1.8" stroke-linecap="square"/>
+          <circle cx="14" cy="14" r="5.6" fill="#ffffff"/>
+          <path d="M19.6 10.6C23 10.3 24.8 11.8 23.2 14.8C21.5 17.8 16 20 9.8 20.4" stroke="#ffffff" stroke-width="1.9" stroke-linecap="square"/>
         </svg>
+        <span class="brand-name">NOXIL</span>
+        <span class="brand-tag">CLIENT</span>
       </a>
 
-      <nav class="nav-links">
-        <a href="#benchmark">Benchmark</a>
-        <a href="#downloads">Download</a>
-        <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer">Discord</a>
-      </nav>
-
-      <div class="header-right">
-        <div class="theme-pill" aria-label="Theme Switcher">
-          <button class="th-btn active" data-theme-pick="celeste" style="--dot:#38bdf8;">
-            <span class="dot"></span><span>Celeste</span>
-          </button>
-          <button class="th-btn" data-theme-pick="violet" style="--dot:#a855f7;">
-            <span class="dot"></span><span>Violet</span>
-          </button>
-          <button class="th-btn" data-theme-pick="mono" style="--dot:#ffffff;">
-            <span class="dot"></span><span>Mono</span>
-          </button>
-        </div>
-        <a href="#downloads" class="nav-dl">Download</a>
+      <div class="nav-actions">
+        <a href="#how-it-works" class="nav-link">How it works</a>
+        <a href="#benchmark" class="nav-link">Benchmark</a>
+        <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer" class="nav-link">Discord</a>
+        <a href="#download-action" class="nav-dl-btn">Download</a>
       </div>
     </div>
   </header>
 
-  <main class="container">
-    <section id="downloads" class="hero">
-      <div class="pill-badge">
-        <span class="live"></span>
-        <span>NoxilClient • Build v1.3</span>
+  <main id="top">
+    <section class="hero">
+      <div class="hero-block">
+        <div class="kicker">MINECRAFT LAUNCHER &bull; JAVA 1.21.11 &bull; WINDOWS</div>
+
+        <h1>
+          Pull up a log.<br />
+          Your friends are waiting.
+        </h1>
+
+        <p class="hero-desc">
+          Noxil puts your party around a campfire before you play. When the leader presses Play, every launcher in the party starts and joins the same server or world.
+        </p>
+
+        <div class="hero-btns" id="download-action">
+          <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer" class="btn-primary-sq">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+              <path d="M21 15v4H3v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span>Download for Windows</span>
+            <span class="ver">v1.3</span>
+          </a>
+
+          <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer" class="btn-secondary-sq">
+            Join the Discord
+          </a>
+        </div>
       </div>
 
-      <h1>
-        Smooth Gameplay,
-        <span class="grad">Built for High FPS.</span>
-      </h1>
-
-      <p>
-        Rounded glass UI, instant profile switching, toggleable HUD mods, and clean performance across every session.
-      </p>
-
-      <div class="cta-row">
-        <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer" class="btn-main">
-          <div class="btn-txt">
-            <span>Download for Linux</span>
-            <small>v1.3 • x86_64 .ZIP</small>
-          </div>
-        </a>
-        <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer" class="btn-sec">
-          <div class="btn-txt">
-            <span>Download for Windows</span>
-            <small>v1.3 • 64-bit .EXE</small>
-          </div>
-        </a>
+      <div class="status-strip">
+        <span class="status-led"></span>
+        <span><strong>0</strong> <span class="muted">online</span></span>
+        <span><strong>0</strong> <span class="muted">playing</span></span>
+        <span><strong>0</strong> <span class="muted">parties</span></span>
       </div>
     </section>
 
-    <section id="benchmark" class="sec">
-      <div class="sec-header">
-        <div>
-          <div class="eyebrow">Frame Rate Benchmark</div>
-          <h2 class="sec-h2">NoxilClient vs. Other Clients</h2>
+    <section id="how-it-works" class="sec-sq">
+      <div class="panel-sq">
+        <div class="panel-head">
+          <div>
+            <div class="panel-sub">PARTY FLOW</div>
+            <h2>How Noxil Works</h2>
+          </div>
+          <div class="panel-caption">NO EXTRA LOBBIES &bull; SYNCED STARTUP</div>
         </div>
-      </div>
-
-      <div class="bench-card">
-        <div class="bench-meta">
-          <span>Higher FPS = smoother gameplay • Closest rivals: <strong>Tori Client</strong>, <strong>MillidaLauncher</strong> &amp; <strong>OneClient</strong></span>
-          <div class="bench-legend">
-            <span><i style="background:var(--accent);"></i> NoxilClient (610 FPS)</span>
-            <span><i style="background:var(--accent-2);"></i> Closest (Tori, MillidaLauncher &amp; OneClient)</span>
-            <span><i style="background:rgba(148,184,209,0.5);"></i> Others</span>
+        <div class="how-grid">
+          <div class="how-cell">
+            <h3>01 / Gather by the Fire</h3>
+            <p>Create or join a party around the campfire and check who is ready before launching.</p>
+          </div>
+          <div class="how-cell">
+            <h3>02 / Synced Launch</h3>
+            <p>When the party leader starts, everyone launches cleanly with matching game setup.</p>
+          </div>
+          <div class="how-cell">
+            <h3>03 / Jump Right In</h3>
+            <p>Connect together into the same world or server without waiting around in lobbies.</p>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div class="bench-stack" id="bench-stack"></div>
+    <section id="benchmark" class="sec-sq">
+      <div class="panel-sq">
+        <div class="panel-head">
+          <div>
+            <div class="panel-sub">FPS COMPARISON</div>
+            <h2>Client Benchmark</h2>
+          </div>
+          <div class="panel-caption">TORI &bull; MILLIDALAUNCHER &bull; ONECLIENT</div>
+        </div>
+
+        <div class="bench-list" id="bench-list"></div>
       </div>
     </section>
   </main>
 
   <footer>
-    © 2026 NoxilClient (noxilclient.github.io) • <a href="#benchmark">Benchmark</a> • <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer">Discord</a>
+    © 2026 Noxil Client &bull; <a href="#how-it-works">How it works</a> &bull; <a href="#benchmark">Benchmark</a> &bull; <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer">Discord</a>
   </footer>
 
   <script>
-    const themes = {
-      celeste: { hex: '#38bdf8', bg: '#06131f' },
-      violet:  { hex: '#a855f7', bg: '#120824' },
-      mono:    { hex: '#ffffff', bg: '#0c0c10' }
-    };
-
-    function setFavicon(hex, bg) {
-      const ring = hex === '#ffffff' ? '%23a1a1aa' : '%23ffffff';
-      const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'><rect width='36' height='36' rx='9' fill='${encodeURIComponent(bg)}'/><circle cx='18' cy='17' r='7.5' fill='${encodeURIComponent(hex)}'/><ellipse cx='18' cy='17' rx='13.5' ry='3.5' transform='rotate(-18 18 17)' fill='none' stroke='${ring}' stroke-width='1.8'/><rect x='7' y='27.5' width='22' height='1.6' rx='0.8' fill='${encodeURIComponent(hex)}'/></svg>`;
-      document.getElementById('dynamic-favicon').href = `data:image/svg+xml,${svg}`;
-    }
-
-    function applyTheme(name) {
-      const t = themes[name] || themes.celeste;
-      document.documentElement.setAttribute('data-theme', name);
-      document.body.setAttribute('data-theme', name);
-      setFavicon(t.hex, t.bg);
-      document.querySelectorAll('.th-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.themePick === name);
-      });
-      try { localStorage.setItem('noxil_bench_theme', name); } catch (_) {}
-    }
-
-    document.querySelectorAll('.th-btn').forEach(btn => {
-      btn.addEventListener('click', () => applyTheme(btn.dataset.themePick));
-    });
-
-    try {
-      const saved = localStorage.getItem('noxil_bench_theme');
-      applyTheme(saved && themes[saved] ? saved : 'celeste');
-    } catch (_) {
-      applyTheme('celeste');
-    }
-
-    const millidaPixelLogo = `<img src="image_ed0ca5.png" alt="MillidaLauncher icon" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;" onerror="this.remove(); this.parentElement.innerHTML='<svg width=&quot;44&quot; height=&quot;44&quot; viewBox=&quot;0 0 16 16&quot; style=&quot;shape-rendering:crispEdges;&quot;><rect x=&quot;2&quot; y=&quot;0&quot; width=&quot;12&quot; height=&quot;16&quot; fill=&quot;#49b63c&quot;/><rect x=&quot;0&quot; y=&quot;2&quot; width=&quot;16&quot; height=&quot;12&quot; fill=&quot;#49b63c&quot;/><rect x=&quot;2&quot; y=&quot;0&quot; width=&quot;12&quot; height=&quot;1&quot; fill=&quot;#73d465&quot;/><rect x=&quot;2&quot; y=&quot;15&quot; width=&quot;12&quot; height=&quot;1&quot; fill=&quot;#2d8225&quot;/><rect x=&quot;3&quot; y=&quot;3&quot; width=&quot;6&quot; height=&quot;2&quot; fill=&quot;#ffffff&quot;/><rect x=&quot;3&quot; y=&quot;3&quot; width=&quot;2&quot; height=&quot;9&quot; fill=&quot;#ffffff&quot;/><rect x=&quot;3&quot; y=&quot;11&quot; width=&quot;9&quot; height=&quot;2&quot; fill=&quot;#ffffff&quot;/><rect x=&quot;10&quot; y=&quot;7&quot; width=&quot;2&quot; height=&quot;6&quot; fill=&quot;#ffffff&quot;/><rect x=&quot;11&quot; y=&quot;3&quot; width=&quot;2&quot; height=&quot;2&quot; fill=&quot;#ffffff&quot;/><rect x=&quot;9&quot; y=&quot;5&quot; width=&quot;2&quot; height=&quot;2&quot; fill=&quot;#ffffff&quot;/><rect x=&quot;7&quot; y=&quot;7&quot; width=&quot;2&quot; height=&quot;2&quot; fill=&quot;#ffffff&quot;/></svg>';" />`;
-
-    const benchData = [
-      {
-        name: 'NoxilClient',
-        fps: 610,
-        chip: 'Top #1',
-        chipCls: 'best',
-        rowCls: 'noxil-best',
-        barCls: 'noxil',
-        note: 'High frame rate & clean HUD',
-        img: `<svg width="28" height="28" viewBox="0 0 36 36" fill="none">
-          <circle cx="18" cy="18" r="8" fill="var(--accent)"/>
-          <ellipse cx="18" cy="18" rx="14.5" ry="4" transform="rotate(-20 18 18)" stroke="var(--text)" stroke-width="2"/>
-        </svg>`
-      },
-      {
-        name: 'Tori Client',
-        fps: 410,
-        chip: 'Closest',
-        chipCls: 'near',
-        rowCls: 'closest-client',
-        barCls: 'near',
-        note: 'Closest rival • Lightweight build',
-        img: `<img src="image_a0e086.png" alt="Tori Client logo" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=&quot;font-weight:800;font-size:12px;color:#fff;&quot;>TORI</span>';" />`
-      },
-      {
-        name: 'MillidaLauncher',
-        fps: 398,
-        chip: 'Closest',
-        chipCls: 'near',
-        rowCls: 'closest-client',
-        avatarCls: 'millida-icon',
-        barCls: 'near',
-        note: 'Between Tori & OneClient • Multi-loader launcher',
-        img: millidaPixelLogo
-      },
-      {
-        name: 'OneClient',
-        fps: 385,
-        chip: 'Closest',
-        chipCls: 'near',
-        rowCls: 'closest-client',
-        barCls: 'near',
-        note: 'Closest rival • Streamlined client',
-        img: `<img src="image_a0e3a7.png" alt="OneClient logo" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=&quot;font-weight:800;font-size:12px;color:var(--accent-2);&quot;>ONE</span>';" />`
-      },
-      {
-        name: 'Dawn Client',
-        fps: 350,
-        chip: 'Client',
-        chipCls: 'std',
-        rowCls: '',
-        barCls: 'std',
-        note: 'PvP & mod client',
-        img: `<img src="image_a0e38a.png" alt="Dawn Client logo" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=&quot;font-weight:800;font-size:11px;color:var(--text-dim);&quot;>DAWN</span>';" />`
-      },
-      {
-        name: 'NoRisk Client',
-        fps: 325,
-        chip: 'Client',
-        chipCls: 'std',
-        rowCls: '',
-        barCls: 'std',
-        note: 'Modpack & overlay client',
-        img: `<img src="image_a0e3cc.png" alt="NoRisk Client logo" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=&quot;font-weight:800;font-size:11px;color:var(--text-dim);&quot;>NR</span>';" />`
-      },
-      {
-        name: 'Lunar Client',
-        fps: 290,
-        chip: 'Heavy',
-        chipCls: 'std',
-        rowCls: '',
-        barCls: 'std',
-        note: 'Full launcher & cosmetics suite',
-        img: `<img src="image_a0e0bd.png" alt="Lunar Client logo" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=&quot;font-weight:800;font-size:11px;color:var(--text-dim);&quot;>LUNAR</span>';" />`
-      }
-    ];
-
+    // Enhanced Code-Drawn Voxel Night Scene + Animated Campfire
     (function () {
-      const stack = document.getElementById('bench-stack');
-      const maxFps = Math.max(...benchData.map(x => x.fps));
+      const canvas = document.getElementById('world-canvas');
+      const ctx = canvas.getContext('2d');
+      let W = 0;
+      let H = 0;
+      let stars = [];
+      let sparks = [];
 
-      stack.innerHTML = benchData.map(d => {
-        const pct = Math.max(24, Math.round((d.fps / maxFps) * 100));
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = window.innerWidth;
+        H = window.innerHeight;
+        canvas.width = Math.floor(W * dpr);
+        canvas.height = Math.floor(H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        buildStars();
+      }
+
+      function buildStars() {
+        stars = [];
+        const count = Math.floor((W * H) / 9500);
+        for (let i = 0; i < count; i++) {
+          stars.push({
+            x: Math.floor(Math.random() * W),
+            y: Math.floor(Math.random() * (H * 0.56)),
+            size: Math.random() > 0.72 ? 3 : 2,
+            phase: Math.random() * Math.PI * 2,
+            speed: 0.015 + Math.random() * 0.03
+          });
+        }
+      }
+
+      function initSparks() {
+        sparks = [];
+        for (let i = 0; i < 28; i++) {
+          spawnSpark(i, true);
+        }
+      }
+
+      function spawnSpark(idx, randomHeight) {
+        const cx = W * 0.5;
+        const cy = H * 0.79;
+        sparks[idx] = {
+          x: cx + (Math.random() - 0.5) * 30,
+          y: randomHeight ? cy - Math.random() * 210 : cy - 10,
+          vx: (Math.random() - 0.5) * 0.65,
+          vy: -(0.75 + Math.random() * 1.55),
+          size: Math.random() > 0.55 ? 4 : 3,
+          life: 0.45 + Math.random() * 0.55,
+          color: Math.random() > 0.35 ? '#fb923c' : '#facc15'
+        };
+      }
+
+      function drawDetailedPine(x, baseY, scale) {
+        const px = Math.max(4, Math.round(6 * scale));
+        // Trunk
+        ctx.fillStyle = '#2d2118';
+        ctx.fillRect(Math.round(x - px * 0.6), Math.round(baseY - px * 2.2), Math.round(px * 1.2), Math.round(px * 2.2));
+
+        // Layered voxel branches
+        const layers = [
+          { cols: 7, rows: 2, offsetRows: 2, tone: '#101a19' },
+          { cols: 6, rows: 2, offsetRows: 4, tone: '#142120' },
+          { cols: 5, rows: 2, offsetRows: 6, tone: '#182826' },
+          { cols: 3, rows: 2, offsetRows: 8, tone: '#1d302e' },
+          { cols: 1, rows: 1, offsetRows: 9, tone: '#233a37' }
+        ];
+
+        for (const l of layers) {
+          const w = l.cols * px;
+          const h = l.rows * px;
+          const bx = Math.round(x - w / 2);
+          const by = Math.round(baseY - l.offsetRows * px);
+          ctx.fillStyle = l.tone;
+          ctx.fillRect(bx, by, w, h);
+          // Top highlight row
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
+          ctx.fillRect(bx, by, w, Math.max(2, Math.floor(px * 0.35)));
+        }
+      }
+
+      function drawVoxelLogBench(x, y, width, height) {
+        const bx = Math.round(x);
+        const by = Math.round(y);
+        const bw = Math.round(width);
+        const bh = Math.round(height);
+
+        // Log body
+        ctx.fillStyle = '#3b2b1e';
+        ctx.fillRect(bx, by, bw, bh);
+
+        // Bark ridges
+        ctx.fillStyle = '#291d14';
+        for (let rx = bx + 8; rx < bx + bw - 8; rx += 18) {
+          ctx.fillRect(rx, by + 6, 10, 4);
+          ctx.fillRect(rx + 5, by + 13, 9, 4);
+        }
+
+        // Top plank bevel
+        ctx.fillStyle = '#523d2c';
+        ctx.fillRect(bx, by, bw, 5);
+      }
+
+      function render(now) {
+        ctx.clearRect(0, 0, W, H);
+
+        // Sky
+        const sky = ctx.createLinearGradient(0, 0, 0, H);
+        sky.addColorStop(0, '#080b11');
+        sky.addColorStop(0.52, '#121923');
+        sky.addColorStop(1, '#192029');
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, W, H);
+
+        // Stars
+        for (const st of stars) {
+          st.phase += st.speed;
+          const alpha = 0.32 + 0.58 * (0.5 + 0.5 * Math.sin(st.phase));
+          ctx.fillStyle = `rgba(232, 240, 255, ${alpha.toFixed(2)})`;
+          ctx.fillRect(st.x, st.y, st.size, st.size);
+        }
+
+        // Blocky Moon + Soft Halo
+        const moonX = Math.round(W * 0.71);
+        const moonY = Math.round(H * 0.11);
+        ctx.fillStyle = 'rgba(220, 232, 252, 0.07)';
+        ctx.fillRect(moonX - 28, moonY - 28, 96, 96);
+        ctx.fillStyle = '#e2e8f0';
+        ctx.fillRect(moonX, moonY, 40, 40);
+        ctx.fillStyle = '#cbd5e1';
+        ctx.fillRect(moonX + 8, moonY + 10, 8, 8);
+        ctx.fillRect(moonX + 22, moonY + 22, 10, 8);
+
+        // Voxel Clouds drifting slowly
+        const drift = Math.sin(now * 0.00015) * 18;
+        ctx.fillStyle = 'rgba(30, 38, 50, 0.72)';
+        ctx.fillRect(Math.round(W * 0.17 + drift), Math.round(H * 0.14), 124, 14);
+        ctx.fillRect(Math.round(W * 0.20 + drift), Math.round(H * 0.14) - 10, 74, 10);
+
+        ctx.fillRect(Math.round(W * 0.55 - drift * 0.7), Math.round(H * 0.20), 148, 14);
+        ctx.fillRect(Math.round(W * 0.59 - drift * 0.7), Math.round(H * 0.20) - 10, 86, 10);
+
+        // Far & Mid Voxel Mountain Ridges
+        const blockStep = 32;
+        for (let x = 0; x < W + blockStep; x += blockStep) {
+          const farH = Math.round((H * 0.54 + Math.sin(x * 0.0038 + 0.8) * 58 + Math.cos(x * 0.009) * 20) / 16) * 16;
+          ctx.fillStyle = '#11171f';
+          ctx.fillRect(x, farH, blockStep + 1, H - farH);
+
+          const midH = Math.round((H * 0.62 + Math.sin(x * 0.0052 + 2.1) * 44 + Math.cos(x * 0.013) * 16) / 16) * 16;
+          ctx.fillStyle = '#151d26';
+          ctx.fillRect(x, midH, blockStep + 1, H - midH);
+        }
+
+        // Ground Clearing
+        const groundTop = Math.round(H * 0.72);
+        ctx.fillStyle = '#181f27';
+        ctx.fillRect(0, groundTop, W, H - groundTop);
+
+        // Pixel grass / dirt patches across ground
+        for (let gx = 0; gx < W; gx += 48) {
+          for (let gy = groundTop; gy < H; gy += 32) {
+            if (((gx * 13 + gy * 7) % 5) === 0) {
+              ctx.fillStyle = 'rgba(255, 255, 255, 0.025)';
+              ctx.fillRect(gx, gy, 24, 12);
+            }
+          }
+        }
+
+        // Campfire Ambient Light Pool
+        const cx = W * 0.5;
+        const cy = H * 0.79;
+        const pulse = 1 + Math.sin(now * 0.012) * 0.08;
+        const glow = ctx.createRadialGradient(cx, cy - 8, 6, cx, cy, 260 * pulse);
+        glow.addColorStop(0, 'rgba(255, 145, 38, 0.36)');
+        glow.addColorStop(0.55, 'rgba(217, 92, 24, 0.13)');
+        glow.addColorStop(1, 'rgba(24, 31, 39, 0)');
+        ctx.fillStyle = glow;
+        ctx.fillRect(cx - 280, cy - 230, 560, 330);
+
+        // Voxel Pine Forest framing left & right
+        const pines = [
+          { x: W * 0.04, y: groundTop - 10, s: 1.45 },
+          { x: W * 0.12, y: groundTop - 22, s: 1.2 },
+          { x: W * 0.21, y: groundTop - 32, s: 0.98 },
+          { x: W * 0.29, y: groundTop - 38, s: 0.82 },
+          { x: W * 0.72, y: groundTop - 36, s: 0.86 },
+          { x: W * 0.81, y: groundTop - 22, s: 1.18 },
+          { x: W * 0.90, y: groundTop - 8,  s: 1.45 },
+          { x: W * 0.97, y: groundTop + 16, s: 1.72 }
+        ];
+        for (const p of pines) {
+          drawDetailedPine(p.x, p.y, p.s);
+        }
+
+        // Foreground voxel block clusters on edges
+        ctx.fillStyle = '#0f1418';
+        ctx.fillRect(0, H - 110, 96, 110);
+        ctx.fillRect(W - 132, H - 175, 132, 175);
+        ctx.fillRect(W - 210, H - 88, 84, 88);
+
+        // Side Log Benches
+        const benchW = Math.min(216, W * 0.165);
+        const benchH = 22;
+        const benchY = Math.round(cy + 14);
+        drawVoxelLogBench(cx - benchW - 68, benchY, benchW, benchH);
+        drawVoxelLogBench(cx + 68, benchY, benchW, benchH);
+
+        // Campfire Ring Stones & Crossed Logs
+        ctx.fillStyle = '#4b515a';
+        ctx.fillRect(Math.round(cx - 34), Math.round(cy + 20), 12, 10);
+        ctx.fillRect(Math.round(cx + 22), Math.round(cy + 20), 12, 10);
+        ctx.fillRect(Math.round(cx - 18), Math.round(cy + 27), 12, 9);
+        ctx.fillRect(Math.round(cx + 6),  Math.round(cy + 27), 12, 9);
+
+        ctx.fillStyle = '#4c3322';
+        ctx.fillRect(Math.round(cx - 24), Math.round(cy + 14), 48, 10);
+        ctx.fillStyle = '#362316';
+        ctx.fillRect(Math.round(cx - 18), Math.round(cy + 8), 36, 8);
+
+        // Animated Pixel Fire
+        const f1 = Math.sin(now * 0.015) * 6;
+        const f2 = Math.cos(now * 0.021) * 5;
+        const f3 = Math.sin(now * 0.011 + 1.2) * 4;
+        const fireBase = Math.round(cy + 8);
+
+        ctx.fillStyle = '#ea580c';
+        ctx.fillRect(Math.round(cx - 18), Math.round(fireBase - 22 + f3 * 0.5), 36, 22);
+        ctx.fillStyle = '#f97316';
+        ctx.fillRect(Math.round(cx - 13), Math.round(fireBase - 40 + f1), 26, 20);
+        ctx.fillRect(Math.round(cx - 8),  Math.round(fireBase - 54 + f2), 16, 16);
+
+        ctx.fillStyle = '#facc15';
+        ctx.fillRect(Math.round(cx - 10), Math.round(fireBase - 16 + f2 * 0.4), 20, 16);
+        ctx.fillRect(Math.round(cx - 6),  Math.round(fireBase - 29 + f1 * 0.7), 12, 14);
+
+        ctx.fillStyle = '#fef9c3';
+        ctx.fillRect(Math.round(cx - 4), Math.round(fireBase - 12), 8, 10);
+
+        // Rising Sparks
+        for (let i = 0; i < sparks.length; i++) {
+          const sp = sparks[i];
+          sp.x += sp.vx + Math.sin(now * 0.005 + i) * 0.25;
+          sp.y += sp.vy;
+          sp.life -= 0.0075;
+
+          if (sp.life <= 0 || sp.y < H * 0.34) {
+            spawnSpark(i, false);
+            continue;
+          }
+
+          ctx.globalAlpha = Math.max(0, sp.life);
+          ctx.fillStyle = sp.color;
+          ctx.fillRect(Math.round(sp.x), Math.round(sp.y), sp.size, sp.size);
+        }
+        ctx.globalAlpha = 1;
+
+        requestAnimationFrame(render);
+      }
+
+      resize();
+      initSparks();
+      window.addEventListener('resize', resize);
+      requestAnimationFrame(render);
+    })();
+
+    // Benchmark with MillidaLauncher between Tori Client and OneClient
+    (function () {
+      const millidaIcon = `<img src="image_ed0ca5.png" alt="MillidaLauncher icon" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;" onerror="this.remove(); this.parentElement.innerHTML='<svg width=&quot;44&quot; height=&quot;44&quot; viewBox=&quot;0 0 16 16&quot; style=&quot;shape-rendering:crispEdges;&quot;><rect x=&quot;2&quot; y=&quot;0&quot; width=&quot;12&quot; height=&quot;16&quot; fill=&quot;#49b63c&quot;/><rect x=&quot;0&quot; y=&quot;2&quot; width=&quot;16&quot; height=&quot;12&quot; fill=&quot;#49b63c&quot;/><rect x=&quot;2&quot; y=&quot;0&quot; width=&quot;12&quot; height=&quot;1&quot; fill=&quot;#73d465&quot;/><rect x=&quot;2&quot; y=&quot;15&quot; width=&quot;12&quot; height=&quot;1&quot; fill=&quot;#2d8225&quot;/><rect x=&quot;3&quot; y=&quot;3&quot; width=&quot;6&quot; height=&quot;2&quot; fill=&quot;#ffffff&quot;/><rect x=&quot;3&quot; y=&quot;3&quot; width=&quot;2&quot; height=&quot;9&quot; fill=&quot;#ffffff&quot;/><rect x=&quot;3&quot; y=&quot;11&quot; width=&quot;9&quot; height=&quot;2&quot; fill=&quot;#ffffff&quot;/><rect x=&quot;10&quot; y=&quot;7&quot; width=&quot;2&quot; height=&quot;6&quot; fill=&quot;#ffffff&quot;/><rect x=&quot;11&quot; y=&quot;3&quot; width=&quot;2&quot; height=&quot;2&quot; fill=&quot;#ffffff&quot;/><rect x=&quot;9&quot; y=&quot;5&quot; width=&quot;2&quot; height=&quot;2&quot; fill=&quot;#ffffff&quot;/><rect x=&quot;7&quot; y=&quot;7&quot; width=&quot;2&quot; height=&quot;2&quot; fill=&quot;#ffffff&quot;/></svg>';" />`;
+
+      const clients = [
+        {
+          name: 'Noxil Client',
+          fps: 610,
+          tag: '#1',
+          tagCls: 'top',
+          rowCls: 'is-noxil',
+          sub: 'Low overhead & party launch',
+          icon: `<svg width="24" height="24" viewBox="0 0 28 28" fill="none">
+            <path d="M4 17C2.5 15.5 5 11.5 11.5 9.2" stroke="#d4d4d8" stroke-width="1.8" stroke-linecap="square"/>
+            <circle cx="14" cy="14" r="5.6" fill="#ffffff"/>
+            <path d="M19.6 10.6C23 10.3 24.8 11.8 23.2 14.8C21.5 17.8 16 20 9.8 20.4" stroke="#ffffff" stroke-width="1.9" stroke-linecap="square"/>
+          </svg>`
+        },
+        {
+          name: 'Tori Client',
+          fps: 410,
+          tag: 'RIVAL',
+          tagCls: 'rival',
+          rowCls: 'is-rival',
+          sub: 'Lightweight client build',
+          icon: `<span style="font-family:'Silkscreen',monospace;font-size:10px;color:#fff;">TORI</span>`
+        },
+        {
+          name: 'MillidaLauncher',
+          fps: 398,
+          tag: 'RIVAL',
+          tagCls: 'rival',
+          rowCls: 'is-rival',
+          iconCls: 'millida-box',
+          sub: 'Between Tori Client & OneClient',
+          icon: millidaIcon
+        },
+        {
+          name: 'OneClient',
+          fps: 385,
+          tag: 'RIVAL',
+          tagCls: 'rival',
+          rowCls: 'is-rival',
+          sub: 'Streamlined launcher build',
+          icon: `<span style="font-family:'Silkscreen',monospace;font-size:10px;color:#fff;">ONE</span>`
+        },
+        {
+          name: 'Dawn Client',
+          fps: 350,
+          tag: 'CLIENT',
+          tagCls: '',
+          rowCls: '',
+          sub: 'Mod & PvP client',
+          icon: `<span style="font-family:'Silkscreen',monospace;font-size:10px;color:#d4d4d8;">DAWN</span>`
+        },
+        {
+          name: 'NoRisk Client',
+          fps: 325,
+          tag: 'CLIENT',
+          tagCls: '',
+          rowCls: '',
+          sub: 'Modpack & HUD suite',
+          icon: `<span style="font-family:'Silkscreen',monospace;font-size:10px;color:#d4d4d8;">NR</span>`
+        },
+        {
+          name: 'Lunar Client',
+          fps: 290,
+          tag: 'HEAVY',
+          tagCls: '',
+          rowCls: '',
+          sub: 'Full cosmetics & launcher suite',
+          icon: `<span style="font-family:'Silkscreen',monospace;font-size:10px;color:#d4d4d8;">LNR</span>`
+        }
+      ];
+
+      const list = document.getElementById('bench-list');
+      const maxFps = Math.max(...clients.map(c => c.fps));
+
+      list.innerHTML = clients.map(c => {
+        const pct = Math.max(24, Math.round((c.fps / maxFps) * 100));
         return `
-          <div class="b-item ${d.rowCls}">
-            <div class="b-left">
-              <div class="b-avatar ${d.avatarCls || ''}">${d.img}</div>
+          <div class="bench-row ${c.rowCls}">
+            <div class="bench-left">
+              <div class="bench-icon ${c.iconCls || ''}">${c.icon}</div>
               <div>
-                <div class="b-title">
-                  <span>${d.name}</span>
-                  <span class="b-chip ${d.chipCls}">${d.chip}</span>
+                <div class="bench-name-line">
+                  <span>${c.name}</span>
+                  ${c.tag ? `<span class="bench-tag ${c.tagCls}">${c.tag}</span>` : ''}
                 </div>
-                <div class="b-note">${d.note}</div>
+                <div class="bench-sub">${c.sub}</div>
               </div>
             </div>
-            <div class="b-bar-bg">
-              <div class="b-bar-fill ${d.barCls}" data-pct="${pct}"></div>
+            <div class="bench-track">
+              <div class="bench-fill" data-width="${pct}"></div>
             </div>
-            <div class="b-score">${d.fps} FPS</div>
+            <div class="bench-fps">${c.fps} FPS</div>
           </div>
         `;
       }).join('');
 
       requestAnimationFrame(() => {
-        document.querySelectorAll('.b-bar-fill').forEach(el => {
-          el.style.width = `${el.dataset.pct}%`;
+        document.querySelectorAll('.bench-fill').forEach(bar => {
+          bar.style.width = `${bar.dataset.width}%`;
         });
       });
     })();
