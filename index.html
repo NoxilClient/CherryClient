@@ -3,35 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Noxil Client — Lightweight Minecraft Client &amp; Launcher</title>
-  <meta name="google-site-verification" content="C-coubP0ezr3zNbqv3HsPuMl9eZCJyWSmEqAWcMN_xg" />
-  <meta name="description" content="Noxil Client — Fast, lightweight Minecraft client and launcher built for smooth FPS, customizable HUD, and zero clutter." />
-  <meta property="og:site_name" content="noxilclient.github.io" />
-  <link rel="canonical" href="https://noxilclient.github.io/" />
-
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%2308080a'/%3E%3Ccircle cx='18' cy='18' r='7.2' fill='%23ffffff'/%3E%3Cellipse cx='18' cy='18' rx='13.6' ry='3.5' transform='rotate(-22 18 18)' fill='none' stroke='%23d4d4d8' stroke-width='1.8'/%3E%3C/svg%3E" />
+  <title>NOXIL CLIENT — Minecraft Launcher</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%230c0e12'/%3E%3Ccircle cx='12' cy='12' r='5.5' fill='%23ffffff'/%3E%3Cellipse cx='12' cy='12' rx='10' ry='2.6' transform='rotate(-20 12 12)' fill='none' stroke='%23ffffff' stroke-width='1.5'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 
   <style>
-    :root {
-      --bg: #060608;
-      --bg-card: rgba(14, 14, 18, 0.78);
-      --bg-card-solid: #0f0f13;
-      --bg-elevated: rgba(24, 24, 30, 0.85);
-      --border: rgba(255, 255, 255, 0.1);
-      --border-bright: rgba(255, 255, 255, 0.28);
-      --text: #ffffff;
-      --text-dim: #a1a1aa;
-      --text-mute: #63636e;
-      --discord: #5865f2;
-    }
-
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      border-radius: 0 !important;
     }
 
     html {
@@ -39,17 +22,15 @@
     }
 
     body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.55;
-      overflow-x: hidden;
+      font-family: 'JetBrains Mono', monospace;
+      background-color: #090b0f;
+      color: #ffffff;
       min-height: 100vh;
-      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      -webkit-font-smoothing: none;
     }
 
-    /* Falling Stars Canvas */
-    #falling-stars {
+    #scene-canvas {
       position: fixed;
       inset: 0;
       width: 100%;
@@ -58,36 +39,31 @@
       pointer-events: none;
     }
 
-    /* Subtle architectural grid overlay */
-    .grid-backdrop {
+    .scene-overlay {
       position: fixed;
       inset: 0;
-      z-index: 0;
+      z-index: 1;
       pointer-events: none;
-      background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-      background-size: 72px 72px;
-      mask-image: radial-gradient(ellipse 80% 65% at 50% 20%, #000 30%, transparent 100%);
-      -webkit-mask-image: radial-gradient(ellipse 80% 65% at 50% 20%, #000 30%, transparent 100%);
+      background:
+        linear-gradient(180deg, rgba(6, 8, 12, 0.52) 0%, rgba(8, 10, 14, 0.25) 48%, rgba(6, 8, 12, 0.68) 100%),
+        radial-gradient(circle at 50% 74%, rgba(255, 130, 40, 0.14), transparent 45%);
     }
 
-    /* Top Navigation */
     header {
       position: sticky;
       top: 0;
-      z-index: 50;
-      background: rgba(6, 6, 8, 0.82);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border);
+      z-index: 20;
+      height: 68px;
+      background: rgba(10, 12, 16, 0.72);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    .nav-shell {
-      max-width: 1200px;
+    .nav-inner {
+      max-width: 1240px;
+      height: 100%;
       margin: 0 auto;
-      height: 72px;
-      padding: 0 24px;
+      padding: 0 32px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -99,898 +75,546 @@
       align-items: center;
       gap: 12px;
       text-decoration: none;
-      color: var(--text);
-    }
-
-    .brand-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: #ffffff;
-      color: #060608;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-
-    .brand-name {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.08rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-
-    .nav-center {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-    }
-
-    .nav-center a {
-      font-size: 0.88rem;
-      font-weight: 500;
-      color: var(--text-dim);
-      text-decoration: none;
-      transition: color 0.16s ease;
-    }
-
-    .nav-center a:hover {
       color: #ffffff;
+    }
+
+    .brand-title {
+      font-family: 'Silkscreen', monospace;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+    }
+
+    .brand-sub {
+      font-size: 0.65rem;
+      letter-spacing: 0.26em;
+      color: rgba(255, 255, 255, 0.68);
+      margin-left: -4px;
     }
 
     .nav-right {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 22px;
     }
 
-    .btn-ghost {
-      padding: 8px 14px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: transparent;
-      color: var(--text);
-      font-size: 0.84rem;
-      font-weight: 600;
+    .nav-link {
+      color: rgba(255, 255, 255, 0.78);
       text-decoration: none;
-      transition: border-color 0.16s ease, background 0.16s ease;
+      font-size: 0.86rem;
+      transition: color 0.14s ease;
     }
 
-    .btn-ghost:hover {
-      border-color: var(--border-bright);
-      background: rgba(255, 255, 255, 0.05);
+    .nav-link:hover {
+      color: #ffffff;
     }
 
-    .btn-solid {
+    .nav-dl-box {
       padding: 8px 16px;
-      border-radius: 8px;
-      border: 1px solid #ffffff;
-      background: #ffffff;
-      color: #060608;
-      font-size: 0.84rem;
-      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      background: rgba(12, 14, 18, 0.85);
+      color: #ffffff;
       text-decoration: none;
-      transition: opacity 0.16s ease, transform 0.16s ease;
+      font-size: 0.82rem;
+      font-weight: 700;
+      transition: background 0.14s ease, color 0.14s ease;
     }
 
-    .btn-solid:hover {
-      opacity: 0.92;
-      transform: translateY(-1px);
+    .nav-dl-box:hover {
+      background: #ffffff;
+      color: #090b0f;
     }
 
-    /* Main Wrapper */
-    .wrap {
+    main {
       position: relative;
       z-index: 2;
-      max-width: 1200px;
+      max-width: 1240px;
       margin: 0 auto;
-      padding: 0 24px;
+      padding: 0 32px;
     }
 
-    /* Hero Section — Original Split Editorial + Interactive HUD Preview */
     .hero {
-      padding: 76px 0 88px;
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 48px;
-      align-items: center;
+      min-height: calc(100vh - 68px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 58px 0 34px;
     }
 
-    .hero-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.74rem;
-      color: var(--text-dim);
-      padding: 6px 12px;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
-      margin-bottom: 24px;
+    .hero-top {
+      max-width: 780px;
     }
 
-    .hero-tag span.badge {
-      background: #ffffff;
-      color: #060608;
+    .meta-line {
+      font-size: 0.72rem;
       font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 4px;
-      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.76);
+      margin-bottom: 18px;
     }
 
     .hero h1 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(2.8rem, 5.2vw, 4.5rem);
+      font-family: 'Silkscreen', monospace;
+      font-size: clamp(2.2rem, 4.9vw, 4.05rem);
+      line-height: 1.12;
       font-weight: 700;
-      line-height: 1.02;
-      letter-spacing: -0.04em;
+      color: #ffffff;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.75);
       margin-bottom: 20px;
     }
 
-    .hero h1 span {
-      color: var(--text-dim);
-    }
-
-    .hero-lead {
-      font-size: 1.04rem;
-      color: var(--text-dim);
-      max-width: 500px;
-      margin-bottom: 32px;
-    }
-
-    .hero-buttons {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 32px;
-    }
-
-    .cta-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 14px 24px;
-      border-radius: 10px;
-      background: #ffffff;
-      color: #060608;
-      font-weight: 700;
+    .hero-copy {
+      max-width: 540px;
       font-size: 0.92rem;
-      text-decoration: none;
-      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.82);
+      margin-bottom: 28px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
     }
 
-    .cta-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 30px rgba(255, 255, 255, 0.14);
-    }
-
-    .cta-secondary {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      padding: 14px 20px;
-      border-radius: 10px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      color: #ffffff;
-      font-weight: 600;
-      font-size: 0.9rem;
-      text-decoration: none;
-      transition: border-color 0.16s ease, background 0.16s ease;
-    }
-
-    .cta-secondary:hover {
-      border-color: var(--border-bright);
-      background: var(--bg-elevated);
-    }
-
-    .hero-metrics {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-      padding-top: 24px;
-      border-top: 1px solid var(--border);
-    }
-
-    .metric strong {
-      display: block;
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.35rem;
-      font-weight: 700;
-      color: #ffffff;
-    }
-
-    .metric span {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      color: var(--text-mute);
-    }
-
-    /* Interactive Noxil HUD Preview Panel */
-    .hud-window {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      overflow: hidden;
-      backdrop-filter: blur(18px);
-      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.75);
-    }
-
-    .hud-bar {
-      padding: 13px 18px;
-      background: rgba(255, 255, 255, 0.03);
-      border-bottom: 1px solid var(--border);
+    .cta-group {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      color: var(--text-dim);
-    }
-
-    .hud-dots {
-      display: flex;
-      gap: 6px;
-    }
-
-    .hud-dots i {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.22);
-      display: block;
-    }
-
-    .hud-stage {
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    /* Simulated In-Game HUD Readout */
-    .hud-preview-screen {
-      position: relative;
-      border-radius: 12px;
-      padding: 18px;
-      min-height: 168px;
-      background:
-        radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.08), transparent 55%),
-        #09090c;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      flex-wrap: wrap;
       gap: 14px;
     }
 
-    .hud-widgets {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .hud-chip {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      padding: 6px 10px;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: #ffffff;
-      transition: opacity 0.18s ease, transform 0.18s ease;
-    }
-
-    .hud-chip.hidden {
-      opacity: 0.22;
-      text-decoration: line-through;
-    }
-
-    .hud-keystrokes {
-      align-self: flex-end;
-      display: grid;
-      grid-template-columns: repeat(3, 30px);
-      gap: 4px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.68rem;
-      font-weight: 700;
-      transition: opacity 0.18s ease;
-    }
-
-    .hud-keystrokes.hidden {
-      opacity: 0.2;
-    }
-
-    .hud-keystrokes span {
-      height: 28px;
-      border-radius: 5px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      display: grid;
-      place-items: center;
-    }
-
-    .hud-keystrokes span.empty {
-      background: transparent;
-      border-color: transparent;
-    }
-
-    .hud-toggles {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-    }
-
-    .toggle-btn {
-      display: flex;
+    .btn-white-square {
+      display: inline-flex;
       align-items: center;
-      justify-content: space-between;
-      padding: 10px 12px;
-      border-radius: 9px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border);
-      color: var(--text);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.74rem;
-      cursor: pointer;
-      transition: border-color 0.15s ease, background 0.15s ease;
-    }
-
-    .toggle-btn:hover {
-      border-color: var(--border-bright);
-    }
-
-    .toggle-btn .state {
-      font-size: 0.66rem;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 4px;
+      gap: 10px;
+      padding: 14px 22px;
       background: #ffffff;
-      color: #060608;
-    }
-
-    .toggle-btn.off .state {
-      background: rgba(255, 255, 255, 0.1);
-      color: var(--text-dim);
-    }
-
-    /* Sections */
-    .sec {
-      padding: 84px 0;
-      border-top: 1px solid var(--border);
-    }
-
-    .sec-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      flex-wrap: wrap;
-      gap: 16px;
-      margin-bottom: 36px;
-    }
-
-    .sec-label {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--text-mute);
-      margin-bottom: 8px;
-    }
-
-    .sec-heading {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+      color: #090b0f;
+      border: 2px solid #ffffff;
+      text-decoration: none;
+      font-size: 0.88rem;
       font-weight: 700;
-      letter-spacing: -0.03em;
+      transition: transform 0.12s ease, opacity 0.12s ease;
     }
 
-    /* Bento Grid for Features */
-    .bento {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 16px;
-    }
-
-    .bento-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 26px;
-      backdrop-filter: blur(12px);
-      transition: border-color 0.18s ease, transform 0.18s ease;
-    }
-
-    .bento-card:hover {
-      border-color: var(--border-bright);
+    .btn-white-square:hover {
       transform: translateY(-2px);
+      opacity: 0.94;
     }
 
-    .span-7 { grid-column: span 7; }
-    .span-5 { grid-column: span 5; }
-    .span-4 { grid-column: span 4; }
-
-    .bento-num {
-      font-family: 'JetBrains Mono', monospace;
+    .btn-white-square .ver-tag {
       font-size: 0.72rem;
-      color: var(--text-mute);
-      margin-bottom: 14px;
+      opacity: 0.65;
+      font-weight: 500;
     }
 
-    .bento-card h3 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.2rem;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-
-    .bento-card p {
-      font-size: 0.9rem;
-      color: var(--text-dim);
-    }
-
-    /* Download Row */
-    .platforms {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-
-    .plat-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .plat-card.recommended {
-      border-color: #ffffff;
-      background: rgba(255, 255, 255, 0.04);
-    }
-
-    .plat-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 8px;
-    }
-
-    .plat-head h3 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.2rem;
-      font-weight: 700;
-    }
-
-    .plat-ext {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
-      padding: 3px 8px;
-      border-radius: 5px;
-      background: rgba(255, 255, 255, 0.1);
-      color: #ffffff;
-    }
-
-    .plat-card p {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.76rem;
-      color: var(--text-dim);
-    }
-
-    .plat-btn {
+    .btn-dark-square {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 12px 16px;
-      border-radius: 9px;
-      background: #ffffff;
-      color: #060608;
-      font-weight: 700;
-      font-size: 0.86rem;
-      text-decoration: none;
-      transition: opacity 0.16s ease;
-    }
-
-    .plat-btn:hover {
-      opacity: 0.9;
-    }
-
-    /* Security / Privacy Strip */
-    .privacy-panel {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 28px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 20px;
-    }
-
-    .privacy-panel h3 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.15rem;
-      margin-bottom: 4px;
-    }
-
-    .privacy-panel p {
-      font-size: 0.88rem;
-      color: var(--text-dim);
-      max-width: 660px;
-    }
-
-    footer {
-      position: relative;
-      z-index: 2;
-      border-top: 1px solid var(--border);
-      padding: 32px 24px 44px;
-      text-align: center;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      color: var(--text-mute);
-    }
-
-    footer a {
-      color: var(--text-dim);
-      text-decoration: none;
-    }
-
-    footer a:hover {
+      padding: 14px 24px;
+      background: rgba(12, 14, 18, 0.86);
       color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.55);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 700;
+      transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
     }
 
-    @media (max-width: 980px) {
-      .hero { grid-template-columns: 1fr; padding-top: 48px; }
-      .nav-center { display: none; }
-      .span-7, .span-5, .span-4 { grid-column: span 12; }
+    .btn-dark-square:hover {
+      transform: translateY(-2px);
+      border-color: #ffffff;
+      background: rgba(22, 26, 34, 0.94);
     }
 
-    @media (max-width: 720px) {
-      .platforms { grid-template-columns: 1fr; }
-      .hero-metrics { grid-template-columns: 1fr; }
+    .status-box {
+      align-self: flex-start;
+      margin-top: 72px;
+      padding: 12px 18px;
+      background: rgba(10, 12, 16, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.82rem;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
+      display: inline-block;
+    }
+
+    .status-box strong {
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .status-box span.dim {
+      color: rgba(255, 255, 255, 0.68);
+    }
+
+    /* How it works section */
+    .how-sec {
+      padding: 80px 0 96px;
+    }
+
+    .how-box {
+      background: rgba(10, 12, 16, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 32px;
+    }
+
+    .how-box h2 {
+      font-family: 'Silkscreen', monospace;
+      font-size: 1.5rem;
+      margin-bottom: 18px;
+    }
+
+    .how-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .how-card {
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(18, 21, 28, 0.8);
+      padding: 20px;
+    }
+
+    .how-card h3 {
+      font-family: 'Silkscreen', monospace;
+      font-size: 0.92rem;
+      margin-bottom: 8px;
+    }
+
+    .how-card p {
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.74);
+      line-height: 1.55;
+    }
+
+    @media (max-width: 820px) {
+      .how-grid { grid-template-columns: 1fr; }
+      .nav-right { gap: 12px; }
     }
   </style>
 </head>
 <body>
-  <canvas id="falling-stars"></canvas>
-  <div class="grid-backdrop"></div>
+  <canvas id="scene-canvas"></canvas>
+  <div class="scene-overlay"></div>
 
   <header>
-    <div class="nav-shell">
+    <div class="nav-inner">
       <a href="#top" class="brand" aria-label="Noxil Client">
-        <span class="brand-icon">
-          <!-- Noxil Saturn Logo -->
-          <svg width="22" height="22" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-            <path d="M5.5 21.5C3.5 19.5 6.5 14.5 15 11.5" stroke="#52525b" stroke-width="2.2" stroke-linecap="round"/>
-            <circle cx="18" cy="18" r="7.2" fill="#060608"/>
-            <path d="M25.2 13.4C29.5 13 31.8 15 29.8 18.8C27.6 22.6 20.5 25.5 12.5 26" stroke="#060608" stroke-width="2.4" stroke-linecap="round"/>
-          </svg>
-        </span>
-        <span class="brand-name">Noxil Client</span>
+        <!-- Noxil Saturn Pixel-Clean Mark -->
+        <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path d="M4 17C2.5 15.5 5 11.5 11.5 9.2" stroke="#d4d4d8" stroke-width="1.8" stroke-linecap="square"/>
+          <circle cx="14" cy="14" r="5.6" fill="#ffffff"/>
+          <path d="M19.6 10.6C23 10.3 24.8 11.8 23.2 14.8C21.5 17.8 16 20 9.8 20.4" stroke="#ffffff" stroke-width="1.9" stroke-linecap="square"/>
+        </svg>
+        <span class="brand-title">NOXIL</span>
+        <span class="brand-sub">CLIENT</span>
       </a>
 
-      <nav class="nav-center" aria-label="Primary">
-        <a href="#features">Features</a>
-        <a href="#download">Download</a>
-        <a href="#privacy">Security &amp; Privacy</a>
-      </nav>
-
       <div class="nav-right">
-        <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer" class="btn-ghost">Discord</a>
-        <a href="#download" class="btn-solid">Download v1.3</a>
+        <a href="#how-it-works" class="nav-link">How it works</a>
+        <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer" class="nav-link">Discord</a>
+        <a href="#download-action" class="nav-dl-box">Download</a>
       </div>
     </div>
   </header>
 
-  <main id="top" class="wrap">
-    <!-- Hero -->
+  <main id="top">
     <section class="hero">
-      <div>
-        <div class="hero-tag">
-          <span class="badge">v1.3</span>
-          <span>Minecraft 1.21.11 &amp; 1.16.5 • Permanent Identity</span>
-        </div>
+      <div class="hero-top">
+        <div class="meta-line">MINECRAFT LAUNCHER &bull; JAVA 1.21.11 &bull; WINDOWS</div>
 
         <h1>
-          Clean FPS.<br />
-          <span>Zero Launcher Bloat.</span>
+          Pull up a log.<br />
+          Your friends are waiting.
         </h1>
 
-        <p class="hero-lead">
-          Noxil Client is a lightweight Minecraft client and launcher designed for high frame stability, instant startup, and a distraction-free in-game HUD.
+        <p class="hero-copy">
+          Noxil puts your party around a campfire before you play. When the leader presses Play, every launcher in the party starts and joins the same server or world.
         </p>
 
-        <div class="hero-buttons">
-          <a href="#download" class="cta-primary" id="main-dl-btn">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+        <div class="cta-group" id="download-action">
+          <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer" class="btn-white-square">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+              <path d="M21 15v4H3v-4"/>
               <polyline points="7 10 12 15 17 10"/>
               <line x1="12" y1="15" x2="12" y2="3"/>
             </svg>
-            <span id="main-dl-text">Download for Windows</span>
+            <span>Download for Windows</span>
+            <span class="ver-tag">v1.3</span>
           </a>
 
-          <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer" class="cta-secondary">
-            <span>Join Discord</span>
+          <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer" class="btn-dark-square">
+            Join the Discord
           </a>
         </div>
-
-        <div class="hero-metrics">
-          <div class="metric">
-            <strong>1.21.11 &amp; 1.16.5</strong>
-            <span>Supported Versions</span>
-          </div>
-          <div class="metric">
-            <strong>0 / 62</strong>
-            <span>VirusTotal Clean</span>
-          </div>
-          <div class="metric">
-            <strong>Right Shift</strong>
-            <span>Instant Mod Menu</span>
-          </div>
-        </div>
       </div>
 
-      <!-- Interactive HUD Preview -->
-      <div class="hud-window">
-        <div class="hud-bar">
-          <div class="hud-dots"><i></i><i></i><i></i></div>
-          <span>NOXIL HUD PREVIEW • CLICK TO TOGGLE</span>
-        </div>
-
-        <div class="hud-stage">
-          <div class="hud-preview-screen">
-            <div class="hud-widgets">
-              <div class="hud-chip" id="w-fps">FPS: 480</div>
-              <div class="hud-chip" id="w-ping">PING: 18 ms</div>
-              <div class="hud-chip" id="w-coords">XYZ: 142 / 68 / -310</div>
-            </div>
-
-            <div class="hud-keystrokes" id="w-keys">
-              <span class="empty"></span><span>W</span><span class="empty"></span>
-              <span>A</span><span>S</span><span>D</span>
-            </div>
-          </div>
-
-          <div class="hud-toggles">
-            <button class="toggle-btn" data-target="w-fps">
-              <span>FPS Counter</span>
-              <span class="state">ON</span>
-            </button>
-            <button class="toggle-btn" data-target="w-ping">
-              <span>Ping Display</span>
-              <span class="state">ON</span>
-            </button>
-            <button class="toggle-btn" data-target="w-coords">
-              <span>Coordinates</span>
-              <span class="state">ON</span>
-            </button>
-            <button class="toggle-btn" data-target="w-keys">
-              <span>Keystrokes</span>
-              <span class="state">ON</span>
-            </button>
-          </div>
-        </div>
+      <div class="status-box">
+        <span class="status-dot"></span>
+        <span><strong>0</strong> <span class="dim">online</span></span>
+        <span><strong>0</strong> <span class="dim">playing</span></span>
+        <span><strong>0</strong> <span class="dim">parties</span></span>
       </div>
     </section>
 
-    <!-- Bento Features -->
-    <section id="features" class="sec">
-      <div class="sec-top">
-        <div>
-          <div class="sec-label">Architecture &amp; Suite</div>
-          <h2 class="sec-heading">Built Around Performance</h2>
-        </div>
-      </div>
-
-      <div class="bento">
-        <div class="bento-card span-7">
-          <div class="bento-num">01 / FRAME PACING</div>
-          <h3>Consistent FPS &amp; Fast Launch</h3>
-          <p>Stripped of heavy background services and bloated overlays so your hardware focuses strictly on rendering frames smoothly during intense PvP fights.</p>
-        </div>
-
-        <div class="bento-card span-5">
-          <div class="bento-num">02 / INTERFACE</div>
-          <h3>Right-Shift HUD Editor</h3>
-          <p>Drag, resize, and toggle every module directly on screen without digging through nested menus.</p>
-        </div>
-
-        <div class="bento-card span-4">
-          <div class="bento-num">03 / COSMETICS</div>
-          <h3>Custom Capes &amp; Skins</h3>
-          <p>Equip animated Noxil capes visible to every player using Noxil Client.</p>
-        </div>
-
-        <div class="bento-card span-4">
-          <div class="bento-num">04 / AUDIO</div>
-          <h3>Built-in Music Player</h3>
-          <p>Switch tracks and control volume right inside the client overlay without alt-tabbing.</p>
-        </div>
-
-        <div class="bento-card span-4">
-          <div class="bento-num">05 / ACCOUNTS</div>
-          <h3>Microsoft OAuth Switcher</h3>
-          <p>Log in through official Microsoft authentication and swap profiles in a single click.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Download Section -->
-    <section id="download" class="sec">
-      <div class="sec-top">
-        <div>
-          <div class="sec-label">Releases</div>
-          <h2 class="sec-heading">Download Noxil Client v1.3</h2>
-        </div>
-      </div>
-
-      <div class="platforms">
-        <div class="plat-card" id="card-win">
-          <div>
-            <div class="plat-head">
-              <h3>Windows 10 / 11</h3>
-              <span class="plat-ext">.EXE</span>
-            </div>
-            <p>NoxilClient-Setup-1.3-win64.exe • 64-bit Installer</p>
+    <section id="how-it-works" class="how-sec">
+      <div class="how-box">
+        <h2>How Noxil Works</h2>
+        <div class="how-grid">
+          <div class="how-card">
+            <h3>01 / Gather by the Fire</h3>
+            <p>Create or join a party around the campfire and check who is ready before launching.</p>
           </div>
-          <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer" class="plat-btn">Download for Windows</a>
-        </div>
-
-        <div class="plat-card" id="card-linux">
-          <div>
-            <div class="plat-head">
-              <h3>Linux x86_64</h3>
-              <span class="plat-ext">.ZIP</span>
-            </div>
-            <p>noxilclient-1.3-linux-x64.zip • Portable Archive</p>
+          <div class="how-card">
+            <h3>02 / Synced Launch</h3>
+            <p>When the party leader starts, everyone launches cleanly with matching game setup.</p>
           </div>
-          <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer" class="plat-btn">Download for Linux</a>
-        </div>
-
-        <div class="plat-card" id="card-mac">
-          <div>
-            <div class="plat-head">
-              <h3>macOS Universal</h3>
-              <span class="plat-ext">.DMG</span>
-            </div>
-            <p>NoxilClient-1.3-universal.dmg • Apple Silicon &amp; Intel</p>
+          <div class="how-card">
+            <h3>03 / Jump Right In</h3>
+            <p>Connect together into the same world or server without waiting around in lobbies.</p>
           </div>
-          <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer" class="plat-btn">Download for macOS</a>
         </div>
-      </div>
-    </section>
-
-    <!-- Privacy -->
-    <section id="privacy" class="sec" style="padding-bottom:68px;">
-      <div class="privacy-panel">
-        <div>
-          <h3>Official Login &amp; Zero Tracking</h3>
-          <p>
-            Noxil Client uses official Microsoft OAuth authentication, keeps session credentials encrypted locally on your device, and ships with zero ads or telemetry.
-          </p>
-        </div>
-        <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer" class="btn-ghost">Official Discord</a>
       </div>
     </section>
   </main>
 
-  <footer>
-    © 2026 Noxil Client (noxilclient.github.io) • <a href="#features">Features</a> • <a href="#download">Download</a> • <a href="#privacy">Privacy</a> • <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer">Discord</a>
-  </footer>
-
   <script>
-    // Falling Stars Animation (dark & white theme)
+    // Code-drawn Voxel Campfire Night Landscape + Animated Campfire
     (function () {
-      const canvas = document.getElementById('falling-stars');
+      const canvas = document.getElementById('scene-canvas');
       const ctx = canvas.getContext('2d');
-      let w = 0;
-      let h = 0;
+      let W = 0;
+      let H = 0;
       let stars = [];
+      let sparks = [];
 
       function resize() {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        w = window.innerWidth;
-        h = window.innerHeight;
-        canvas.width = Math.floor(w * dpr);
-        canvas.height = Math.floor(h * dpr);
+        W = window.innerWidth;
+        H = window.innerHeight;
+        canvas.width = Math.floor(W * dpr);
+        canvas.height = Math.floor(H * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        initStars();
       }
 
-      function populate() {
-        const total = Math.min(200, Math.max(95, Math.floor((w * h) / 9000)));
+      function initStars() {
         stars = [];
-        for (let i = 0; i < total; i++) {
-          const z = Math.random();
+        const n = Math.floor((W * H) / 11000);
+        for (let i = 0; i < n; i++) {
           stars.push({
-            x: Math.random() * w,
-            y: Math.random() * h,
-            r: 0.55 + z * 1.55,
-            vy: 0.16 + z * 0.68,
-            vx: (Math.random() - 0.5) * 0.1,
-            alpha: 0.22 + z * 0.72,
+            x: Math.floor(Math.random() * W),
+            y: Math.floor(Math.random() * (H * 0.52)),
+            s: Math.random() > 0.78 ? 3 : 2,
             phase: Math.random() * Math.PI * 2,
-            twinkle: 0.01 + Math.random() * 0.022,
-            halo: z > 0.8
+            speed: 0.015 + Math.random() * 0.03
           });
         }
       }
 
-      function tick() {
-        ctx.clearRect(0, 0, w, h);
-        for (let i = 0; i < stars.length; i++) {
-          const s = stars[i];
-          s.y += s.vy;
-          s.x += s.vx;
-          s.phase += s.twinkle;
-
-          if (s.y - s.r > h) {
-            s.y = -s.r - 4;
-            s.x = Math.random() * w;
-          }
-          if (s.x > w + 4) s.x = -4;
-          if (s.x < -4) s.x = w + 4;
-
-          const a = Math.min(1, s.alpha * (0.74 + 0.26 * Math.sin(s.phase)));
-
-          if (s.halo) {
-            ctx.beginPath();
-            ctx.arc(s.x, s.y, s.r * 2.6, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(255, 255, 255, ${a * 0.12})`;
-            ctx.fill();
-          }
-
-          ctx.beginPath();
-          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(255, 255, 255, ${a})`;
-          ctx.fill();
+      function initSparks() {
+        sparks = [];
+        for (let i = 0; i < 22; i++) {
+          resetSpark(i, true);
         }
-        requestAnimationFrame(tick);
+      }
+
+      function resetSpark(idx, randomY) {
+        const cx = W * 0.5;
+        const cy = H * 0.79;
+        sparks[idx] = {
+          x: cx + (Math.random() - 0.5) * 26,
+          y: randomY ? cy - Math.random() * 190 : cy - 12,
+          vx: (Math.random() - 0.5) * 0.55,
+          vy: -(0.7 + Math.random() * 1.4),
+          size: Math.random() > 0.5 ? 4 : 3,
+          life: Math.random(),
+          color: Math.random() > 0.4 ? '#ff8c24' : '#ffbe44'
+        };
+      }
+
+      function drawVoxelTree(x, baseY, scale, shade) {
+        const b = Math.max(4, Math.round(6 * scale));
+        // Trunk
+        ctx.fillStyle = shade.trunk;
+        ctx.fillRect(x - b * 0.5, baseY - b * 2, b, b * 2);
+
+        // Tiered blocky pine foliage
+        const tiers = [
+          { w: 5, h: 2, yOff: 3 },
+          { w: 4, h: 2, yOff: 5 },
+          { w: 3, h: 2, yOff: 7 },
+          { w: 2, h: 2, yOff: 9 }
+        ];
+        for (const t of tiers) {
+          ctx.fillStyle = shade.leaf;
+          const tw = t.w * b;
+          const th = t.h * b;
+          ctx.fillRect(Math.round(x - tw / 2), Math.round(baseY - t.yOff * b), tw, th);
+        }
+      }
+
+      function drawScene(time) {
+        ctx.clearRect(0, 0, W, H);
+
+        // 1. Night sky gradient
+        const sky = ctx.createLinearGradient(0, 0, 0, H);
+        sky.addColorStop(0, '#090c12');
+        sky.addColorStop(0.55, '#131922');
+        sky.addColorStop(1, '#1a2028');
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, W, H);
+
+        // 2. Pixel stars
+        for (const st of stars) {
+          st.phase += st.speed;
+          const op = 0.35 + 0.55 * (0.5 + 0.5 * Math.sin(st.phase));
+          ctx.fillStyle = `rgba(235, 242, 255, ${op.toFixed(2)})`;
+          ctx.fillRect(st.x, st.y, st.s, st.s);
+        }
+
+        // 3. Blocky moon top-right-center
+        const moonX = Math.round(W * 0.71);
+        const moonY = Math.round(H * 0.11);
+        ctx.fillStyle = 'rgba(220, 232, 250, 0.08)';
+        ctx.fillRect(moonX - 24, moonY - 24, 88, 88);
+        ctx.fillStyle = '#dde5f0';
+        ctx.fillRect(moonX, moonY, 40, 40);
+
+        // 4. Blocky distant clouds
+        ctx.fillStyle = 'rgba(28, 35, 46, 0.65)';
+        ctx.fillRect(Math.round(W * 0.18), Math.round(H * 0.14), 120, 14);
+        ctx.fillRect(Math.round(W * 0.21), Math.round(H * 0.14) - 10, 72, 10);
+        ctx.fillRect(Math.round(W * 0.56), Math.round(H * 0.20), 140, 14);
+        ctx.fillRect(Math.round(W * 0.60), Math.round(H * 0.20) - 10, 84, 10);
+
+        // 5. Stepped / voxel hills
+        const stepW = 36;
+        const horizonY = Math.round(H * 0.64);
+        for (let gx = 0; gx < W + stepW; gx += stepW) {
+          const wave = Math.sin(gx * 0.0045) * 42 + Math.cos(gx * 0.011) * 18;
+          const hillTop = Math.round((horizonY - 52 + wave) / 14) * 14;
+          ctx.fillStyle = '#141b22';
+          ctx.fillRect(gx, hillTop, stepW + 1, H - hillTop);
+        }
+
+        // Foreground clearing & ground
+        const groundY = Math.round(H * 0.73);
+        ctx.fillStyle = '#181e24';
+        ctx.fillRect(0, groundY, W, H - groundY);
+
+        // Warm clearing circle around campfire
+        const cx = W * 0.5;
+        const cy = H * 0.79;
+        const fireGlow = ctx.createRadialGradient(cx, cy - 10, 8, cx, cy, 240);
+        fireGlow.addColorStop(0, 'rgba(255, 145, 45, 0.34)');
+        fireGlow.addColorStop(0.55, 'rgba(180, 85, 25, 0.12)');
+        fireGlow.addColorStop(1, 'rgba(24, 30, 36, 0)');
+        ctx.fillStyle = fireGlow;
+        ctx.fillRect(cx - 260, cy - 220, 520, 320);
+
+        // 6. Blocky pine trees along left & right valley
+        const treeCols = [
+          { x: W * 0.05, y: groundY - 12, s: 1.35 },
+          { x: W * 0.13, y: groundY - 22, s: 1.15 },
+          { x: W * 0.22, y: groundY - 30, s: 0.95 },
+          { x: W * 0.30, y: groundY - 36, s: 0.8 },
+          { x: W * 0.72, y: groundY - 34, s: 0.85 },
+          { x: W * 0.81, y: groundY - 22, s: 1.15 },
+          { x: W * 0.91, y: groundY - 8,  s: 1.45 },
+          { x: W * 0.97, y: groundY + 18, s: 1.7 }
+        ];
+        for (const tr of treeCols) {
+          drawVoxelTree(tr.x, tr.y, tr.s, {
+            trunk: '#2c221b',
+            leaf: '#131d1c'
+          });
+        }
+
+        // Foreground dark voxel blocks on bottom-right edge
+        ctx.fillStyle = '#101518';
+        ctx.fillRect(W - 140, H - 180, 140, 180);
+        ctx.fillRect(W - 220, H - 95, 90, 95);
+
+        // 7. Two blocky logs/benches flanking campfire (like screenshot)
+        const logW = Math.min(210, W * 0.16);
+        const logH = 22;
+        const logY = Math.round(cy + 14);
+        const leftLogX = Math.round(cx - logW - 66);
+        const rightLogX = Math.round(cx + 66);
+
+        ctx.fillStyle = '#3b2d21';
+        ctx.fillRect(leftLogX, logY, logW, logH);
+        ctx.fillRect(rightLogX, logY, logW, logH);
+
+        ctx.fillStyle = '#4d3b2b';
+        ctx.fillRect(leftLogX, logY, logW, 5);
+        ctx.fillRect(rightLogX, logY, logW, 5);
+
+        // 8. Campfire base stones & crossed logs
+        ctx.fillStyle = '#464b52';
+        ctx.fillRect(Math.round(cx - 32), Math.round(cy + 20), 12, 10);
+        ctx.fillRect(Math.round(cx + 20), Math.round(cy + 20), 12, 10);
+        ctx.fillRect(Math.round(cx - 18), Math.round(cy + 26), 12, 9);
+        ctx.fillRect(Math.round(cx + 6),  Math.round(cy + 26), 12, 9);
+
+        ctx.fillStyle = '#4a3222';
+        ctx.fillRect(Math.round(cx - 24), Math.round(cy + 14), 48, 10);
+        ctx.fillStyle = '#362317';
+        ctx.fillRect(Math.round(cx - 18), Math.round(cy + 8), 36, 8);
+
+        // 9. Animated Pixel Flame Tongues
+        const flicker1 = Math.sin(time * 0.014) * 6;
+        const flicker2 = Math.cos(time * 0.019) * 5;
+        const baseFireY = Math.round(cy + 8);
+
+        // Outer orange flame
+        ctx.fillStyle = '#f97316';
+        ctx.fillRect(Math.round(cx - 18), Math.round(baseFireY - 22 + flicker1 * 0.5), 36, 22);
+        ctx.fillRect(Math.round(cx - 13), Math.round(baseFireY - 40 + flicker1), 26, 20);
+        ctx.fillRect(Math.round(cx - 8),  Math.round(baseFireY - 54 + flicker2), 16, 16);
+
+        // Inner bright yellow-gold core
+        ctx.fillStyle = '#facc15';
+        ctx.fillRect(Math.round(cx - 10), Math.round(baseFireY - 16 + flicker2 * 0.4), 20, 16);
+        ctx.fillRect(Math.round(cx - 6),  Math.round(baseFireY - 29 + flicker1 * 0.7), 12, 14);
+
+        // White-hot center pixel
+        ctx.fillStyle = '#fef9c3';
+        ctx.fillRect(Math.round(cx - 4),  Math.round(baseFireY - 12), 8, 10);
+
+        // 10. Rising Sparks
+        for (let i = 0; i < sparks.length; i++) {
+          const sp = sparks[i];
+          sp.x += sp.vx + Math.sin(time * 0.005 + i) * 0.25;
+          sp.y += sp.vy;
+          sp.life -= 0.008;
+
+          if (sp.life <= 0 || sp.y < H * 0.35) {
+            resetSpark(i, false);
+            continue;
+          }
+
+          ctx.globalAlpha = Math.max(0, sp.life);
+          ctx.fillStyle = sp.color;
+          ctx.fillRect(Math.round(sp.x), Math.round(sp.y), sp.size, sp.size);
+        }
+        ctx.globalAlpha = 1;
+
+        requestAnimationFrame(drawScene);
       }
 
       resize();
-      populate();
-      tick();
-
-      window.addEventListener('resize', () => {
-        resize();
-        populate();
-      });
-    })();
-
-    // Interactive HUD toggles
-    document.querySelectorAll('.toggle-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const target = document.getElementById(btn.dataset.target);
-        const isOff = btn.classList.toggle('off');
-        btn.querySelector('.state').textContent = isOff ? 'OFF' : 'ON';
-        if (target) target.classList.toggle('hidden', isOff);
-      });
-    });
-
-    // OS Detection
-    (function () {
-      const ua = navigator.userAgent || '';
-      const plat = navigator.platform || '';
-      const label = document.getElementById('main-dl-text');
-
-      if (/Mac/i.test(plat) || /Macintosh|Mac OS X/i.test(ua)) {
-        label.textContent = 'Download for macOS';
-        document.getElementById('card-mac').classList.add('recommended');
-      } else if (/Linux/i.test(plat) || /Linux/i.test(ua)) {
-        label.textContent = 'Download for Linux';
-        document.getElementById('card-linux').classList.add('recommended');
-      } else {
-        label.textContent = 'Download for Windows';
-        document.getElementById('card-win').classList.add('recommended');
-      }
+      initSparks();
+      window.addEventListener('resize', resize);
+      requestAnimationFrame(drawScene);
     })();
   </script>
 </body>
