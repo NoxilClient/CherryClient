@@ -49,7 +49,6 @@
         radial-gradient(circle at 50% 76%, rgba(255, 138, 38, 0.14), transparent 46%);
     }
 
-    /* Top Bar */
     header {
       position: sticky;
       top: 0;
@@ -134,7 +133,6 @@
       padding: 0 32px;
     }
 
-    /* Hero */
     .hero {
       min-height: calc(100vh - 68px);
       display: flex;
@@ -255,7 +253,6 @@
       color: rgba(255, 255, 255, 0.68);
     }
 
-    /* How it works + Benchmark Sections */
     .sec-sq {
       padding: 72px 0;
     }
@@ -321,7 +318,6 @@
       line-height: 1.55;
     }
 
-    /* Benchmark List */
     .bench-list {
       display: flex;
       flex-direction: column;
@@ -584,7 +580,6 @@
   </footer>
 
   <script>
-    // Enhanced Code-Drawn Voxel Night Scene + Animated Campfire
     (function () {
       const canvas = document.getElementById('world-canvas');
       const ctx = canvas.getContext('2d');
@@ -640,11 +635,9 @@
 
       function drawDetailedPine(x, baseY, scale) {
         const px = Math.max(4, Math.round(6 * scale));
-        // Trunk
         ctx.fillStyle = '#2d2118';
         ctx.fillRect(Math.round(x - px * 0.6), Math.round(baseY - px * 2.2), Math.round(px * 1.2), Math.round(px * 2.2));
 
-        // Layered voxel branches
         const layers = [
           { cols: 7, rows: 2, offsetRows: 2, tone: '#101a19' },
           { cols: 6, rows: 2, offsetRows: 4, tone: '#142120' },
@@ -660,7 +653,6 @@
           const by = Math.round(baseY - l.offsetRows * px);
           ctx.fillStyle = l.tone;
           ctx.fillRect(bx, by, w, h);
-          // Top highlight row
           ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
           ctx.fillRect(bx, by, w, Math.max(2, Math.floor(px * 0.35)));
         }
@@ -672,18 +664,15 @@
         const bw = Math.round(width);
         const bh = Math.round(height);
 
-        // Log body
         ctx.fillStyle = '#3b2b1e';
         ctx.fillRect(bx, by, bw, bh);
 
-        // Bark ridges
         ctx.fillStyle = '#291d14';
         for (let rx = bx + 8; rx < bx + bw - 8; rx += 18) {
           ctx.fillRect(rx, by + 6, 10, 4);
           ctx.fillRect(rx + 5, by + 13, 9, 4);
         }
 
-        // Top plank bevel
         ctx.fillStyle = '#523d2c';
         ctx.fillRect(bx, by, bw, 5);
       }
@@ -691,7 +680,6 @@
       function render(now) {
         ctx.clearRect(0, 0, W, H);
 
-        // Sky
         const sky = ctx.createLinearGradient(0, 0, 0, H);
         sky.addColorStop(0, '#080b11');
         sky.addColorStop(0.52, '#121923');
@@ -699,7 +687,6 @@
         ctx.fillStyle = sky;
         ctx.fillRect(0, 0, W, H);
 
-        // Stars
         for (const st of stars) {
           st.phase += st.speed;
           const alpha = 0.32 + 0.58 * (0.5 + 0.5 * Math.sin(st.phase));
@@ -707,7 +694,6 @@
           ctx.fillRect(st.x, st.y, st.size, st.size);
         }
 
-        // Blocky Moon + Soft Halo
         const moonX = Math.round(W * 0.71);
         const moonY = Math.round(H * 0.11);
         ctx.fillStyle = 'rgba(220, 232, 252, 0.07)';
@@ -718,7 +704,6 @@
         ctx.fillRect(moonX + 8, moonY + 10, 8, 8);
         ctx.fillRect(moonX + 22, moonY + 22, 10, 8);
 
-        // Voxel Clouds drifting slowly
         const drift = Math.sin(now * 0.00015) * 18;
         ctx.fillStyle = 'rgba(30, 38, 50, 0.72)';
         ctx.fillRect(Math.round(W * 0.17 + drift), Math.round(H * 0.14), 124, 14);
@@ -727,7 +712,6 @@
         ctx.fillRect(Math.round(W * 0.55 - drift * 0.7), Math.round(H * 0.20), 148, 14);
         ctx.fillRect(Math.round(W * 0.59 - drift * 0.7), Math.round(H * 0.20) - 10, 86, 10);
 
-        // Far & Mid Voxel Mountain Ridges
         const blockStep = 32;
         for (let x = 0; x < W + blockStep; x += blockStep) {
           const farH = Math.round((H * 0.54 + Math.sin(x * 0.0038 + 0.8) * 58 + Math.cos(x * 0.009) * 20) / 16) * 16;
@@ -739,12 +723,10 @@
           ctx.fillRect(x, midH, blockStep + 1, H - midH);
         }
 
-        // Ground Clearing
         const groundTop = Math.round(H * 0.72);
         ctx.fillStyle = '#181f27';
         ctx.fillRect(0, groundTop, W, H - groundTop);
 
-        // Pixel grass / dirt patches across ground
         for (let gx = 0; gx < W; gx += 48) {
           for (let gy = groundTop; gy < H; gy += 32) {
             if (((gx * 13 + gy * 7) % 5) === 0) {
@@ -754,7 +736,6 @@
           }
         }
 
-        // Campfire Ambient Light Pool
         const cx = W * 0.5;
         const cy = H * 0.79;
         const pulse = 1 + Math.sin(now * 0.012) * 0.08;
@@ -765,7 +746,6 @@
         ctx.fillStyle = glow;
         ctx.fillRect(cx - 280, cy - 230, 560, 330);
 
-        // Voxel Pine Forest framing left & right
         const pines = [
           { x: W * 0.04, y: groundTop - 10, s: 1.45 },
           { x: W * 0.12, y: groundTop - 22, s: 1.2 },
@@ -780,20 +760,17 @@
           drawDetailedPine(p.x, p.y, p.s);
         }
 
-        // Foreground voxel block clusters on edges
         ctx.fillStyle = '#0f1418';
         ctx.fillRect(0, H - 110, 96, 110);
         ctx.fillRect(W - 132, H - 175, 132, 175);
         ctx.fillRect(W - 210, H - 88, 84, 88);
 
-        // Side Log Benches
         const benchW = Math.min(216, W * 0.165);
         const benchH = 22;
         const benchY = Math.round(cy + 14);
         drawVoxelLogBench(cx - benchW - 68, benchY, benchW, benchH);
         drawVoxelLogBench(cx + 68, benchY, benchW, benchH);
 
-        // Campfire Ring Stones & Crossed Logs
         ctx.fillStyle = '#4b515a';
         ctx.fillRect(Math.round(cx - 34), Math.round(cy + 20), 12, 10);
         ctx.fillRect(Math.round(cx + 22), Math.round(cy + 20), 12, 10);
@@ -805,7 +782,6 @@
         ctx.fillStyle = '#362316';
         ctx.fillRect(Math.round(cx - 18), Math.round(cy + 8), 36, 8);
 
-        // Animated Pixel Fire
         const f1 = Math.sin(now * 0.015) * 6;
         const f2 = Math.cos(now * 0.021) * 5;
         const f3 = Math.sin(now * 0.011 + 1.2) * 4;
@@ -822,9 +798,8 @@
         ctx.fillRect(Math.round(cx - 6),  Math.round(fireBase - 29 + f1 * 0.7), 12, 14);
 
         ctx.fillStyle = '#fef9c3';
-        ctx.fillRect(Math.round(cx - 4), Math.round(fireBase - 12), 8, 10);
+        ctx.fillRect(Math.round(cx - 4),  Math.round(fireBase - 12), 8, 10);
 
-        // Rising Sparks
         for (let i = 0; i < sparks.length; i++) {
           const sp = sparks[i];
           sp.x += sp.vx + Math.sin(now * 0.005 + i) * 0.25;
@@ -851,9 +826,10 @@
       requestAnimationFrame(render);
     })();
 
-    // Benchmark with MillidaLauncher between Tori Client and OneClient
     (function () {
-      const millidaIcon = `<img src="image_ed0ca5.png" alt="MillidaLauncher icon" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;" onerror="this.remove(); this.parentElement.innerHTML='<svg width=&quot;44&quot; height=&quot;44&quot; viewBox=&quot;0 0 16 16&quot; style=&quot;shape-rendering:crispEdges;&quot;><rect x=&quot;2&quot; y=&quot;0&quot; width=&quot;12&quot; height=&quot;16&quot; fill=&quot;#49b63c&quot;/><rect x=&quot;0&quot; y=&quot;2&quot; width=&quot;16&quot; height=&quot;12&quot; fill=&quot;#49b63c&quot;/><rect x=&quot;2&quot; y=&quot;0&quot; width=&quot;12&quot; height=&quot;1&quot; fill=&quot;#73d465&quot;/><rect x=&quot;2&quot; y=&quot;15&quot; width=&quot;12&quot; height=&quot;1&quot; fill=&quot;#2d8225&quot;/><rect x=&quot;3&quot; y=&quot;3&quot; width=&quot;6&quot; height=&quot;2&quot; fill=&quot;#ffffff&quot;/><rect x=&quot;3&quot; y=&quot;3&quot; width=&quot;2&quot; height=&quot;9&quot; fill=&quot;#ffffff&quot;/><rect x=&quot;3&quot; y=&quot;11&quot; width=&quot;9&quot; height=&quot;2&quot; fill=&quot;#ffffff&quot;/><rect x=&quot;10&quot; y=&quot;7&quot; width=&quot;2&quot; height=&quot;6&quot; fill=&quot;#ffffff&quot;/><rect x=&quot;11&quot; y=&quot;3&quot; width=&quot;2&quot; height=&quot;2&quot; fill=&quot;#ffffff&quot;/><rect x=&quot;9&quot; y=&quot;5&quot; width=&quot;2&quot; height=&quot;2&quot; fill=&quot;#ffffff&quot;/><rect x=&quot;7&quot; y=&quot;7&quot; width=&quot;2&quot; height=&quot;2&quot; fill=&quot;#ffffff&quot;/></svg>';" />`;
+      function makeClientIcon(src, fallbackText) {
+        return `<img src="${src}" alt="${fallbackText} icon" onerror="this.remove(); this.parentElement.innerHTML='<span style=&quot;font-family:\x27Silkscreen\x27,monospace;font-size:10px;color:#ffffff;&quot;>${fallbackText}</span>';" />`;
+      }
 
       const clients = [
         {
@@ -876,7 +852,7 @@
           tagCls: 'rival',
           rowCls: 'is-rival',
           sub: 'Lightweight client build',
-          icon: `<span style="font-family:'Silkscreen',monospace;font-size:10px;color:#fff;">TORI</span>`
+          icon: makeClientIcon('image_a0e086.png', 'TORI')
         },
         {
           name: 'MillidaLauncher',
@@ -886,7 +862,7 @@
           rowCls: 'is-rival',
           iconCls: 'millida-box',
           sub: 'Between Tori Client & OneClient',
-          icon: millidaIcon
+          icon: makeClientIcon('image_ed0ca5.png', 'MILLIDA')
         },
         {
           name: 'OneClient',
@@ -895,7 +871,7 @@
           tagCls: 'rival',
           rowCls: 'is-rival',
           sub: 'Streamlined launcher build',
-          icon: `<span style="font-family:'Silkscreen',monospace;font-size:10px;color:#fff;">ONE</span>`
+          icon: makeClientIcon('image_a0e3a7.png', 'ONE')
         },
         {
           name: 'Dawn Client',
@@ -904,7 +880,7 @@
           tagCls: '',
           rowCls: '',
           sub: 'Mod & PvP client',
-          icon: `<span style="font-family:'Silkscreen',monospace;font-size:10px;color:#d4d4d8;">DAWN</span>`
+          icon: makeClientIcon('image_a0e38a.png', 'DAWN')
         },
         {
           name: 'NoRisk Client',
@@ -913,7 +889,7 @@
           tagCls: '',
           rowCls: '',
           sub: 'Modpack & HUD suite',
-          icon: `<span style="font-family:'Silkscreen',monospace;font-size:10px;color:#d4d4d8;">NR</span>`
+          icon: makeClientIcon('image_a0e3cc.png', 'NR')
         },
         {
           name: 'Lunar Client',
@@ -922,7 +898,7 @@
           tagCls: '',
           rowCls: '',
           sub: 'Full cosmetics & launcher suite',
-          icon: `<span style="font-family:'Silkscreen',monospace;font-size:10px;color:#d4d4d8;">LNR</span>`
+          icon: makeClientIcon('image_a0e0bd.png', 'LNR')
         }
       ];
 
